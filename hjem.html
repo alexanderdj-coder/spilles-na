@@ -39,16 +39,19 @@
 
   /* ---- Innhold ---- */
   #wrap { position: absolute; top: 5vh; left: 4vw; right: 4vw; bottom: 5vh; }
-  #left { position: absolute; top: 0; left: 0; width: 43%; height: 100%; text-shadow: 0 0.3vh 1.2vh rgba(0,0,0,0.35); }
+  #left { position: absolute; top: 0; left: 0; width: 43%; height: 100%; text-shadow: 0 0.3vh 1.2vh rgba(0,0,0,0.35);
+    display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; }
+  /* Gruppene i venstre kolonne fordeler ledig plass mellom seg, så det blir luft når det er lite å vise. */
+  #left > div { -webkit-flex: 0 0 auto; flex: 0 0 auto; }
   #right { position: absolute; top: 0; right: 0; width: 52%; height: 100%; }
 
   #hello { font-size: 3.8vh; font-weight: 700; }
-  #clock { font-size: 13vh; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-top: 0.5vh; }
+  #clock { font-size: 14vh; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-top: 0.5vh; }
   #date { font-size: 3.3vh; font-weight: 600; margin-top: 0.6vh; }
   #date:first-letter { text-transform: uppercase; }
 
   #count { font-size: 2.4vh; font-weight: 700; margin-top: 0.8vh; min-height: 2.9vh; }
-  #now { position: relative; margin-top: 1.8vh; height: 16.5vh; }
+  #now { position: relative; margin-top: 1.8vh; height: 18.5vh; }
   #icon { position: absolute; left: 0; top: 0; width: 17vh; height: 17vh; }
   #icon svg { width: 100%; height: 100%; overflow: visible; }
   #nowtext { position: absolute; left: 19.5vh; top: 0; right: 0; }
@@ -56,7 +59,7 @@
   #desc { font-size: 3.6vh; font-weight: 700; margin-top: 0.5vh; }
   #feels { font-size: 2.5vh; margin-top: 0.2vh; opacity: 0.9; }
 
-  #bubbles { margin-top: 1.6vh; }
+  #bubbles { margin-top: 1.2vh; }
   .bubble { display: inline-block; margin: 0.9vh 0.8vw 0 0; padding: 1vh 1.9vh; border-radius: 3vh; font-size: 2.55vh; font-weight: 700;
     text-shadow: none; box-shadow: 0 0.6vh 2vh rgba(0,0,0,0.22); }
   #tip { background: #ffd84d; color: #3a2c00; }
@@ -123,10 +126,12 @@
 
 <div id="wrap">
   <div id="left">
+    <div id="gTop">
     <div id="hello"></div>
     <div id="clock">--:--</div>
     <div id="date"></div>
     <div id="count"></div>
+    </div>
 
     <div id="now">
       <div id="icon"></div>
@@ -139,14 +144,18 @@
 
     <div id="bubbles"><span class="bubble" id="tip" style="display:none"></span><span class="bubble" id="alert" style="display:none"></span><span class="bubble" id="post" style="display:none"></span><span class="bubble" id="waste" style="display:none"></span></div>
 
+    <div id="gFc">
     <div id="chips">
       <div class="chip"><div class="k">Neste 6 timer</div><div class="v" id="range">–</div></div>
       <div class="chip"><div class="k">Nedbør</div><div class="v" id="rain">–</div></div>
       <div class="chip"><div class="k">Vind</div><div class="v" id="wind">–</div></div>
     </div>
     <div id="fc"></div>
+    </div>
+    <div id="gBottom">
     <div id="sun"></div>
     <div id="inne"><div class="label">Inne</div><div id="rooms"></div></div>
+    </div>
   </div>
 
   <div id="right">
