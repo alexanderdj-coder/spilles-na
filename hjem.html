@@ -42,28 +42,35 @@
   #left { position: absolute; top: 0; left: 0; width: 43%; height: 100%; text-shadow: 0 0.3vh 1.2vh rgba(0,0,0,0.35); }
   #right { position: absolute; top: 0; right: 0; width: 52%; height: 100%; }
 
-  #hello { font-size: 4.2vh; font-weight: 700; }
-  #clock { font-size: 17vh; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-top: 0.5vh; }
-  #date { font-size: 3.6vh; font-weight: 600; margin-top: 1vh; }
+  #hello { font-size: 3.8vh; font-weight: 700; }
+  #clock { font-size: 14.5vh; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-top: 0.5vh; }
+  #date { font-size: 3.3vh; font-weight: 600; margin-top: 0.6vh; }
   #date:first-letter { text-transform: uppercase; }
 
-  #now { position: relative; margin-top: 4vh; height: 20vh; }
-  #icon { position: absolute; left: 0; top: 0; width: 20vh; height: 20vh; }
+  #now { position: relative; margin-top: 2.6vh; height: 17vh; }
+  #icon { position: absolute; left: 0; top: 0; width: 17vh; height: 17vh; }
   #icon svg { width: 100%; height: 100%; overflow: visible; }
-  #nowtext { position: absolute; left: 23vh; top: 0.5vh; right: 0; }
-  #temp { font-size: 12vh; font-weight: 800; line-height: 1; }
-  #desc { font-size: 4vh; font-weight: 700; margin-top: 0.8vh; }
-  #feels { font-size: 2.7vh; margin-top: 0.4vh; opacity: 0.9; }
+  #nowtext { position: absolute; left: 19.5vh; top: 0; right: 0; }
+  #temp { font-size: 10.5vh; font-weight: 800; line-height: 1; }
+  #desc { font-size: 3.6vh; font-weight: 700; margin-top: 0.5vh; }
+  #feels { font-size: 2.5vh; margin-top: 0.2vh; opacity: 0.9; }
 
-  #tip { display: inline-block; margin-top: 3vh; padding: 1.5vh 2.4vh; border-radius: 3vh; font-size: 3.2vh; font-weight: 700;
-    background: #ffd84d; color: #3a2c00; text-shadow: none; box-shadow: 0 0.6vh 2vh rgba(0,0,0,0.22); }
+  #bubbles { margin-top: 1.6vh; }
+  .bubble { display: inline-block; margin: 1vh 1vw 0 0; padding: 1.2vh 2.2vh; border-radius: 3vh; font-size: 2.9vh; font-weight: 700;
+    text-shadow: none; box-shadow: 0 0.6vh 2vh rgba(0,0,0,0.22); }
+  #tip { background: #ffd84d; color: #3a2c00; }
+  #waste { background: #7ee0a1; color: #06371a; }
 
-  #chips { margin-top: 3vh; white-space: nowrap; }
-  .chip { display: inline-block; vertical-align: top; margin-right: 1vw; padding: 1.3vh 1.8vh; border-radius: 2.4vh;
+  #chips { margin-top: 2.2vh; white-space: nowrap; }
+  .chip { display: inline-block; vertical-align: top; margin-right: 1vw; padding: 1vh 1.6vh; border-radius: 2.2vh;
     background: rgba(8,20,45,0.42); }
-  .chip .k { font-size: 1.9vh; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; }
-  .chip .v { font-size: 3vh; font-weight: 700; margin-top: 0.3vh; }
-  #sun { font-size: 2.3vh; margin-top: 1.8vh; opacity: 0.95; }
+  .chip .k { font-size: 1.7vh; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; }
+  .chip .v { font-size: 2.7vh; font-weight: 700; margin-top: 0.2vh; }
+  #sun { font-size: 2.1vh; margin-top: 1.2vh; opacity: 0.95; }
+  #inne { margin-top: 1.6vh; display: none; }
+  #inne .label { font-size: 1.7vh; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; margin-bottom: 0.2vh; }
+  .room { display: inline-block; margin: 0.7vh 0.5vw 0 0; padding: 0.7vh 1.2vh; border-radius: 1.8vh; background: rgba(8,20,45,0.42); font-size: 2vh; }
+  .room b { font-weight: 800; margin-left: 0.7vh; }
 
   .panel { background: rgba(8,20,45,0.5); border-radius: 3vh; padding: 2vh 2.6vh 1.4vh 2.6vh; margin-bottom: 2.4vh; }
   .panel h2 { margin: 0 0 0.8vh 0; font-size: 2.2vh; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; }
@@ -120,7 +127,7 @@
       </div>
     </div>
 
-    <div id="tip" style="display:none"></div>
+    <div id="bubbles"><span class="bubble" id="tip" style="display:none"></span><span class="bubble" id="waste" style="display:none"></span></div>
 
     <div id="chips">
       <div class="chip"><div class="k">Neste 6 timer</div><div class="v" id="range">–</div></div>
@@ -128,6 +135,7 @@
       <div class="chip"><div class="k">Vind</div><div class="v" id="wind">–</div></div>
     </div>
     <div id="sun"></div>
+    <div id="inne"><div class="label">Inne</div><div id="rooms"></div></div>
   </div>
 
   <div id="right">
@@ -147,6 +155,9 @@
 
   Valgfritt: &kal=<passord> viser dagens avtaler. De ligger kryptert i kalender.json, og passordet
   låser dem opp her i nettleseren. Uten passordet vises ikke kalenderen.
+
+  Valgfritt: &avfall=<enhets-ID renovasjon> viser hva som hentes i dag, og
+  &rom=Navn:enhets-ID,Navn:enhets-ID viser innetemperaturer.
 
   Vær leses fra enheter i Homey. Overskriftene ligger i nyheter.json ved siden av denne fila,
   og hentes fra RSS-strømmene til NRK og Aftenposten av en planlagt jobb.
@@ -173,6 +184,15 @@
   var key = /^[0-9a-zA-Z:_.-]{20,300}$/.test(p.key || '') ? p.key : '';
   var uteId = idRe.test(p.ute || '') ? p.ute : '';
   var yrId = idRe.test(p.yr || '') ? p.yr : '';
+  var avfallId = idRe.test(p.avfall || '') ? p.avfall : '';
+  var rooms = [];
+  (function () {
+    var list = String(p.rom || '').split(',');
+    for (var i = 0; i < list.length && rooms.length < 10; i++) {
+      var c = list[i].lastIndexOf(':');
+      if (c > 0 && idRe.test(list[i].substring(c + 1))) { rooms.push({ name: list[i].substring(0, c).substring(0, 16), id: list[i].substring(c + 1), el: null }); }
+    }
+  })();
   var calPass = /^[0-9A-Za-z_.-]{12,200}$/.test(p.kal || '') ? p.kal : '';
   var calShown = false;
   var lastNews = null;
@@ -444,6 +464,40 @@
     });
   }
 
+  // ---- Avfall i dag og innetemperaturer fra Homey ----
+  function tickHome() {
+    getDevice(avfallId, function (dev) {
+      if (!dev) { return; }
+      var days = String(val(dev, 'next_pickup_days') || '');
+      var type = String(val(dev, 'next_pickup_type') || '');
+      var today = /^0\s*dag/i.test(days) && type;
+      el('waste').textContent = today ? '🗑️ Hentes i dag: ' + type : '';
+      el('waste').style.display = today ? 'inline-block' : 'none';
+    });
+    for (var i = 0; i < rooms.length; i++) {
+      (function (room) {
+        getDevice(room.id, function (dev) {
+          var t = num(val(dev, 'measure_temperature'), 1);
+          if (t === null) { return; }
+          if (!room.el) {
+            var box = document.createElement('span');
+            box.className = 'room';
+            box.appendChild(document.createTextNode(room.name));
+            room.el = document.createElement('b');
+            box.appendChild(room.el);
+            room.box = box;
+            // Behold rekkefølgen fra lenken, uansett hvilken enhet som svarer først.
+            var holder = el('rooms');
+            while (holder.firstChild) { holder.removeChild(holder.firstChild); }
+            for (var k = 0; k < rooms.length; k++) { if (rooms[k].box) { holder.appendChild(rooms[k].box); } }
+            el('inne').style.display = 'block';
+          }
+          room.el.textContent = t + '°';
+        });
+      })(rooms[i]);
+    }
+  }
+
   // ---- Nyheter fra nyheter.json ----
   var DOTS = { NRK: '#4fc3f7', Aftenposten: '#ff8a65' };
   function hhmm(iso) {
@@ -597,11 +651,13 @@
   applyScene();
   tickClock();
   tickWeather();
+  tickHome();
   tickNews();
   tickCal();
   setInterval(tickCal, 300000);
   setInterval(tickClock, 5000);
   setInterval(tickWeather, 60000);
+  setInterval(tickHome, 120000);
   setInterval(tickNews, 300000);
   window.requestAnimationFrame(frame);
 })();
