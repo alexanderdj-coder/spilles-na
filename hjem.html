@@ -43,11 +43,12 @@
   #right { position: absolute; top: 0; right: 0; width: 52%; height: 100%; }
 
   #hello { font-size: 3.8vh; font-weight: 700; }
-  #clock { font-size: 14.5vh; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-top: 0.5vh; }
+  #clock { font-size: 13vh; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-top: 0.5vh; }
   #date { font-size: 3.3vh; font-weight: 600; margin-top: 0.6vh; }
   #date:first-letter { text-transform: uppercase; }
 
-  #now { position: relative; margin-top: 2.6vh; height: 17vh; }
+  #count { font-size: 2.4vh; font-weight: 700; margin-top: 0.8vh; min-height: 2.9vh; }
+  #now { position: relative; margin-top: 1.8vh; height: 16.5vh; }
   #icon { position: absolute; left: 0; top: 0; width: 17vh; height: 17vh; }
   #icon svg { width: 100%; height: 100%; overflow: visible; }
   #nowtext { position: absolute; left: 19.5vh; top: 0; right: 0; }
@@ -56,16 +57,26 @@
   #feels { font-size: 2.5vh; margin-top: 0.2vh; opacity: 0.9; }
 
   #bubbles { margin-top: 1.6vh; }
-  .bubble { display: inline-block; margin: 1vh 1vw 0 0; padding: 1.2vh 2.2vh; border-radius: 3vh; font-size: 2.9vh; font-weight: 700;
+  .bubble { display: inline-block; margin: 0.9vh 0.8vw 0 0; padding: 1vh 1.9vh; border-radius: 3vh; font-size: 2.55vh; font-weight: 700;
     text-shadow: none; box-shadow: 0 0.6vh 2vh rgba(0,0,0,0.22); }
   #tip { background: #ffd84d; color: #3a2c00; }
   #waste { background: #7ee0a1; color: #06371a; }
+  #alert { background: #ff9d6b; color: #4a1500; }
+  #post { background: #a9d8ff; color: #06294a; }
 
   #chips { margin-top: 2.2vh; white-space: nowrap; }
   .chip { display: inline-block; vertical-align: top; margin-right: 1vw; padding: 1vh 1.6vh; border-radius: 2.2vh;
     background: rgba(8,20,45,0.42); }
   .chip .k { font-size: 1.7vh; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; }
   .chip .v { font-size: 2.7vh; font-weight: 700; margin-top: 0.2vh; }
+  #fc { display: none; margin-top: 2vh; white-space: nowrap; }
+  #fc .label { font-size: 1.7vh; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; margin-bottom: 0.7vh; }
+  .blk { display: inline-block; vertical-align: top; position: relative; margin-right: 0.8vw; width: 11.6vw; height: 9.4vh; border-radius: 2.2vh; background: rgba(8,20,45,0.42); }
+  .blk .k { position: absolute; left: 1.4vh; top: 0.9vh; font-size: 1.7vh; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; }
+  .blk .i { position: absolute; left: 0.8vh; top: 3vh; width: 6vh; height: 6vh; }
+  .blk .i svg { width: 100%; height: 100%; overflow: visible; }
+  .blk .v { position: absolute; left: 7.6vh; top: 3.4vh; font-size: 2.5vh; font-weight: 800; }
+  .blk .r { position: absolute; left: 7.6vh; top: 6.5vh; font-size: 1.8vh; opacity: 0.9; }
   #sun { font-size: 2.1vh; margin-top: 1.2vh; opacity: 0.95; }
   #inne { margin-top: 1.6vh; display: none; }
   #inne .label { font-size: 1.7vh; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; margin-bottom: 0.2vh; }
@@ -115,6 +126,7 @@
     <div id="hello"></div>
     <div id="clock">--:--</div>
     <div id="date"></div>
+    <div id="count"></div>
 
     <div id="now">
       <div id="icon"></div>
@@ -125,13 +137,14 @@
       </div>
     </div>
 
-    <div id="bubbles"><span class="bubble" id="tip" style="display:none"></span><span class="bubble" id="waste" style="display:none"></span></div>
+    <div id="bubbles"><span class="bubble" id="tip" style="display:none"></span><span class="bubble" id="alert" style="display:none"></span><span class="bubble" id="post" style="display:none"></span><span class="bubble" id="waste" style="display:none"></span></div>
 
     <div id="chips">
       <div class="chip"><div class="k">Neste 6 timer</div><div class="v" id="range">–</div></div>
       <div class="chip"><div class="k">Nedbør</div><div class="v" id="rain">–</div></div>
       <div class="chip"><div class="k">Vind</div><div class="v" id="wind">–</div></div>
     </div>
+    <div id="fc"></div>
     <div id="sun"></div>
     <div id="inne"><div class="label">Inne</div><div id="rooms"></div></div>
   </div>
@@ -157,11 +170,14 @@
   Valgfritt: &avfall=<enhets-ID renovasjon> viser hva som hentes i dag, og
   &rom=Navn:enhets-ID,Navn:enhets-ID viser snittet inne, pluss rom som avviker 2 grader eller mer.
 
+  Valgfritt: &pos=<breddegrad,lengdegrad> henter værmelding for dagen fra Yr (api.met.no), og
+  &post=<enhets-ID postlevering> viser om det kommer post.
+
   Vær leses fra enheter i Homey. Overskriftene ligger i nyheter.json ved siden av denne fila,
   og hentes fra RSS-strømmene til NRK og Aftenposten av en planlagt jobb.
   Siden inneholder ingen adresser eller nøkler selv.
 
-  For å se et bestemt vær uten Homey: legg til ?scene=snow|rain|sleet|thunder|fog|cloudy|partly|clear, &natt=1 eller 0 og &fase=0 til 0.99 (månefase).
+  For å se et bestemt vær uten Homey: legg til ?skumring=1 og ?scene=snow|rain|sleet|thunder|fog|cloudy|partly|clear, &natt=1 eller 0 og &fase=0 til 0.99 (månefase).
 */
 (function () {
   function readParams(str, into) {
@@ -183,6 +199,9 @@
   var uteId = idRe.test(p.ute || '') ? p.ute : '';
   var yrId = idRe.test(p.yr || '') ? p.yr : '';
   var avfallId = idRe.test(p.avfall || '') ? p.avfall : '';
+  var postId = idRe.test(p.post || '') ? p.post : '';
+  var pos = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(p.pos || '');
+  var calData = null;
   var rooms = [];
   (function () {
     var list = String(p.rom || '').split(',');
@@ -209,7 +228,8 @@
   var MONTHS = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
 
   // ---- Tilstand ----
-  var state = { scene: 'cloudy', night: false, temp: null, sunUp: '', sunDown: '' };
+  var state = { scene: 'cloudy', night: false, temp: null, sunUp: '', sunDown: '', wind: 0, rain6: null, uv: null, tw: '' };
+  function evening() { return new Date().getHours() >= 18; }
   var forcedScene = /^(snow|rain|sleet|thunder|fog|cloudy|partly|clear)$/.test(p.scene || '') ? p.scene : '';
   var forcedNight = p.natt === '1' ? true : (p.natt === '0' ? false : null);
 
@@ -247,8 +267,40 @@
     el('date').textContent = DAYS[d.getDay()] + ' ' + d.getDate() + '. ' + MONTHS[d.getMonth()];
     el('hello').textContent = h < 5 ? 'God natt!' : h < 10 ? 'God morgen!' : h < 12 ? 'God formiddag!' : h < 18 ? 'God ettermiddag!' : 'God kveld!';
     var n = isNight();
-    if (n !== state.night) { state.night = n; applyScene(); }
+    var tw = twilight();
+    if (n !== state.night || tw !== state.tw) { state.night = n; state.tw = tw; applyScene(); }
     showSun();
+    showCount();
+  }
+
+  // Rosa og oransje himmel de 40 minuttene rundt soloppgang og solnedgang.
+  function twilight() {
+    var d = new Date();
+    var now = d.getHours() * 60 + d.getMinutes();
+    var up = minutes(state.sunUp), down = minutes(state.sunDown);
+    if (p.skumring === '1') { return 'dusk'; }
+    if (up !== null && Math.abs(now - up) <= 40) { return 'dawn'; }
+    if (down !== null && Math.abs(now - down) <= 40) { return 'dusk'; }
+    return '';
+  }
+
+  // Nedtelling under datoen: helg, jul og bursdager fra kalenderen.
+  function showCount() {
+    var d = new Date(), parts = [], day = d.getDay();
+    if (day === 6 || day === 0) { parts.push('🎉 God helg!'); }
+    else if (day === 5) { parts.push('🎉 Helg i morgen!'); }
+    else { parts.push('🎉 ' + (6 - day) + ' dager til helg'); }
+    if (d.getMonth() === 11 && d.getDate() < 24) {
+      var left = 24 - d.getDate();
+      parts.push('🎄 ' + (left === 1 ? 'Julaften i morgen!' : left + ' dager til jul'));
+    }
+    var cd = calData && calData.date === todayIso() ? (calData.countdowns || []) : [];
+    for (var i = 0; i < cd.length && parts.length < 3; i++) {
+      var n = cd[i].days;
+      parts.push('🎂 ' + (n === 0 ? 'I dag: ' : n === 1 ? 'I morgen: ' : n + ' dager til ') + cd[i].title);
+    }
+    var txt = parts.join('   ');
+    if (el('count').textContent !== txt) { el('count').textContent = txt; }
   }
 
   // ---- Fra værtekst til scene ----
@@ -351,6 +403,8 @@
     var dt = Math.min(50, ts - last || 16) / 16.7; last = ts;
     cx.clearRect(0, 0, W, H);
     var i, q, unit = H / 1080;
+    var lean = Math.min(2.2, state.wind / 4);          // snø driver med vinden
+    var slant = Math.min(0.75, 0.08 + state.wind * 0.05); // regn faller på skrå
     var clearSky = state.scene === 'clear' || state.scene === 'partly';
     var someSky = state.scene === 'cloudy' || state.scene === 'fog';
     if (state.night && (clearSky || someSky)) {
@@ -365,15 +419,16 @@
     for (i = 0; i < parts.length; i++) {
       q = parts[i];
       if (q.snow) {
-        q.y += q.v * dt * unit * 1.6; q.w += 0.02 * dt; q.x += Math.sin(q.w) * 0.6 * dt * unit;
-        if (q.y > H + 10) { q.y = -10; q.x = Math.random() * W; }
+        q.y += q.v * dt * unit * 1.6; q.w += 0.02 * dt; q.x += (Math.sin(q.w) * 0.6 + lean * q.v * 1.1) * dt * unit;
+        if (q.y > H + 10) { q.y = -10; q.x = Math.random() * W * 1.3 - W * 0.3; }
+        if (q.x > W + 10) { q.x = -10; }
         cx.globalAlpha = 0.9; cx.fillStyle = '#ffffff';
         cx.beginPath(); cx.arc(q.x, q.y, q.r * unit * 1.5, 0, 6.28); cx.fill();
       } else {
-        q.y += q.v * dt * unit * 1.5; q.x -= q.v * 0.18 * dt * unit;
-        if (q.y > H + 20) { q.y = -20; q.x = Math.random() * (W * 1.1); }
+        q.y += q.v * dt * unit * 1.5; q.x += q.v * slant * dt * unit * 1.5;
+        if (q.y > H + 20) { q.y = -20; q.x = Math.random() * W * 1.4 - W * 0.4; }
         cx.globalAlpha = 0.55; cx.strokeStyle = '#cfe8ff'; cx.lineWidth = 2 * unit;
-        cx.beginPath(); cx.moveTo(q.x, q.y); cx.lineTo(q.x - q.len * 0.18 * unit, q.y + q.len * unit); cx.stroke();
+        cx.beginPath(); cx.moveTo(q.x, q.y); cx.lineTo(q.x + q.len * slant * unit, q.y + q.len * unit); cx.stroke();
       }
     }
     cx.globalAlpha = 1;
@@ -441,7 +496,11 @@
   function applyScene() {
     var sc = state.scene, night = state.night;
     var pal = SKY[sc][night ? 'night' : 'day'];
-    el('sky').style.background = 'linear-gradient(to bottom, ' + pal[0] + ' 0%, ' + pal[1] + ' 100%)';
+    var glow = state.tw && (sc === 'clear' || sc === 'partly') ? ['#c2648a', '#ffae63']
+      : state.tw && (sc === 'cloudy' || sc === 'fog') ? ['#806a7c', '#c4957a'] : null;
+    el('sky').style.background = glow
+      ? 'linear-gradient(to bottom, ' + pal[0] + ' 0%, ' + glow[0] + ' 62%, ' + glow[1] + ' 100%)'
+      : 'linear-gradient(to bottom, ' + pal[0] + ' 0%, ' + pal[1] + ' 100%)';
 
     var orb = sc === 'clear' || sc === 'partly';
     show('sunwrap', orb && !night);
@@ -456,6 +515,15 @@
     var ids = ['c1', 'c2', 'c3', 'c4'];
     for (var i = 0; i < ids.length; i++) {
       el(ids[i]).innerHTML = cloudSvg(cloudFill);
+      // Skyene driver fortere når det blåser.
+      var dur = Math.round([140, 190, 230, 170][i] / Math.max(0.6, Math.min(3.5, 0.5 + state.wind / 5)));
+      if (el(ids[i]).getAttribute('data-dur') !== String(dur)) {
+        el(ids[i]).setAttribute('data-dur', String(dur));
+        el(ids[i]).style.animationDuration = dur + 's';
+        el(ids[i]).style.webkitAnimationDuration = dur + 's';
+        el(ids[i]).style.animationDelay = '-' + Math.round(dur * [0.36, 0.63, 0.04, 0.56][i]) + 's';
+        el(ids[i]).style.webkitAnimationDelay = el(ids[i]).style.animationDelay;
+      }
       show(ids[i], i < count);
     }
     show('f1', sc === 'fog'); show('f2', sc === 'fog'); show('f3', sc === 'fog');
@@ -470,8 +538,16 @@
     var tip = tipFor(sc, state.temp);
     el('tip').textContent = tip;
     el('tip').style.display = tip ? 'inline-block' : 'none';
+    var wet = sc === 'rain' || sc === 'sleet' || sc === 'snow' || (typeof state.rain6 === 'number' && state.rain6 > 0);
+    var warn = '';
+    if (typeof state.temp === 'number' && state.temp >= -4 && state.temp <= 2.5 && wet) { warn = '⚠️ Kan være glatt ute'; }
+    else if (!night && typeof state.uv === 'number' && state.uv >= 3) { warn = '🧴 Sterk sol. Husk solkrem'; }
+    el('alert').textContent = warn;
+    el('alert').style.display = warn ? 'inline-block' : 'none';
     makeParts();
   }
+
+  function applyAlertOnly() { var keep = parts; applyScene(); parts = keep; }
 
   // ---- Vær fra Homey ----
   function getDevice(id, done) {
@@ -510,7 +586,6 @@
       if (desc) { el('desc').textContent = desc; }
 
       var feels = num(val(yr, 'measure_temperature.feels_like'), 0);
-      el('feels').textContent = feels !== null ? 'Føles som ' + feels + '°' : '';
 
       var lo = num(val(yr, 'measure_temperature.min_next_6_hours'), 0);
       var hi = num(val(yr, 'measure_temperature.max_next_6_hours'), 0);
@@ -518,10 +593,19 @@
 
       var mm = val(yr, 'measure_rain.next_6_hours');
       if (typeof mm === 'number') { el('rain').textContent = mm > 0 ? num(mm, 1) + ' mm' : 'Opphold'; }
+      state.rain6 = typeof mm === 'number' ? mm : null;
+      state.uv = val(yr, 'measure_ultraviolet');
 
       var w = num(val(yr, 'measure_wind_strength1'), 0);
       var d = DIR[String(val(yr, 'measure_wind_direction') || '').toUpperCase()];
       if (w !== null) { el('wind').textContent = w + ' m/s' + (d ? ' ' + d : ''); }
+      var rawWind = val(yr, 'measure_wind_strength1');
+      var windChanged = typeof rawWind === 'number' && Math.abs(rawWind - state.wind) >= 1;
+      if (typeof rawWind === 'number') { state.wind = rawWind; }
+      var bits = [];
+      if (feels !== null) { bits.push('Føles som ' + feels + '°'); }
+      if (w !== null) { bits.push('vind ' + w + ' m/s' + (d ? ' ' + d : '')); }
+      el('feels').textContent = bits.join(' · ');
 
       state.sunUp = String(val(yr, 'sunrise_time') || '').split(' ')[1] || '';
       state.sunDown = String(val(yr, 'sunset_time') || '').split(' ')[1] || '';
@@ -529,20 +613,108 @@
 
       var sc = forcedScene || sceneFrom(desc, val(yr, 'measure_rain.next_1_hour'), val(yr, 'measure_cloud_area_fraction'));
       var n = isNight();
-      if (sc !== state.scene || n !== state.night) { state.scene = sc; state.night = n; applyScene(); }
+      var tw = twilight();
+      if (sc !== state.scene || n !== state.night || tw !== state.tw || windChanged) { state.scene = sc; state.night = n; state.tw = tw; applyScene(); }
+      else { applyAlertOnly(); }
     });
+  }
+
+  // ---- Værmelding for dagen fra Yr (api.met.no) ----
+  function symScene(code) {
+    var c = String(code || '');
+    if (/thunder/.test(c)) { return 'thunder'; }
+    if (/sleet/.test(c)) { return 'sleet'; }
+    if (/snow/.test(c)) { return 'snow'; }
+    if (/rain/.test(c)) { return 'rain'; }
+    if (/fog/.test(c)) { return 'fog'; }
+    if (/clearsky|fair/.test(c)) { return 'clear'; }
+    if (/partlycloudy/.test(c)) { return 'partly'; }
+    return 'cloudy';
+  }
+  var metSeries = null;
+  function renderMet() {
+    if (!metSeries) { return; }
+    var now = new Date();
+    var eve = now.getHours() >= 18;
+    var defs = [[6, 12, 'Morgen'], [12, 18, 'Ettermiddag'], [18, 24, 'Kveld']];
+    var wanted = [], dayOff, k;
+    if (eve) {
+      for (k = 0; k < 3; k++) { wanted.push({ off: 1, def: defs[k] }); }
+    } else {
+      for (dayOff = 0; dayOff < 2 && wanted.length < 3; dayOff++) {
+        for (k = 0; k < 3 && wanted.length < 3; k++) {
+          // Ta med blokken hvis det er minst en time igjen av den.
+          if (dayOff === 0 && now.getHours() >= defs[k][1] - 1) { continue; }
+          wanted.push({ off: dayOff, def: defs[k] });
+        }
+      }
+    }
+    var html = '';
+    for (k = 0; k < wanted.length; k++) {
+      var w = wanted[k];
+      var start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + w.off, w.def[0]).getTime();
+      var end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + w.off, w.def[1]).getTime();
+      var lo = null, hi = null, mm = 0, sym = '', symAt = null;
+      for (var i = 0; i < metSeries.length; i++) {
+        var e = metSeries[i], t = Date.parse(e.time);
+        if (isNaN(t) || t < start || t >= end || !e.data) { continue; }
+        var temp = e.data.instant && e.data.instant.details ? e.data.instant.details.air_temperature : null;
+        if (typeof temp === 'number') { lo = lo === null ? temp : Math.min(lo, temp); hi = hi === null ? temp : Math.max(hi, temp); }
+        var one = e.data.next_1_hours;
+        if (one && one.details && typeof one.details.precipitation_amount === 'number') { mm += one.details.precipitation_amount; }
+        var six = e.data.next_6_hours;
+        if (six && six.summary && (symAt === null || t < symAt) && t <= start + 3600000) { sym = six.summary.symbol_code; symAt = t; }
+        if (!sym && one && one.summary) { sym = one.summary.symbol_code; }
+      }
+      if (lo === null) { continue; }
+      var a = num(lo, 0), b = num(hi, 0);
+      var label = !eve && w.off === 1 ? (w.def[0] === 6 ? 'I morgen tidlig' : 'I morgen ' + w.def[2].toLowerCase()) : w.def[2];
+      html += '<div class="blk"><div class="k">' + label + '</div><div class="i">' + iconSvg(symScene(sym), /_night/.test(sym)) + '</div>' +
+        '<div class="v">' + (a === b ? a + '°' : a + '° til ' + b + '°') + '</div>' +
+        '<div class="r">' + (mm >= 0.1 ? num(mm, 1) + ' mm' : 'Opphold') + '</div></div>';
+    }
+    if (!html) { return; }
+    el('fc').innerHTML = '<div class="label">' + (eve ? 'Været i morgen (Yr)' : 'Været videre (Yr)') + '</div>' + html;
+    el('fc').style.display = 'block';
+    el('chips').style.display = 'none';
+  }
+  function tickMet() {
+    if (!pos) { return; }
+    var lat = parseFloat(pos[1]).toFixed(4), lon = parseFloat(pos[2]).toFixed(4);
+    var x = new XMLHttpRequest();
+    x.open('GET', 'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + lat + '&lon=' + lon, true);
+    x.timeout = 10000;
+    x.onload = function () {
+      if (x.status !== 200) { return; }
+      try {
+        var d = JSON.parse(x.responseText);
+        if (d && d.properties && d.properties.timeseries) { metSeries = d.properties.timeseries; renderMet(); }
+      } catch (e) {}
+    };
+    x.send();
   }
 
   // ---- Avfall i dag og innetemperaturer fra Homey ----
   function tickHome() {
+    // Om morgenen (før 10): det som hentes i dag. Om kvelden (etter 18): det som hentes i morgen.
     getDevice(avfallId, function (dev) {
       if (!dev) { return; }
       var days = String(val(dev, 'next_pickup_days') || '');
       var type = String(val(dev, 'next_pickup_type') || '');
-      // Avfallet hentes om morgenen, så boblen vises bare fram til klokka 10.
-      var today = /^0\s*dag/i.test(days) && type && new Date().getHours() < 10;
-      el('waste').textContent = today ? '🗑️ Hentes i dag: ' + type : '';
-      el('waste').style.display = today ? 'inline-block' : 'none';
+      var h = new Date().getHours(), txt = '';
+      if (type && h < 10 && /^0\s*dag/i.test(days)) { txt = '🗑️ I dag: ' + type; }
+      else if (type && h >= 18 && /^1\s*dag/i.test(days)) { txt = '🗑️ I morgen: ' + type; }
+      el('waste').textContent = txt;
+      el('waste').style.display = txt ? 'inline-block' : 'none';
+    });
+    getDevice(postId, function (dev) {
+      if (!dev) { return; }
+      var when = String(val(dev, 'posten_sensor') || '').toLowerCase();
+      var h = new Date().getHours(), txt = '';
+      if (when === 'i dag' && h < 18) { txt = '📬 Post i dag'; }
+      else if (when === 'i morgen' && h >= 18) { txt = '📬 Post i morgen'; }
+      el('post').textContent = txt;
+      el('post').style.display = txt ? 'inline-block' : 'none';
     });
     for (var i = 0; i < rooms.length; i++) {
       (function (room) {
@@ -659,15 +831,16 @@
     dot.className = 'dot';
     dot.style.background = '#7ee0a1';
     h.appendChild(dot);
-    h.appendChild(document.createTextNode('I dag'));
+    var eve = evening();
+    h.appendChild(document.createTextNode(eve ? 'I morgen' : 'I dag'));
     s.appendChild(h);
 
     var fresh = data && data.date === todayIso();
-    var events = fresh ? (data.events || []) : [];
+    var events = !fresh ? [] : eve ? ((data.tomorrow && data.tomorrow.events) || []) : (data.events || []);
     if (!events.length) {
       var none = document.createElement('div');
       none.className = 'empty';
-      none.textContent = fresh ? '🎉 Ingen avtaler i dag' : 'Dagens avtaler er ikke hentet ennå.';
+      none.textContent = !fresh ? 'Avtalene er ikke hentet ennå.' : eve ? '🎉 Ingen avtaler i morgen' : '🎉 Ingen avtaler i dag';
       s.appendChild(none);
     }
     var max = 5;
@@ -711,7 +884,9 @@
       }).then(function (aes) {
         return subtle.decrypt({ name: 'AES-GCM', iv: unb64(f.iv) }, aes, unb64(f.ct));
       }).then(function (buf) {
-        renderCal(JSON.parse(new TextDecoder().decode(buf)));
+        calData = JSON.parse(new TextDecoder().decode(buf));
+        renderCal(calData);
+        showCount();
       })['catch'](function () { /* feil passord eller ødelagt fil: vis ingenting */ });
     };
     x.send();
@@ -735,6 +910,9 @@
   tickClock();
   tickWeather();
   tickHome();
+  tickMet();
+  setInterval(tickMet, 1800000);
+  setInterval(function () { renderMet(); if (calData) { renderCal(calData); } }, 600000);
   tickNews();
   tickCal();
   setInterval(tickClock, 5000);
