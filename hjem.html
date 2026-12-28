@@ -95,9 +95,11 @@
   .panel { background: rgba(8,20,45,0.5); border-radius: 3vh; padding: 2vh 2.6vh 1.4vh 2.6vh; margin-bottom: 2.4vh; }
   .panel h2 { margin: 0 0 0.8vh 0; font-size: 2.2vh; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; }
   .panel h2 .dot { display: inline-block; width: 1.4vh; height: 1.4vh; border-radius: 50%; margin-right: 1vh; }
-  .item { position: relative; padding: 0.65vh 0 0.65vh 5.6vw; }
-  .item .t { position: absolute; left: 0; top: 0.85vh; font-size: 2.1vh; opacity: 0.75; }
-  .item .h { display: block; font-size: 2.55vh; line-height: 3.2vh; max-height: 6.4vh; overflow: hidden;
+  .item { position: relative; padding: 0.65vh 0 0.65vh 6.4vw; }
+  .item .t .dot { display: inline-block; width: 1.2vh; height: 1.2vh; border-radius: 50%; margin-right: 0.9vh; }
+  .legend { float: right; margin-left: 1.6vw; font-size: 1.8vh; font-weight: 600; letter-spacing: 0.06em; opacity: 0.85; }
+  .item .t { position: absolute; left: 0; top: 1vh; font-size: 2.2vh; opacity: 0.8; }
+  .item .h { display: block; font-size: 2.8vh; line-height: 3.5vh; max-height: 7vh; overflow: hidden;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .ev { position: relative; padding: 0.7vh 0 0.7vh 10.5vw; min-height: 3.6vh; }
   .ev .w { position: absolute; left: 0; top: 0.55vh; width: 9.6vw; text-align: center; font-size: 2.2vh; font-weight: 800;
@@ -824,44 +826,83 @@
     if (!iso || isNaN(d.getTime())) { return ''; }
     return two(d.getHours()) + ':' + two(d.getMinutes());
   }
+  // Ord som sier lite om hva saken handler om.
+  var STOP = ' etter flere igjen skal sier seier ikke ikkje dette denne disse hadde hvor korleis hvordan mellom under rundt fordi eller også allerede fortsatt meir mer enn mot med for fra frå til ved blir blei ble vart har hatt kan vil må over inn ut der her det den dei som  ';
+  function keys(title) {
+    var words = String(title).toLowerCase().replace(/[^a-zæøå0-9 ]/g, ' ').split(/\s+/), out = {}, n = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w.length < 4 || STOP.indexOf(' ' + w + ' ') !== -1) { continue; }
+      var k = w.substring(0, 5); // samme stamme på bokmål og nynorsk: krysset / kryssa
+      if (!out[k]) { out[k] = true; n++; }
+    }
+    return { set: out, n: n };
+  }
+  function sameStory(a, b) {
+    var shared = 0;
+    for (var k in a.set) { if (b.set[k]) { shared++; } }
+    return shared >= 3 || (shared >= 2 && shared / Math.min(a.n, b.n) >= 0.5);
+  }
+  // Én felles liste: nyeste først, og saker som åpenbart handler om det samme vises bare én gang.
   function renderNews(data) {
     lastNews = data;
-    var maxItems = calShown ? 3 : 5;
+    var maxItems = calShown ? 6 : 9;
     var box = el('news');
     while (box.firstChild) { box.removeChild(box.firstChild); }
-    var sources = (data && data.sources) || [];
-    for (var i = 0; i < sources.length; i++) {
-      var s = document.createElement('div');
-      s.className = 'panel';
-      var h = document.createElement('h2');
+    var sources = (data && data.sources) || [], all = [], i, j;
+    for (i = 0; i < sources.length; i++) {
+      var items = sources[i].items || [];
+      for (j = 0; j < items.length; j++) {
+        all.push({ title: items[j].title, time: items[j].time, src: sources[i].name, t: Date.parse(items[j].time) || 0, k: keys(items[j].title) });
+      }
+    }
+    all.sort(function (a, b) { return b.t - a.t; });
+    var picked = [];
+    for (i = 0; i < all.length && picked.length < maxItems; i++) {
+      var dup = false;
+      for (j = 0; j < picked.length; j++) { if (sameStory(all[i].k, picked[j].k)) { dup = true; break; } }
+      if (!dup) { picked.push(all[i]); }
+    }
+
+    var s = document.createElement('div');
+    s.className = 'panel';
+    var h = document.createElement('h2');
+    h.appendChild(document.createTextNode('Nyheter'));
+    for (i = 0; i < sources.length; i++) {
+      var tag = document.createElement('span');
+      tag.className = 'legend';
+      var d0 = document.createElement('span');
+      d0.className = 'dot';
+      d0.style.background = DOTS[sources[i].name] || '#ffd84d';
+      tag.appendChild(d0);
+      tag.appendChild(document.createTextNode(sources[i].name));
+      h.appendChild(tag);
+    }
+    s.appendChild(h);
+    if (!picked.length) {
+      var none = document.createElement('div');
+      none.className = 'empty';
+      none.textContent = 'Ingen overskrifter hentet ennå.';
+      s.appendChild(none);
+    }
+    for (i = 0; i < picked.length; i++) {
+      var it = document.createElement('div');
+      it.className = 'item';
+      var t = document.createElement('span');
+      t.className = 't';
       var dot = document.createElement('span');
       dot.className = 'dot';
-      dot.style.background = DOTS[sources[i].name] || '#ffd84d';
-      h.appendChild(dot);
-      h.appendChild(document.createTextNode(sources[i].name));
-      s.appendChild(h);
-      var items = sources[i].items || [];
-      if (!items.length) {
-        var none = document.createElement('div');
-        none.className = 'empty';
-        none.textContent = 'Ingen overskrifter hentet ennå.';
-        s.appendChild(none);
-      }
-      for (var j = 0; j < items.length && j < maxItems; j++) {
-        var it = document.createElement('div');
-        it.className = 'item';
-        var t = document.createElement('span');
-        t.className = 't';
-        t.textContent = hhmm(items[j].time);
-        it.appendChild(t);
-        var hd = document.createElement('span');
-        hd.className = 'h';
-        hd.textContent = items[j].title;
-        it.appendChild(hd);
-        s.appendChild(it);
-      }
-      box.appendChild(s);
+      dot.style.background = DOTS[picked[i].src] || '#ffd84d';
+      t.appendChild(dot);
+      t.appendChild(document.createTextNode(hhmm(picked[i].time)));
+      it.appendChild(t);
+      var hd = document.createElement('span');
+      hd.className = 'h';
+      hd.textContent = picked[i].title;
+      it.appendChild(hd);
+      s.appendChild(it);
     }
+    box.appendChild(s);
     el('stamp').textContent = data && data.updated ? 'Overskrifter sist endret ' + hhmm(data.updated) : '';
   }
   function tickNews() {
@@ -907,7 +948,7 @@
       none.textContent = !fresh ? 'Avtalene er ikke hentet ennå.' : eve ? '🎉 Ingen avtaler i morgen' : '🎉 Ingen avtaler i dag';
       s.appendChild(none);
     }
-    var max = 5;
+    var max = 6;
     for (var i = 0; i < events.length && i < max; i++) {
       var e = events[i];
       var row = document.createElement('div');

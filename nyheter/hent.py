@@ -16,7 +16,7 @@ KILDER = [
     ("NRK", "https://www.nrk.no/toppsaker.rss"),
     ("Aftenposten", "https://www.aftenposten.no/rss"),
 ]
-ANTALL = 6
+ANTALL = 8
 UT = Path(__file__).resolve().parent.parent / "nyheter.json"
 
 
