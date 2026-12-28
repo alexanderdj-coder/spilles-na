@@ -247,8 +247,12 @@
   // Skydekke i prosent. Mangler tallet, brukes et anslag ut fra værteksten.
   function cloudPct() {
     if (forced.cloud >= 0) { return Math.min(100, forced.cloud); }
-    if (typeof state.cloud === 'number') { return Math.max(0, Math.min(100, state.cloud)); }
-    return { clear: 5, partly: 40, cloudy: 90 }[state.scene] || 95;
+    // Værteksten setter rammen, tallet finjusterer innenfor den. Prosenten fra Yr teller også tynne,
+    // høye skyer, så tallet alene gir en tyngre himmel enn symbolet deres viser.
+    var light = /lettskyet/.test(String(state.desc || '').toLowerCase());
+    var range = { clear: [0, 20], partly: light ? [15, 45] : [35, 65], cloudy: [70, 100] }[state.scene] || [70, 100];
+    if (typeof state.cloud !== 'number') { return (range[0] + range[1]) / 2; }
+    return Math.max(range[0], Math.min(range[1], state.cloud));
   }
   // Nedbør i mm per time. 0 = yr, 1 = lett, 2 = middels, 3 = kraftig.
   function rainLevel() {
@@ -644,6 +648,7 @@
       if (!yr) { return; }
       var desc = val(yr, 'weather_description');
       if (desc) { el('desc').textContent = desc; }
+      state.desc = desc || '';
 
       var feels = num(val(yr, 'measure_temperature.feels_like'), 0);
 
