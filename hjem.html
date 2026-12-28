@@ -126,6 +126,18 @@
   .empty { font-size: 2.6vh; opacity: 0.75; padding: 0.6vh 0; }
   #stamp { position: absolute; right: 1vw; bottom: -3.4vh; font-size: 1.8vh; opacity: 0.7; text-shadow: 0 0.2vh 0.8vh rgba(0,0,0,0.5); }
   #msg { position: absolute; left: 4vw; bottom: 1.5vh; font-size: 2.2vh; opacity: 0.85; display: none; text-shadow: 0 0.2vh 0.8vh rgba(0,0,0,0.5); }
+
+  /* Små skjermer (kjøkkenskjermen): ?liten=1 gir større tekst nederst til venstre, færre nyheter og ingen sollinje. */
+  body.liten #sun { display: none !important; }
+  body.liten #fc .label, body.liten #inne .label { font-size: 2.2vh; }
+  body.liten .blk { width: 13.4vw; height: 12vh; margin-right: 0.6vw; }
+  body.liten .blk .k { font-size: 2.2vh; top: 1vh; }
+  body.liten .blk .i { width: 5.4vh; height: 5.4vh; top: 4.4vh; left: 0.7vh; }
+  body.liten .blk .v { font-size: 3.1vh; left: 6.6vh; top: 4vh; }
+  body.liten .blk .r { font-size: 2.3vh; left: 6.6vh; top: 8vh; }
+  body.liten .room { font-size: 3vh; padding: 0.9vh 1.5vh; }
+  body.liten .room.house { font-size: 3.3vh; }
+  body.liten #feels { font-size: 2.9vh; }
 </style>
 </head>
 <body>
@@ -226,6 +238,7 @@
   var p = {};
   readParams(window.location.search, p);
   readParams(window.location.hash, p);
+  if (p.liten) { document.body.className += ' liten'; }
 
   var idRe = /^[0-9a-f-]{36}$/i;
   var homeyId = /^[0-9a-f]{24}$/i.test(p.homey || '') ? p.homey : '';
@@ -319,6 +332,7 @@
       txt = now < up ? '🌅 Sol opp ' + state.sunUp + '   🌇 Sol ned ' + state.sunDown : '🌇 Sol ned ' + state.sunDown;
     }
     if (!txt && (up === null || down === null || now >= down || now < up)) { txt = '🌙 ' + moonName(moonPhase(d)); }
+    if (/\bliten\b/.test(document.body.className)) { txt = ''; }   // små skjermer viser ikke sollinjen
     el('sun').textContent = txt;
     el('sun').style.display = txt ? 'block' : 'none';
   }
@@ -901,7 +915,7 @@
   // Én felles liste: nyeste først, og saker som åpenbart handler om det samme vises bare én gang.
   function renderNews(data) {
     lastNews = data;
-    var maxItems = calShown ? 6 : 9;
+    var maxItems = p.liten ? (calShown ? 4 : 6) : (calShown ? 6 : 9);
     var box = el('news');
     while (box.firstChild) { box.removeChild(box.firstChild); }
     var sources = (data && data.sources) || [], all = [], i, j;
