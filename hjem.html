@@ -138,6 +138,8 @@
   body.liten .room { font-size: 3vh; padding: 0.9vh 1.5vh; }
   body.liten .room.house { font-size: 3.3vh; }
   body.liten #feels { font-size: 2.9vh; }
+  body.liten .item .h { font-size: 3.5vh; line-height: 4.3vh; max-height: 8.6vh; }
+  body.liten .item .t { font-size: 2.6vh; }
 </style>
 </head>
 <body>
@@ -1009,6 +1011,10 @@
     h.appendChild(document.createTextNode(eve ? 'I morgen' : 'I dag'));
     s.appendChild(h);
 
+    // Rett etter midnatt er filen fra i går. Da er gårsdagens «i morgen» dagens avtaler.
+    if (data && data.date !== todayIso() && data.tomorrow && data.tomorrow.date === todayIso()) {
+      data = { date: todayIso(), events: data.tomorrow.events || [], tomorrow: null, countdowns: [] };
+    }
     var fresh = data && data.date === todayIso();
     var events = !fresh ? [] : eve ? ((data.tomorrow && data.tomorrow.events) || []) : (data.events || []);
     if (!events.length) {
