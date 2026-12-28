@@ -7,60 +7,122 @@
 <meta name="referrer" content="no-referrer">
 <title>Hjem</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #0e1116; color: #f2f4f7; overflow: hidden;
-    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  #wrap { position: absolute; top: 6vh; left: 5vw; right: 5vw; bottom: 6vh; }
-  #left { position: absolute; top: 0; left: 0; width: 40%; height: 100%; }
-  #right { position: absolute; top: 0; right: 0; width: 55%; height: 100%; }
-  #news { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
+  html, body { margin: 0; height: 100%; overflow: hidden; color: #fff; background: #1b2a4a;
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 
-  #clock { font-size: 17vh; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
-  #date { font-size: 3.6vh; margin-top: 1.4vh; color: #aab2bf; }
+  /* ---- Himmel ---- */
+  #sky { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  #fx { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  #sunwrap, #moonwrap { position: absolute; left: 36vw; top: 5vh; width: 20vh; height: 20vh; display: none; }
+  #sunwrap svg, #moonwrap svg { width: 100%; height: 100%; overflow: visible; }
+  #rays { -webkit-transform-origin: 50% 50%; transform-origin: 50% 50%; -webkit-animation: spin 60s linear infinite; animation: spin 60s linear infinite; }
+  @-webkit-keyframes spin { to { -webkit-transform: rotate(360deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .cloud { position: absolute; left: -40vw; -webkit-animation: drift linear infinite; animation: drift linear infinite; display: none; }
+  .cloud svg { width: 100%; height: 100%; }
+  @-webkit-keyframes drift { from { -webkit-transform: translateX(0); } to { -webkit-transform: translateX(150vw); } }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(150vw); } }
+  #c1 { top: 4vh; width: 30vw; height: 15vh; opacity: 0.9; -webkit-animation-duration: 140s; animation-duration: 140s; -webkit-animation-delay: -50s; animation-delay: -50s; }
+  #c2 { top: 22vh; width: 22vw; height: 11vh; opacity: 0.75; -webkit-animation-duration: 190s; animation-duration: 190s; -webkit-animation-delay: -120s; animation-delay: -120s; }
+  #c3 { top: 1vh; width: 26vw; height: 13vh; opacity: 0.65; -webkit-animation-duration: 230s; animation-duration: 230s; -webkit-animation-delay: -10s; animation-delay: -10s; }
+  #c4 { top: 13vh; width: 36vw; height: 18vh; opacity: 0.85; -webkit-animation-duration: 170s; animation-duration: 170s; -webkit-animation-delay: -95s; animation-delay: -95s; }
+
+  .fog { position: absolute; left: -20vw; width: 140vw; height: 22vh; border-radius: 50%; background: rgba(255,255,255,0.22);
+    -webkit-filter: blur(4vh); filter: blur(4vh); display: none; -webkit-animation: sway 40s ease-in-out infinite alternate; animation: sway 40s ease-in-out infinite alternate; }
+  #f1 { top: 28vh; } #f2 { top: 52vh; -webkit-animation-duration: 55s; animation-duration: 55s; } #f3 { top: 74vh; -webkit-animation-duration: 70s; animation-duration: 70s; }
+  @-webkit-keyframes sway { from { -webkit-transform: translateX(-6vw); } to { -webkit-transform: translateX(6vw); } }
+  @keyframes sway { from { transform: translateX(-6vw); } to { transform: translateX(6vw); } }
+
+  #hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 24vh; }
+  #hills svg { width: 100%; height: 100%; display: block; }
+
+  /* ---- Innhold ---- */
+  #wrap { position: absolute; top: 5vh; left: 4vw; right: 4vw; bottom: 5vh; }
+  #left { position: absolute; top: 0; left: 0; width: 43%; height: 100%; text-shadow: 0 0.3vh 1.2vh rgba(0,0,0,0.35); }
+  #right { position: absolute; top: 0; right: 0; width: 52%; height: 100%; }
+
+  #hello { font-size: 4.2vh; font-weight: 700; }
+  #clock { font-size: 17vh; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-top: 0.5vh; }
+  #date { font-size: 3.6vh; font-weight: 600; margin-top: 1vh; }
   #date:first-letter { text-transform: uppercase; }
 
-  #now { margin-top: 7vh; }
-  .label { font-size: 2.4vh; text-transform: uppercase; letter-spacing: 0.12em; color: #7f8896; }
-  #temp { font-size: 13vh; font-weight: 600; line-height: 1.1; margin-top: 0.5vh; }
-  #desc { font-size: 4vh; margin-top: 0.5vh; }
-  #feels { font-size: 2.8vh; color: #aab2bf; margin-top: 0.8vh; }
+  #now { position: relative; margin-top: 4vh; height: 20vh; }
+  #icon { position: absolute; left: 0; top: 0; width: 20vh; height: 20vh; }
+  #icon svg { width: 100%; height: 100%; overflow: visible; }
+  #nowtext { position: absolute; left: 23vh; top: 0.5vh; right: 0; }
+  #temp { font-size: 12vh; font-weight: 800; line-height: 1; }
+  #desc { font-size: 4vh; font-weight: 700; margin-top: 0.8vh; }
+  #feels { font-size: 2.7vh; margin-top: 0.4vh; opacity: 0.9; }
 
-  #forecast { margin-top: 5vh; }
-  .row { font-size: 3.1vh; margin-top: 1.4vh; }
-  .row span.k { display: inline-block; width: 12vw; color: #aab2bf; }
-  #sun { font-size: 2.6vh; color: #7f8896; margin-top: 3vh; }
+  #tip { display: inline-block; margin-top: 3vh; padding: 1.5vh 2.4vh; border-radius: 3vh; font-size: 3.2vh; font-weight: 700;
+    background: #ffd84d; color: #3a2c00; text-shadow: none; box-shadow: 0 0.6vh 2vh rgba(0,0,0,0.22); }
 
-  .source { margin-bottom: 3vh; }
-  .source h2 { margin: 0 0 0.8vh 0; font-size: 2.2vh; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.12em; color: #7f8896; border-bottom: 0.2vh solid #262c36; padding-bottom: 0.8vh; }
-  .item { position: relative; padding: 0.7vh 0 0.7vh 6.2vw; }
-  .item .t { position: absolute; left: 0; top: 0.9vh; font-size: 2.2vh; color: #7f8896; }
-  .item .h { display: block; font-size: 2.6vh; line-height: 3.25vh; max-height: 6.5vh; overflow: hidden;
+  #chips { margin-top: 3vh; white-space: nowrap; }
+  .chip { display: inline-block; vertical-align: top; margin-right: 1vw; padding: 1.3vh 1.8vh; border-radius: 2.4vh;
+    background: rgba(8,20,45,0.42); }
+  .chip .k { font-size: 1.9vh; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.85; }
+  .chip .v { font-size: 3vh; font-weight: 700; margin-top: 0.3vh; }
+  #sun { font-size: 2.3vh; margin-top: 1.8vh; opacity: 0.95; }
+
+  .panel { background: rgba(8,20,45,0.5); border-radius: 3vh; padding: 2vh 2.6vh 1.4vh 2.6vh; margin-bottom: 2.4vh; }
+  .panel h2 { margin: 0 0 0.8vh 0; font-size: 2.2vh; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; }
+  .panel h2 .dot { display: inline-block; width: 1.4vh; height: 1.4vh; border-radius: 50%; margin-right: 1vh; }
+  .item { position: relative; padding: 0.65vh 0 0.65vh 5.6vw; }
+  .item .t { position: absolute; left: 0; top: 0.85vh; font-size: 2.1vh; opacity: 0.75; }
+  .item .h { display: block; font-size: 2.55vh; line-height: 3.2vh; max-height: 6.4vh; overflow: hidden;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .empty { font-size: 2.8vh; color: #7f8896; padding-top: 1vh; }
-  #stamp { position: absolute; right: 0; bottom: -3.5vh; font-size: 1.9vh; color: #4d5562; }
-  #msg { position: absolute; top: 45%; left: 10%; width: 80%; color: #888; font-size: 3vh; text-align: center; display: none; }
+  .empty { font-size: 2.6vh; opacity: 0.75; padding: 0.6vh 0; }
+  #stamp { position: absolute; right: 1vw; bottom: -3.4vh; font-size: 1.8vh; opacity: 0.7; text-shadow: 0 0.2vh 0.8vh rgba(0,0,0,0.5); }
+  #msg { position: absolute; left: 4vw; bottom: 1.5vh; font-size: 2.2vh; opacity: 0.85; display: none; text-shadow: 0 0.2vh 0.8vh rgba(0,0,0,0.5); }
 </style>
 </head>
 <body>
+<div id="sky"></div>
+<div id="sunwrap"><svg viewBox="-110 -110 220 220">
+  <g id="rays" fill="#ffd84d"></g>
+  <circle r="62" fill="#ffd84d"/><circle r="62" fill="none" stroke="#ffb300" stroke-width="5"/>
+  <circle cx="-22" cy="-10" r="7" fill="#5a3b00"/><circle cx="22" cy="-10" r="7" fill="#5a3b00"/>
+  <path d="M-26 16 Q0 42 26 16" fill="none" stroke="#5a3b00" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="-40" cy="12" r="9" fill="#ff9a8a" opacity="0.6"/><circle cx="40" cy="12" r="9" fill="#ff9a8a" opacity="0.6"/>
+</svg></div>
+<div id="moonwrap"><svg viewBox="-110 -110 220 220">
+  <circle r="70" fill="#fdf6d8"/><circle cx="-34" cy="-34" r="12" fill="#e8dfb6"/><circle cx="38" cy="30" r="9" fill="#e8dfb6"/><circle cx="-30" cy="40" r="7" fill="#e8dfb6"/>
+  <path d="M8 -12 q9 -9 18 0" fill="none" stroke="#6b6240" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-28 -12 q9 -9 18 0" fill="none" stroke="#6b6240" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-14 16 Q0 28 14 16" fill="none" stroke="#6b6240" stroke-width="5" stroke-linecap="round"/>
+</svg></div>
+<canvas id="fx"></canvas>
+<div class="cloud" id="c1"></div><div class="cloud" id="c2"></div><div class="cloud" id="c3"></div><div class="cloud" id="c4"></div>
+<div class="fog" id="f1"></div><div class="fog" id="f2"></div><div class="fog" id="f3"></div>
+<div id="hills"><svg viewBox="0 0 1600 260" preserveAspectRatio="none">
+  <path id="hillBack" d="M0 150 Q250 40 520 130 T1050 110 T1600 140 V260 H0 Z"/>
+  <path id="hillFront" d="M0 210 Q300 110 640 190 T1250 170 T1600 200 V260 H0 Z"/>
+</svg></div>
+
 <div id="wrap">
   <div id="left">
+    <div id="hello"></div>
     <div id="clock">--:--</div>
     <div id="date"></div>
 
     <div id="now">
-      <div class="label">Ute nå</div>
-      <div id="temp">–</div>
-      <div id="desc"></div>
-      <div id="feels"></div>
+      <div id="icon"></div>
+      <div id="nowtext">
+        <div id="temp">–</div>
+        <div id="desc"></div>
+        <div id="feels"></div>
+      </div>
     </div>
 
-    <div id="forecast">
-      <div class="label">Neste 6 timer (Yr)</div>
-      <div class="row"><span class="k">Temperatur</span><span id="range">–</span></div>
-      <div class="row"><span class="k">Nedbør</span><span id="rain">–</span></div>
-      <div class="row"><span class="k">Vind</span><span id="wind">–</span></div>
-      <div id="sun"></div>
+    <div id="tip" style="display:none"></div>
+
+    <div id="chips">
+      <div class="chip"><div class="k">Neste 6 timer</div><div class="v" id="range">–</div></div>
+      <div class="chip"><div class="k">Nedbør</div><div class="v" id="rain">–</div></div>
+      <div class="chip"><div class="k">Vind</div><div class="v" id="wind">–</div></div>
     </div>
+    <div id="sun"></div>
   </div>
 
   <div id="right">
@@ -72,7 +134,7 @@
 
 <script>
 /*
-  Hjemskjerm for TV: klokke, vær og nyhetsoverskrifter.
+  Hjemskjerm for TV: klokke, vær og nyhetsoverskrifter. Bakgrunnen følger været.
 
   Åpnes med  hjem.html#homey=<Homey-ID>&key=<API-nøkkel med kun «Vis enheter»>&ute=<enhets-ID utetemperatur>&yr=<enhets-ID værvarsel>
   Alt etter # blir værende i nettleseren og sendes ikke til serveren siden ligger på.
@@ -80,6 +142,8 @@
   Vær leses fra enheter i Homey. Overskriftene ligger i nyheter.json ved siden av denne fila,
   og hentes fra RSS-strømmene til NRK og Aftenposten av en planlagt jobb.
   Siden inneholder ingen adresser eller nøkler selv.
+
+  For å se et bestemt vær uten Homey: legg til ?scene=snow|rain|sleet|thunder|fog|cloudy|partly|clear og &natt=1 eller 0.
 */
 (function () {
   function readParams(str, into) {
@@ -106,16 +170,206 @@
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function num(v, decimals) {
     if (typeof v !== 'number' || isNaN(v)) { return null; }
-    return v.toFixed(decimals).replace('.', ',').replace(/^-/, '\u2212');
+    var s = v.toFixed(decimals);
+    if (parseFloat(s) === 0) { s = (0).toFixed(decimals); }
+    return s.replace('.', ',').replace(/^-/, '\u2212');
   }
 
   var DAYS = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'];
   var MONTHS = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
 
+  // ---- Tilstand ----
+  var state = { scene: 'cloudy', night: false, temp: null, sunUp: '', sunDown: '' };
+  var forcedScene = /^(snow|rain|sleet|thunder|fog|cloudy|partly|clear)$/.test(p.scene || '') ? p.scene : '';
+  var forcedNight = p.natt === '1' ? true : (p.natt === '0' ? false : null);
+
+  function minutes(hhmm) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(hhmm || '');
+    return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null;
+  }
+  function isNight() {
+    if (forcedNight !== null) { return forcedNight; }
+    var d = new Date();
+    var now = d.getHours() * 60 + d.getMinutes();
+    var up = minutes(state.sunUp), down = minutes(state.sunDown);
+    if (up === null || down === null) { up = 7 * 60; down = 19 * 60; }
+    return now < up || now >= down;
+  }
+
   function tickClock() {
     var d = new Date();
-    el('clock').textContent = two(d.getHours()) + ':' + two(d.getMinutes());
+    var h = d.getHours();
+    el('clock').textContent = two(h) + ':' + two(d.getMinutes());
     el('date').textContent = DAYS[d.getDay()] + ' ' + d.getDate() + '. ' + MONTHS[d.getMonth()];
+    el('hello').textContent = h < 5 ? 'God natt!' : h < 10 ? 'God morgen!' : h < 12 ? 'God formiddag!' : h < 18 ? 'God ettermiddag!' : 'God kveld!';
+    var n = isNight();
+    if (n !== state.night) { state.night = n; applyScene(); }
+  }
+
+  // ---- Fra værtekst til scene ----
+  function sceneFrom(desc, rainMm, cloud) {
+    var s = String(desc || '').toLowerCase();
+    if (/torden|lyn/.test(s)) { return 'thunder'; }
+    if (/sludd/.test(s)) { return 'sleet'; }
+    if (/sn[øo]/.test(s)) { return 'snow'; }
+    if (/regn|byge|duskregn/.test(s)) { return 'rain'; }
+    if (/tåke|dis/.test(s)) { return 'fog'; }
+    if (/klar|sol/.test(s)) { return 'clear'; }
+    if (/lettskyet|delvis/.test(s)) { return 'partly'; }
+    if (/sky/.test(s)) { return 'cloudy'; }
+    if (typeof rainMm === 'number' && rainMm > 0.2) { return 'rain'; }
+    if (typeof cloud === 'number') { return cloud < 20 ? 'clear' : cloud < 65 ? 'partly' : 'cloudy'; }
+    return 'cloudy';
+  }
+
+  var SKY = {
+    clear:   { day: ['#2f8fe6', '#8ccbff'], night: ['#070d2b', '#27346b'] },
+    partly:  { day: ['#3d97e6', '#a9d6fb'], night: ['#0a1233', '#2c3a70'] },
+    cloudy:  { day: ['#6f879e', '#b4c4d1'], night: ['#141b2b', '#39445a'] },
+    rain:    { day: ['#48607a', '#8399ad'], night: ['#0f1724', '#2a384c'] },
+    sleet:   { day: ['#5b7590', '#a3b6c6'], night: ['#121b2c', '#33435b'] },
+    snow:    { day: ['#5f88b3', '#c4d9ec'], night: ['#12224a', '#48608f'] },
+    fog:     { day: ['#7c8d99', '#bcc7ce'], night: ['#1f262f', '#48515b'] },
+    thunder: { day: ['#343a52', '#6a6f88'], night: ['#0c0e1c', '#2d3048'] }
+  };
+
+  function cloudSvg(fill) {
+    return '<svg viewBox="0 0 200 100" preserveAspectRatio="none"><path fill="' + fill + '" d="M40 90 a30 30 0 0 1 6 -59 a42 42 0 0 1 80 -6 a34 34 0 0 1 38 65 z"/></svg>';
+  }
+
+  // Stort værikon ved siden av temperaturen.
+  function iconSvg(scene, night) {
+    var sun = '<circle cx="62" cy="58" r="30" fill="#ffd84d" stroke="#ffb300" stroke-width="4"/>';
+    var moon = '<circle cx="62" cy="58" r="28" fill="#fdf6d8"/><circle cx="52" cy="50" r="6" fill="#e8dfb6"/><circle cx="72" cy="66" r="4" fill="#e8dfb6"/>';
+    var shape = 'd="M60 150 a30 30 0 0 1 6 -59 a42 42 0 0 1 80 -6 a34 34 0 0 1 38 65 z"';
+    var cloudLight = '<path fill="#ffffff" ' + shape + '/>';
+    var cloudGrey = '<path fill="#d3dce5" ' + shape + '/>';
+    var cloudDark = '<path fill="#8792a3" ' + shape + '/>';
+    var face = '<circle cx="104" cy="112" r="5" fill="#4a5563"/><circle cx="136" cy="112" r="5" fill="#4a5563"/><path d="M106 128 Q120 140 134 128" fill="none" stroke="#4a5563" stroke-width="5" stroke-linecap="round"/>';
+    var drops = '<g stroke="#6fc3ff" stroke-width="8" stroke-linecap="round"><path d="M82 168 l-8 22"/><path d="M118 168 l-8 22"/><path d="M154 168 l-8 22"/></g>';
+    var flakes = '<g fill="#ffffff"><circle cx="80" cy="176" r="8"/><circle cx="118" cy="190" r="8"/><circle cx="156" cy="176" r="8"/></g>';
+    var bolt = '<path fill="#ffd84d" stroke="#ffb300" stroke-width="3" d="M124 156 l-26 34 h18 l-10 26 l34 -40 h-18 l12 -20 z"/>';
+    var lines = '<g stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.9"><path d="M40 172 h130"/><path d="M60 194 h130"/></g>';
+    var body = '';
+    var orb = night ? moon : sun;
+    if (scene === 'clear') {
+      body = night
+        ? '<g transform="translate(4 12) scale(1.7)">' + moon + '</g>'
+        : '<g transform="translate(4 12) scale(1.7)">' + sun + '<circle cx="52" cy="54" r="3.5" fill="#5a3b00"/><circle cx="72" cy="54" r="3.5" fill="#5a3b00"/><path d="M50 66 Q62 78 74 66" fill="none" stroke="#5a3b00" stroke-width="3.5" stroke-linecap="round"/></g>';
+    } else if (scene === 'partly') { body = orb + cloudLight + face; }
+    else if (scene === 'cloudy') { body = cloudGrey + face; }
+    else if (scene === 'rain') { body = cloudGrey + face + drops; }
+    else if (scene === 'sleet') { body = cloudGrey + face + '<g stroke="#6fc3ff" stroke-width="8" stroke-linecap="round"><path d="M82 168 l-8 22"/><path d="M154 168 l-8 22"/></g><circle cx="116" cy="186" r="8" fill="#fff"/>'; }
+    else if (scene === 'snow') { body = cloudLight + face + flakes; }
+    else if (scene === 'fog') { body = cloudGrey + face + lines; }
+    else if (scene === 'thunder') { body = cloudDark + bolt; }
+    return '<svg viewBox="0 0 220 220">' + body + '</svg>';
+  }
+
+  function tipFor(scene, t) {
+    if (typeof t !== 'number') { return ''; }
+    if (scene === 'rain' || scene === 'thunder') { return t < 3 ? '☔ Regntøy, støvler og noe varmt under' : '☔ Regntøy og støvler i dag'; }
+    if (scene === 'sleet') { return '🧤 Vått og kaldt. Regntøy, lue og votter'; }
+    if (t <= -8) { return '🥶 Skikkelig kaldt! Ull, dress, lue og votter'; }
+    if (scene === 'snow') { return '⛄ Snøvær! Dress, lue og votter'; }
+    if (t < 0) { return '🧣 Kuldegrader. Husk lue og votter'; }
+    if (t < 6) { return '🧥 Varm jakke og lue'; }
+    if (t < 13) { return '🧥 Jakke er lurt i dag'; }
+    if (t < 20) { return '👕 Genser holder fint'; }
+    return scene === 'clear' || scene === 'partly' ? '😎 Shorts og solkrem!' : '👕 Varmt ute. T-skjorte holder';
+  }
+
+  // ---- Partikler: snø, regn, stjerner, lyn ----
+  var cv = el('fx'), cx = cv.getContext('2d');
+  var W = 0, H = 0, parts = [], stars = [], flash = 0, nextFlash = 0;
+  function resize() {
+    W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
+    stars = [];
+    for (var i = 0; i < 90; i++) { stars.push({ x: Math.random() * W, y: Math.random() * H * 0.6, r: Math.random() * 1.6 + 0.4, p: Math.random() * 6.28 }); }
+  }
+  function makeParts() {
+    parts = [];
+    var sc = state.scene, n = 0, i;
+    if (sc === 'snow') { n = 130; } else if (sc === 'rain' || sc === 'thunder') { n = 150; } else if (sc === 'sleet') { n = 140; }
+    for (i = 0; i < n; i++) {
+      var snow = sc === 'snow' || (sc === 'sleet' && i % 2 === 0);
+      parts.push({
+        snow: snow, x: Math.random() * W, y: Math.random() * H,
+        r: snow ? Math.random() * 3.2 + 1.2 : 0,
+        v: snow ? Math.random() * 0.9 + 0.5 : Math.random() * 7 + 11,
+        w: Math.random() * 6.28, len: Math.random() * 14 + 12
+      });
+    }
+  }
+  var last = 0;
+  function frame(ts) {
+    var dt = Math.min(50, ts - last || 16) / 16.7; last = ts;
+    cx.clearRect(0, 0, W, H);
+    var i, q, unit = H / 1080;
+    var clearSky = state.scene === 'clear' || state.scene === 'partly';
+    if (state.night && clearSky) {
+      for (i = 0; i < stars.length; i++) {
+        q = stars[i];
+        cx.globalAlpha = 0.45 + 0.45 * Math.sin(ts / 900 + q.p);
+        cx.fillStyle = '#ffffff';
+        cx.beginPath(); cx.arc(q.x, q.y, q.r * unit * 1.4, 0, 6.28); cx.fill();
+      }
+      cx.globalAlpha = 1;
+    }
+    for (i = 0; i < parts.length; i++) {
+      q = parts[i];
+      if (q.snow) {
+        q.y += q.v * dt * unit * 1.6; q.w += 0.02 * dt; q.x += Math.sin(q.w) * 0.6 * dt * unit;
+        if (q.y > H + 10) { q.y = -10; q.x = Math.random() * W; }
+        cx.globalAlpha = 0.9; cx.fillStyle = '#ffffff';
+        cx.beginPath(); cx.arc(q.x, q.y, q.r * unit * 1.5, 0, 6.28); cx.fill();
+      } else {
+        q.y += q.v * dt * unit * 1.5; q.x -= q.v * 0.18 * dt * unit;
+        if (q.y > H + 20) { q.y = -20; q.x = Math.random() * (W * 1.1); }
+        cx.globalAlpha = 0.55; cx.strokeStyle = '#cfe8ff'; cx.lineWidth = 2 * unit;
+        cx.beginPath(); cx.moveTo(q.x, q.y); cx.lineTo(q.x - q.len * 0.18 * unit, q.y + q.len * unit); cx.stroke();
+      }
+    }
+    cx.globalAlpha = 1;
+    if (state.scene === 'thunder') {
+      if (ts > nextFlash) { flash = 1; nextFlash = ts + 6000 + Math.random() * 9000; }
+      if (flash > 0.02) { cx.fillStyle = 'rgba(255,255,240,' + (flash * 0.35) + ')'; cx.fillRect(0, 0, W, H); flash *= 0.86; }
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  // ---- Sett scenen ----
+  function show(id, on) { el(id).style.display = on ? 'block' : 'none'; }
+  function applyScene() {
+    var sc = state.scene, night = state.night;
+    var pal = SKY[sc][night ? 'night' : 'day'];
+    el('sky').style.background = 'linear-gradient(to bottom, ' + pal[0] + ' 0%, ' + pal[1] + ' 100%)';
+
+    var orb = sc === 'clear' || sc === 'partly';
+    show('sunwrap', orb && !night);
+    show('moonwrap', orb && night);
+
+    var cloudFill = (sc === 'rain' || sc === 'thunder' || sc === 'sleet') ? (night ? '#3c4759' : '#aab6c4')
+      : sc === 'cloudy' || sc === 'fog' ? (night ? '#4a5568' : '#dfe6ec') : (night ? '#55618a' : '#ffffff');
+    var count = sc === 'clear' ? 0 : sc === 'partly' ? 2 : 4;
+    var ids = ['c1', 'c2', 'c3', 'c4'];
+    for (var i = 0; i < ids.length; i++) {
+      el(ids[i]).innerHTML = cloudSvg(cloudFill);
+      show(ids[i], i < count);
+    }
+    show('f1', sc === 'fog'); show('f2', sc === 'fog'); show('f3', sc === 'fog');
+
+    var white = sc === 'snow' || (typeof state.temp === 'number' && state.temp < -1 && sc !== 'rain');
+    var back = white ? (night ? '#7f93b8' : '#dfe9f3') : (night ? '#12301f' : '#4f9a56');
+    var front = white ? (night ? '#a9b9d6' : '#f7fafd') : (night ? '#1a4029' : '#6dbb5f');
+    el('hillBack').setAttribute('fill', back);
+    el('hillFront').setAttribute('fill', front);
+
+    el('icon').innerHTML = iconSvg(sc, night);
+    var tip = tipFor(sc, state.temp);
+    el('tip').textContent = tip;
+    el('tip').style.display = tip ? 'inline-block' : 'none';
+    makeParts();
   }
 
   // ---- Vær fra Homey ----
@@ -138,12 +392,16 @@
     var c = dev && dev.capabilitiesObj && dev.capabilitiesObj[cap];
     return c && c.value !== null && c.value !== undefined ? c.value : null;
   }
-  var DIR = { N: 'nord', NE: 'nordøst', E: 'øst', SE: 'sørøst', S: 'sør', SW: 'sørvest', W: 'vest', NW: 'nordvest' };
+  var DIR = { N: 'N', NE: 'NØ', E: 'Ø', SE: 'SØ', S: 'S', SW: 'SV', W: 'V', NW: 'NV' };
 
   function tickWeather() {
     getDevice(uteId, function (ute) {
-      var t = num(val(ute, 'measure_temperature'), 1);
-      if (t !== null) { el('temp').textContent = t + '°'; }
+      var raw = val(ute, 'measure_temperature');
+      var t = num(raw, 1);
+      if (t !== null) {
+        el('temp').textContent = t + '°';
+        if (raw !== state.temp) { state.temp = raw; applyScene(); }
+      }
     });
     getDevice(yrId, function (yr) {
       if (!yr) { return; }
@@ -155,29 +413,27 @@
 
       var lo = num(val(yr, 'measure_temperature.min_next_6_hours'), 0);
       var hi = num(val(yr, 'measure_temperature.max_next_6_hours'), 0);
-      if (lo !== null && hi !== null) {
-        el('range').textContent = lo === hi ? lo + '°' : lo + '° til ' + hi + '°';
-      }
+      if (lo !== null && hi !== null) { el('range').textContent = lo === hi ? lo + '°' : lo + '° til ' + hi + '°'; }
 
       var mm = val(yr, 'measure_rain.next_6_hours');
-      if (typeof mm === 'number') {
-        el('rain').textContent = mm > 0 ? num(mm, 1) + ' mm' : 'Opphold';
-      }
+      if (typeof mm === 'number') { el('rain').textContent = mm > 0 ? num(mm, 1) + ' mm' : 'Opphold'; }
 
       var w = num(val(yr, 'measure_wind_strength1'), 0);
-      var g = num(val(yr, 'measure_gust_strength1'), 0);
       var d = DIR[String(val(yr, 'measure_wind_direction') || '').toUpperCase()];
-      if (w !== null) {
-        el('wind').textContent = w + ' m/s' + (d ? ' fra ' + d : '') + (g !== null ? ', kast ' + g : '');
-      }
+      if (w !== null) { el('wind').textContent = w + ' m/s' + (d ? ' ' + d : ''); }
 
-      var up = String(val(yr, 'sunrise_time') || '').split(' ')[1];
-      var down = String(val(yr, 'sunset_time') || '').split(' ')[1];
-      el('sun').textContent = up && down ? 'Sol opp ' + up + ' · sol ned ' + down : '';
+      state.sunUp = String(val(yr, 'sunrise_time') || '').split(' ')[1] || '';
+      state.sunDown = String(val(yr, 'sunset_time') || '').split(' ')[1] || '';
+      el('sun').textContent = state.sunUp && state.sunDown ? '🌅 Sol opp ' + state.sunUp + '   🌇 Sol ned ' + state.sunDown : '';
+
+      var sc = forcedScene || sceneFrom(desc, val(yr, 'measure_rain.next_1_hour'), val(yr, 'measure_cloud_area_fraction'));
+      var n = isNight();
+      if (sc !== state.scene || n !== state.night) { state.scene = sc; state.night = n; applyScene(); }
     });
   }
 
   // ---- Nyheter fra nyheter.json ----
+  var DOTS = { NRK: '#4fc3f7', Aftenposten: '#ff8a65' };
   function hhmm(iso) {
     var d = new Date(iso);
     if (!iso || isNaN(d.getTime())) { return ''; }
@@ -189,9 +445,13 @@
     var sources = (data && data.sources) || [];
     for (var i = 0; i < sources.length; i++) {
       var s = document.createElement('div');
-      s.className = 'source';
+      s.className = 'panel';
       var h = document.createElement('h2');
-      h.textContent = sources[i].name;
+      var dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.background = DOTS[sources[i].name] || '#ffd84d';
+      h.appendChild(dot);
+      h.appendChild(document.createTextNode(sources[i].name));
       s.appendChild(h);
       var items = sources[i].items || [];
       if (!items.length) {
@@ -228,20 +488,28 @@
     x.send();
   }
 
+  // ---- Start ----
+  var rays = '';
+  for (var r = 0; r < 12; r++) { rays += '<rect x="-6" y="-104" width="12" height="30" rx="6" transform="rotate(' + (r * 30) + ')"/>'; }
+  el('rays').innerHTML = rays;
+
   if (!base || !key) {
     el('msg').style.display = 'block';
-    el('msg').textContent = 'Mangler Homey-ID eller nøkkel. Vær vises ikke.';
-    el('now').style.visibility = 'hidden';
-    el('forecast').style.visibility = 'hidden';
-    el('msg').style.top = '88%';
+    el('msg').textContent = 'Mangler Homey-ID eller nøkkel, så været vises ikke.';
   }
+  if (forcedScene) { state.scene = forcedScene; }
 
+  resize();
+  window.onresize = function () { resize(); makeParts(); };
+  state.night = isNight();
+  applyScene();
   tickClock();
   tickWeather();
   tickNews();
   setInterval(tickClock, 5000);
   setInterval(tickWeather, 60000);
   setInterval(tickNews, 300000);
+  window.requestAnimationFrame(frame);
 })();
 </script>
 </body>
