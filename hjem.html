@@ -685,11 +685,16 @@
   tickHome();
   tickNews();
   tickCal();
-  setInterval(tickCal, 300000);
   setInterval(tickClock, 5000);
   setInterval(tickWeather, 60000);
   setInterval(tickHome, 120000);
-  setInterval(tickNews, 300000);
+  // Homey ber om ferske nyheter og avtaler idet siden startes. De kommer etter et minutt eller to,
+  // så de første ti minuttene sjekkes det hvert minutt, deretter hvert femte.
+  var fresh = 0;
+  var fast = setInterval(function () {
+    tickNews(); tickCal();
+    if (++fresh >= 10) { clearInterval(fast); setInterval(function () { tickNews(); tickCal(); }, 300000); }
+  }, 60000);
   window.requestAnimationFrame(frame);
 })();
 </script>
