@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Hjem</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0e1116; color: #f2f4f7; overflow: hidden;
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  #wrap { position: absolute; top: 6vh; left: 5vw; right: 5vw; bottom: 6vh; }
+  #left { position: absolute; top: 0; left: 0; width: 40%; height: 100%; }
+  #right { position: absolute; top: 0; right: 0; width: 55%; height: 100%; }
+  #news { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
+
+  #clock { font-size: 17vh; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+  #date { font-size: 3.6vh; margin-top: 1.4vh; color: #aab2bf; }
+  #date:first-letter { text-transform: uppercase; }
+
+  #now { margin-top: 7vh; }
+  .label { font-size: 2.4vh; text-transform: uppercase; letter-spacing: 0.12em; color: #7f8896; }
+  #temp { font-size: 13vh; font-weight: 600; line-height: 1.1; margin-top: 0.5vh; }
+  #desc { font-size: 4vh; margin-top: 0.5vh; }
+  #feels { font-size: 2.8vh; color: #aab2bf; margin-top: 0.8vh; }
+
+  #forecast { margin-top: 5vh; }
+  .row { font-size: 3.1vh; margin-top: 1.4vh; }
+  .row span.k { display: inline-block; width: 12vw; color: #aab2bf; }
+  #sun { font-size: 2.6vh; color: #7f8896; margin-top: 3vh; }
+
+  .source { margin-bottom: 3vh; }
+  .source h2 { margin: 0 0 0.8vh 0; font-size: 2.2vh; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; color: #7f8896; border-bottom: 0.2vh solid #262c36; padding-bottom: 0.8vh; }
+  .item { position: relative; padding: 0.7vh 0 0.7vh 6.2vw; }
+  .item .t { position: absolute; left: 0; top: 0.9vh; font-size: 2.2vh; color: #7f8896; }
+  .item .h { display: block; font-size: 2.6vh; line-height: 3.25vh; max-height: 6.5vh; overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .empty { font-size: 2.8vh; color: #7f8896; padding-top: 1vh; }
+  #stamp { position: absolute; right: 0; bottom: -3.5vh; font-size: 1.9vh; color: #4d5562; }
+  #msg { position: absolute; top: 45%; left: 10%; width: 80%; color: #888; font-size: 3vh; text-align: center; display: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="left">
+    <div id="clock">--:--</div>
+    <div id="date"></div>
+
+    <div id="now">
+      <div class="label">Ute nå</div>
+      <div id="temp">–</div>
+      <div id="desc"></div>
+      <div id="feels"></div>
+    </div>
+
+    <div id="forecast">
+      <div class="label">Neste 6 timer (Yr)</div>
+      <div class="row"><span class="k">Temperatur</span><span id="range">–</span></div>
+      <div class="row"><span class="k">Nedbør</span><span id="rain">–</span></div>
+      <div class="row"><span class="k">Vind</span><span id="wind">–</span></div>
+      <div id="sun"></div>
+    </div>
+  </div>
+
+  <div id="right">
+    <div id="news"></div>
+    <div id="stamp"></div>
+  </div>
+</div>
+<div id="msg"></div>
+
+<script>
+/*
+  Hjemskjerm for TV: klokke, vær og nyhetsoverskrifter.
+
+  Åpnes med  hjem.html#homey=<Homey-ID>&key=<API-nøkkel med kun «Vis enheter»>&ute=<enhets-ID utetemperatur>&yr=<enhets-ID værvarsel>
+  Alt etter # blir værende i nettleseren og sendes ikke til serveren siden ligger på.
+
+  Vær leses fra enheter i Homey. Overskriftene ligger i nyheter.json ved siden av denne fila,
+  og hentes fra RSS-strømmene til NRK og Aftenposten av en planlagt jobb.
+  Siden inneholder ingen adresser eller nøkler selv.
+*/
+(function () {
+  function readParams(str, into) {
+    var parts = str.replace(/^[?#]/, '').split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf('=');
+      if (eq > 0) {
+        try { into[parts[i].substring(0, eq)] = decodeURIComponent(parts[i].substring(eq + 1).replace(/\+/g, ' ')); } catch (e) {}
+      }
+    }
+  }
+  var p = {};
+  readParams(window.location.search, p);
+  readParams(window.location.hash, p);
+
+  var idRe = /^[0-9a-f-]{36}$/i;
+  var homeyId = /^[0-9a-f]{24}$/i.test(p.homey || '') ? p.homey : '';
+  var key = /^[0-9a-zA-Z:_.-]{20,300}$/.test(p.key || '') ? p.key : '';
+  var uteId = idRe.test(p.ute || '') ? p.ute : '';
+  var yrId = idRe.test(p.yr || '') ? p.yr : '';
+  var base = homeyId ? 'https://' + homeyId + '.homey.athom-prod-euwest1-001.homeypro.net' : '';
+
+  function el(id) { return document.getElementById(id); }
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function num(v, decimals) {
+    if (typeof v !== 'number' || isNaN(v)) { return null; }
+    return v.toFixed(decimals).replace('.', ',').replace(/^-/, '\u2212');
+  }
+
+  var DAYS = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'];
+  var MONTHS = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+
+  function tickClock() {
+    var d = new Date();
+    el('clock').textContent = two(d.getHours()) + ':' + two(d.getMinutes());
+    el('date').textContent = DAYS[d.getDay()] + ' ' + d.getDate() + '. ' + MONTHS[d.getMonth()];
+  }
+
+  // ---- Vær fra Homey ----
+  function getDevice(id, done) {
+    if (!base || !key || !id) { done(null); return; }
+    var x = new XMLHttpRequest();
+    x.open('GET', base + '/api/manager/devices/device/' + id, true);
+    x.setRequestHeader('Authorization', 'Bearer ' + key);
+    x.timeout = 8000;
+    x.onload = function () {
+      var dev = null;
+      if (x.status === 200) { try { dev = JSON.parse(x.responseText); } catch (e) {} }
+      done(dev);
+    };
+    x.onerror = function () { done(null); };
+    x.ontimeout = function () { done(null); };
+    x.send();
+  }
+  function val(dev, cap) {
+    var c = dev && dev.capabilitiesObj && dev.capabilitiesObj[cap];
+    return c && c.value !== null && c.value !== undefined ? c.value : null;
+  }
+  var DIR = { N: 'nord', NE: 'nordøst', E: 'øst', SE: 'sørøst', S: 'sør', SW: 'sørvest', W: 'vest', NW: 'nordvest' };
+
+  function tickWeather() {
+    getDevice(uteId, function (ute) {
+      var t = num(val(ute, 'measure_temperature'), 1);
+      if (t !== null) { el('temp').textContent = t + '°'; }
+    });
+    getDevice(yrId, function (yr) {
+      if (!yr) { return; }
+      var desc = val(yr, 'weather_description');
+      if (desc) { el('desc').textContent = desc; }
+
+      var feels = num(val(yr, 'measure_temperature.feels_like'), 0);
+      el('feels').textContent = feels !== null ? 'Føles som ' + feels + '°' : '';
+
+      var lo = num(val(yr, 'measure_temperature.min_next_6_hours'), 0);
+      var hi = num(val(yr, 'measure_temperature.max_next_6_hours'), 0);
+      if (lo !== null && hi !== null) {
+        el('range').textContent = lo === hi ? lo + '°' : lo + '° til ' + hi + '°';
+      }
+
+      var mm = val(yr, 'measure_rain.next_6_hours');
+      if (typeof mm === 'number') {
+        el('rain').textContent = mm > 0 ? num(mm, 1) + ' mm' : 'Opphold';
+      }
+
+      var w = num(val(yr, 'measure_wind_strength1'), 0);
+      var g = num(val(yr, 'measure_gust_strength1'), 0);
+      var d = DIR[String(val(yr, 'measure_wind_direction') || '').toUpperCase()];
+      if (w !== null) {
+        el('wind').textContent = w + ' m/s' + (d ? ' fra ' + d : '') + (g !== null ? ', kast ' + g : '');
+      }
+
+      var up = String(val(yr, 'sunrise_time') || '').split(' ')[1];
+      var down = String(val(yr, 'sunset_time') || '').split(' ')[1];
+      el('sun').textContent = up && down ? 'Sol opp ' + up + ' · sol ned ' + down : '';
+    });
+  }
+
+  // ---- Nyheter fra nyheter.json ----
+  function hhmm(iso) {
+    var d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) { return ''; }
+    return two(d.getHours()) + ':' + two(d.getMinutes());
+  }
+  function renderNews(data) {
+    var box = el('news');
+    while (box.firstChild) { box.removeChild(box.firstChild); }
+    var sources = (data && data.sources) || [];
+    for (var i = 0; i < sources.length; i++) {
+      var s = document.createElement('div');
+      s.className = 'source';
+      var h = document.createElement('h2');
+      h.textContent = sources[i].name;
+      s.appendChild(h);
+      var items = sources[i].items || [];
+      if (!items.length) {
+        var none = document.createElement('div');
+        none.className = 'empty';
+        none.textContent = 'Ingen overskrifter hentet ennå.';
+        s.appendChild(none);
+      }
+      for (var j = 0; j < items.length && j < 5; j++) {
+        var it = document.createElement('div');
+        it.className = 'item';
+        var t = document.createElement('span');
+        t.className = 't';
+        t.textContent = hhmm(items[j].time);
+        it.appendChild(t);
+        var hd = document.createElement('span');
+        hd.className = 'h';
+        hd.textContent = items[j].title;
+        it.appendChild(hd);
+        s.appendChild(it);
+      }
+      box.appendChild(s);
+    }
+    el('stamp').textContent = data && data.updated ? 'Nyheter hentet ' + hhmm(data.updated) : '';
+  }
+  function tickNews() {
+    var x = new XMLHttpRequest();
+    x.open('GET', 'nyheter.json?_r=' + new Date().getTime(), true);
+    x.timeout = 8000;
+    x.onload = function () {
+      if (x.status !== 200) { return; }
+      try { renderNews(JSON.parse(x.responseText)); } catch (e) {}
+    };
+    x.send();
+  }
+
+  if (!base || !key) {
+    el('msg').style.display = 'block';
+    el('msg').textContent = 'Mangler Homey-ID eller nøkkel. Vær vises ikke.';
+    el('now').style.visibility = 'hidden';
+    el('forecast').style.visibility = 'hidden';
+    el('msg').style.top = '88%';
+  }
+
+  tickClock();
+  tickWeather();
+  tickNews();
+  setInterval(tickClock, 5000);
+  setInterval(tickWeather, 60000);
+  setInterval(tickNews, 300000);
+})();
+</script>
+</body>
+</html>

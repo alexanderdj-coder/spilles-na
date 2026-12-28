@@ -1,0 +1,30 @@
+name: Hent nyhetsoverskrifter
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nyheter
+  cancel-in-progress: false
+
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hent overskrifter
+        run: python3 nyheter/hent.py
+      - name: Lagre hvis endret
+        run: |
+          if [ -n "$(git status --porcelain nyheter.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add nyheter.json
+            git commit -q -m "Oppdater nyhetsoverskrifter"
+            git push
+          fi
