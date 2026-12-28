@@ -72,6 +72,11 @@
   .item .t { position: absolute; left: 0; top: 0.85vh; font-size: 2.1vh; opacity: 0.75; }
   .item .h { display: block; font-size: 2.55vh; line-height: 3.2vh; max-height: 6.4vh; overflow: hidden;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .ev { position: relative; padding: 0.7vh 0 0.7vh 10.5vw; min-height: 3.6vh; }
+  .ev .w { position: absolute; left: 0; top: 0.55vh; width: 9.6vw; text-align: center; font-size: 2.2vh; font-weight: 800;
+    padding: 0.55vh 0; border-radius: 1.6vh; background: #ffd84d; color: #3a2c00; }
+  .ev .w.all { background: #7ee0a1; color: #06371a; }
+  .ev .n { display: block; font-size: 2.9vh; font-weight: 700; line-height: 3.6vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .empty { font-size: 2.6vh; opacity: 0.75; padding: 0.6vh 0; }
   #stamp { position: absolute; right: 1vw; bottom: -3.4vh; font-size: 1.8vh; opacity: 0.7; text-shadow: 0 0.2vh 0.8vh rgba(0,0,0,0.5); }
   #msg { position: absolute; left: 4vw; bottom: 1.5vh; font-size: 2.2vh; opacity: 0.85; display: none; text-shadow: 0 0.2vh 0.8vh rgba(0,0,0,0.5); }
@@ -126,6 +131,7 @@
   </div>
 
   <div id="right">
+    <div id="cal"></div>
     <div id="news"></div>
     <div id="stamp"></div>
   </div>
@@ -138,6 +144,9 @@
 
   Åpnes med  hjem.html#homey=<Homey-ID>&key=<API-nøkkel med kun «Vis enheter»>&ute=<enhets-ID utetemperatur>&yr=<enhets-ID værvarsel>
   Alt etter # blir værende i nettleseren og sendes ikke til serveren siden ligger på.
+
+  Valgfritt: &kal=<passord> viser dagens avtaler. De ligger kryptert i kalender.json, og passordet
+  låser dem opp her i nettleseren. Uten passordet vises ikke kalenderen.
 
   Vær leses fra enheter i Homey. Overskriftene ligger i nyheter.json ved siden av denne fila,
   og hentes fra RSS-strømmene til NRK og Aftenposten av en planlagt jobb.
@@ -164,6 +173,9 @@
   var key = /^[0-9a-zA-Z:_.-]{20,300}$/.test(p.key || '') ? p.key : '';
   var uteId = idRe.test(p.ute || '') ? p.ute : '';
   var yrId = idRe.test(p.yr || '') ? p.yr : '';
+  var calPass = /^[0-9A-Za-z_.-]{12,200}$/.test(p.kal || '') ? p.kal : '';
+  var calShown = false;
+  var lastNews = null;
   var base = homeyId ? 'https://' + homeyId + '.homey.athom-prod-euwest1-001.homeypro.net' : '';
 
   function el(id) { return document.getElementById(id); }
@@ -440,6 +452,8 @@
     return two(d.getHours()) + ':' + two(d.getMinutes());
   }
   function renderNews(data) {
+    lastNews = data;
+    var maxItems = calShown ? 3 : 5;
     var box = el('news');
     while (box.firstChild) { box.removeChild(box.firstChild); }
     var sources = (data && data.sources) || [];
@@ -460,7 +474,7 @@
         none.textContent = 'Ingen overskrifter hentet ennå.';
         s.appendChild(none);
       }
-      for (var j = 0; j < items.length && j < 5; j++) {
+      for (var j = 0; j < items.length && j < maxItems; j++) {
         var it = document.createElement('div');
         it.className = 'item';
         var t = document.createElement('span');
@@ -488,6 +502,84 @@
     x.send();
   }
 
+  // ---- Dagens avtaler fra kalender.json (kryptert) ----
+  function unb64(str) {
+    var bin = window.atob(str), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) { out[i] = bin.charCodeAt(i); }
+    return out;
+  }
+  function todayIso() {
+    var d = new Date();
+    return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+  }
+  function renderCal(data) {
+    var box = el('cal');
+    while (box.firstChild) { box.removeChild(box.firstChild); }
+    var s = document.createElement('div');
+    s.className = 'panel';
+    var h = document.createElement('h2');
+    var dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.style.background = '#7ee0a1';
+    h.appendChild(dot);
+    h.appendChild(document.createTextNode('I dag'));
+    s.appendChild(h);
+
+    var fresh = data && data.date === todayIso();
+    var events = fresh ? (data.events || []) : [];
+    if (!events.length) {
+      var none = document.createElement('div');
+      none.className = 'empty';
+      none.textContent = fresh ? '🎉 Ingen avtaler i dag' : 'Dagens avtaler er ikke hentet ennå.';
+      s.appendChild(none);
+    }
+    var max = 5;
+    for (var i = 0; i < events.length && i < max; i++) {
+      var e = events[i];
+      var row = document.createElement('div');
+      row.className = 'ev';
+      var w = document.createElement('span');
+      w.className = 'w' + (e.allDay ? ' all' : '');
+      w.textContent = e.allDay ? 'Hele dagen' : (e.start || 'Pågår') + (e.end ? '–' + e.end : '');
+      row.appendChild(w);
+      var n = document.createElement('span');
+      n.className = 'n';
+      n.textContent = e.title;
+      row.appendChild(n);
+      s.appendChild(row);
+    }
+    if (events.length > max) {
+      var more = document.createElement('div');
+      more.className = 'empty';
+      more.textContent = '+ ' + (events.length - max) + ' til';
+      s.appendChild(more);
+    }
+    box.appendChild(s);
+    if (!calShown) { calShown = true; if (lastNews) { renderNews(lastNews); } }
+  }
+  function tickCal() {
+    if (!calPass || !window.crypto || !window.crypto.subtle || !window.TextEncoder || !window.Promise) { return; }
+    var x = new XMLHttpRequest();
+    x.open('GET', 'kalender.json?_r=' + new Date().getTime(), true);
+    x.timeout = 8000;
+    x.onload = function () {
+      if (x.status !== 200) { return; }
+      var f;
+      try { f = JSON.parse(x.responseText); } catch (e) { return; }
+      if (!f || !f.salt || !f.iv || !f.ct) { return; }
+      var subtle = window.crypto.subtle;
+      subtle.importKey('raw', new TextEncoder().encode(calPass), 'PBKDF2', false, ['deriveKey']).then(function (k) {
+        return subtle.deriveKey({ name: 'PBKDF2', salt: unb64(f.salt), iterations: f.rounds || 150000, hash: 'SHA-256' },
+          k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      }).then(function (aes) {
+        return subtle.decrypt({ name: 'AES-GCM', iv: unb64(f.iv) }, aes, unb64(f.ct));
+      }).then(function (buf) {
+        renderCal(JSON.parse(new TextDecoder().decode(buf)));
+      })['catch'](function () { /* feil passord eller ødelagt fil: vis ingenting */ });
+    };
+    x.send();
+  }
+
   // ---- Start ----
   var rays = '';
   for (var r = 0; r < 12; r++) { rays += '<rect x="-6" y="-104" width="12" height="30" rx="6" transform="rotate(' + (r * 30) + ')"/>'; }
@@ -506,6 +598,8 @@
   tickClock();
   tickWeather();
   tickNews();
+  tickCal();
+  setInterval(tickCal, 300000);
   setInterval(tickClock, 5000);
   setInterval(tickWeather, 60000);
   setInterval(tickNews, 300000);
