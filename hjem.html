@@ -231,6 +231,19 @@
     return now < up || now >= down;
   }
 
+  // Før soloppgang: begge tider. Om dagen: bare solnedgang. Etter solnedgang: ingenting.
+  function showSun() {
+    var d = new Date();
+    var now = d.getHours() * 60 + d.getMinutes();
+    var up = minutes(state.sunUp), down = minutes(state.sunDown);
+    var txt = '';
+    if (up !== null && down !== null && now < down) {
+      txt = now < up ? '🌅 Sol opp ' + state.sunUp + '   🌇 Sol ned ' + state.sunDown : '🌇 Sol ned ' + state.sunDown;
+    }
+    el('sun').textContent = txt;
+    el('sun').style.display = txt ? 'block' : 'none';
+  }
+
   function tickClock() {
     var d = new Date();
     var h = d.getHours();
@@ -239,6 +252,7 @@
     el('hello').textContent = h < 5 ? 'God natt!' : h < 10 ? 'God morgen!' : h < 12 ? 'God formiddag!' : h < 18 ? 'God ettermiddag!' : 'God kveld!';
     var n = isNight();
     if (n !== state.night) { state.night = n; applyScene(); }
+    showSun();
   }
 
   // ---- Fra værtekst til scene ----
@@ -459,7 +473,7 @@
 
       state.sunUp = String(val(yr, 'sunrise_time') || '').split(' ')[1] || '';
       state.sunDown = String(val(yr, 'sunset_time') || '').split(' ')[1] || '';
-      el('sun').textContent = state.sunUp && state.sunDown ? '🌅 Sol opp ' + state.sunUp + '   🌇 Sol ned ' + state.sunDown : '';
+      showSun();
 
       var sc = forcedScene || sceneFrom(desc, val(yr, 'measure_rain.next_1_hour'), val(yr, 'measure_cloud_area_fraction'));
       var n = isNight();
@@ -473,7 +487,8 @@
       if (!dev) { return; }
       var days = String(val(dev, 'next_pickup_days') || '');
       var type = String(val(dev, 'next_pickup_type') || '');
-      var today = /^0\s*dag/i.test(days) && type;
+      // Avfallet hentes om morgenen, så boblen vises bare fram til klokka 10.
+      var today = /^0\s*dag/i.test(days) && type && new Date().getHours() < 10;
       el('waste').textContent = today ? '🗑️ Hentes i dag: ' + type : '';
       el('waste').style.display = today ? 'inline-block' : 'none';
     });
@@ -559,7 +574,7 @@
       }
       box.appendChild(s);
     }
-    el('stamp').textContent = data && data.updated ? 'Nyheter hentet ' + hhmm(data.updated) : '';
+    el('stamp').textContent = data && data.updated ? 'Overskrifter sist endret ' + hhmm(data.updated) : '';
   }
   function tickNews() {
     var x = new XMLHttpRequest();
