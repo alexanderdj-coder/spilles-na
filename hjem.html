@@ -101,12 +101,7 @@
   <path d="M-26 16 Q0 42 26 16" fill="none" stroke="#5a3b00" stroke-width="7" stroke-linecap="round"/>
   <circle cx="-40" cy="12" r="9" fill="#ff9a8a" opacity="0.6"/><circle cx="40" cy="12" r="9" fill="#ff9a8a" opacity="0.6"/>
 </svg></div>
-<div id="moonwrap"><svg viewBox="-110 -110 220 220">
-  <circle r="70" fill="#fdf6d8"/><circle cx="-34" cy="-34" r="12" fill="#e8dfb6"/><circle cx="38" cy="30" r="9" fill="#e8dfb6"/><circle cx="-30" cy="40" r="7" fill="#e8dfb6"/>
-  <path d="M8 -12 q9 -9 18 0" fill="none" stroke="#6b6240" stroke-width="5" stroke-linecap="round"/>
-  <path d="M-28 -12 q9 -9 18 0" fill="none" stroke="#6b6240" stroke-width="5" stroke-linecap="round"/>
-  <path d="M-14 16 Q0 28 14 16" fill="none" stroke="#6b6240" stroke-width="5" stroke-linecap="round"/>
-</svg></div>
+<div id="moonwrap"></div>
 <canvas id="fx"></canvas>
 <div class="cloud" id="c1"></div><div class="cloud" id="c2"></div><div class="cloud" id="c3"></div><div class="cloud" id="c4"></div>
 <div class="fog" id="f1"></div><div class="fog" id="f2"></div><div class="fog" id="f3"></div>
@@ -166,7 +161,7 @@
   og hentes fra RSS-strømmene til NRK og Aftenposten av en planlagt jobb.
   Siden inneholder ingen adresser eller nøkler selv.
 
-  For å se et bestemt vær uten Homey: legg til ?scene=snow|rain|sleet|thunder|fog|cloudy|partly|clear og &natt=1 eller 0.
+  For å se et bestemt vær uten Homey: legg til ?scene=snow|rain|sleet|thunder|fog|cloudy|partly|clear, &natt=1 eller 0 og &fase=0 til 0.99 (månefase).
 */
 (function () {
   function readParams(str, into) {
@@ -240,6 +235,7 @@
     if (up !== null && down !== null && now < down) {
       txt = now < up ? '🌅 Sol opp ' + state.sunUp + '   🌇 Sol ned ' + state.sunDown : '🌇 Sol ned ' + state.sunDown;
     }
+    if (!txt && (up === null || down === null || now >= down || now < up)) { txt = '🌙 ' + moonName(moonPhase(d)); }
     el('sun').textContent = txt;
     el('sun').style.display = txt ? 'block' : 'none';
   }
@@ -388,6 +384,58 @@
     window.requestAnimationFrame(frame);
   }
 
+  // ---- Månefase, regnet ut fra datoen ----
+  // 0 = nymåne, 0.25 = første kvarter, 0.5 = fullmåne, 0.75 = siste kvarter.
+  function moonPhase(d) {
+    var forced = parseFloat(p.fase);
+    if (forced >= 0 && forced < 1) { return forced; }
+    var synodic = 29.530588853;
+    var newMoon = Date.UTC(2000, 0, 6, 18, 14, 0); // kjent nymåne
+    var days = (d.getTime() - newMoon) / 86400000;
+    var ph = (days % synodic) / synodic;
+    return ph < 0 ? ph + 1 : ph;
+  }
+  function moonName(ph) {
+    if (ph < 0.03 || ph > 0.97) { return 'Nymåne'; }
+    if (ph < 0.22) { return 'Voksende månesigd'; }
+    if (ph < 0.28) { return 'Halvmåne, voksende'; }
+    if (ph < 0.47) { return 'Voksende måne'; }
+    if (ph < 0.53) { return 'Fullmåne'; }
+    if (ph < 0.72) { return 'Minkende måne'; }
+    if (ph < 0.78) { return 'Halvmåne, minkende'; }
+    return 'Minkende månesigd';
+  }
+  var moonDrawn = -1;
+  function drawMoon() {
+    var ph = moonPhase(new Date());
+    var key = Math.round(ph * 200);
+    if (key === moonDrawn) { return; }
+    moonDrawn = key;
+    var R = 70;
+    var rx = Math.abs(Math.cos(2 * Math.PI * ph)) * R;
+    var waxing = ph < 0.5;
+    var crescent = ph < 0.25 || ph > 0.75;
+    // Opplyst del: en halvsirkel på den lyse siden, pluss skillelinjen mellom lys og skygge.
+    var lit = waxing
+      ? 'M0 -' + R + ' A' + R + ' ' + R + ' 0 0 1 0 ' + R + ' A' + rx.toFixed(1) + ' ' + R + ' 0 0 ' + (crescent ? 0 : 1) + ' 0 -' + R + ' Z'
+      : 'M0 -' + R + ' A' + R + ' ' + R + ' 0 0 0 0 ' + R + ' A' + rx.toFixed(1) + ' ' + R + ' 0 0 ' + (crescent ? 1 : 0) + ' 0 -' + R + ' Z';
+    var full = ph > 0.44 && ph < 0.56;
+    var face = full
+      ? '<path d="M8 -12 q9 -9 18 0" fill="none" stroke="#6b6240" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M-28 -12 q9 -9 18 0" fill="none" stroke="#6b6240" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M-14 16 Q0 28 14 16" fill="none" stroke="#6b6240" stroke-width="5" stroke-linecap="round"/>'
+      : '';
+    el('moonwrap').innerHTML =
+      '<svg viewBox="-110 -110 220 220">' +
+      '<defs><clipPath id="lit"><path d="' + lit + '"/></clipPath></defs>' +
+      '<circle r="' + R + '" fill="#2b3350" opacity="0.75"/>' +
+      '<g clip-path="url(#lit)">' +
+      '<circle r="' + R + '" fill="#fdf6d8"/>' +
+      '<circle cx="-34" cy="-34" r="12" fill="#e8dfb6"/><circle cx="38" cy="30" r="9" fill="#e8dfb6"/><circle cx="-30" cy="40" r="7" fill="#e8dfb6"/>' +
+      '<circle cx="30" cy="-38" r="8" fill="#e8dfb6"/><circle cx="6" cy="46" r="6" fill="#e8dfb6"/>' +
+      face + '</g></svg>';
+  }
+
   // ---- Sett scenen ----
   function show(id, on) { el(id).style.display = on ? 'block' : 'none'; }
   function applyScene() {
@@ -398,6 +446,7 @@
     var orb = sc === 'clear' || sc === 'partly';
     show('sunwrap', orb && !night);
     var veiled = sc === 'cloudy' || sc === 'fog';
+    drawMoon();
     show('moonwrap', night && (orb || veiled));
     el('moonwrap').style.opacity = veiled ? 0.55 : 1;
 
