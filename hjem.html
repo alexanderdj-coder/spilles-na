@@ -138,8 +138,12 @@
   body.liten .room { font-size: 3vh; padding: 0.9vh 1.5vh; }
   body.liten .room.house { font-size: 3.3vh; }
   body.liten #feels { font-size: 2.9vh; }
-  body.liten .item .h { font-size: 3.5vh; line-height: 4.3vh; max-height: 8.6vh; }
-  body.liten .item .t { font-size: 2.6vh; }
+  body.liten .item .h { font-size: 4vh; line-height: 4.8vh; max-height: 9.6vh; }
+  body.liten .item .t { font-size: 2.8vh; top: 1.3vh; }
+  body.liten .item { padding-left: 8.6vw; }
+  body.liten .ev { min-height: 4.6vh; padding-left: 12.5vw; }
+  body.liten .ev .n { font-size: 3.8vh; line-height: 4.6vh; }
+  body.liten .ev .w { font-size: 2.7vh; width: 11.6vw; }
 </style>
 </head>
 <body>
@@ -881,13 +885,15 @@
       box.appendChild(b);
       holder.appendChild(box);
     }
-    chip('🏠 Huset', avg, 'house');
+    // Små skjermer viser bare det som er unormalt: huset under 18,5° eller over 24,5°, og rom som avviker.
+    var small = /\bliten\b/.test(document.body.className);
+    if (!small || avg < 18.5 || avg > 24.5) { chip('🏠 Huset', avg, 'house'); }
     for (i = 0; i < rooms.length; i++) {
       var d = typeof rooms[i].t === 'number' ? rooms[i].t - avg : 0;
       if (d >= 2) { chip('🔥 ' + rooms[i].name, rooms[i].t, 'warm'); }
       else if (d <= -2) { chip('❄️ ' + rooms[i].name, rooms[i].t, 'cold'); }
     }
-    el('inne').style.display = 'block';
+    el('inne').style.display = holder.firstChild ? 'block' : 'none';
   }
 
   // ---- Nyheter fra nyheter.json ----
