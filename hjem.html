@@ -40,6 +40,23 @@
   #hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 24vh; }
   #hills svg { width: 100%; height: 100%; display: block; }
 
+  /* Trær som svaier med vinden. Utslag, helling og fart settes fra vindstyrken. */
+  #trees { --a: 0.6deg; --lean: 0deg; --dur: 3s; }
+  .tree { position: absolute; -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%;
+    -webkit-animation: bend var(--dur) ease-in-out infinite alternate; animation: bend var(--dur) ease-in-out infinite alternate; }
+  .tree svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  @-webkit-keyframes bend { from { -webkit-transform: rotate(calc(var(--lean) - var(--a))); } to { -webkit-transform: rotate(calc(var(--lean) + var(--a))); } }
+  @keyframes bend { from { transform: rotate(calc(var(--lean) - var(--a))); } to { transform: rotate(calc(var(--lean) + var(--a))); } }
+  #t1 { left: 87.5vw; bottom: 5.5vh; width: 7vh; height: 15vh; }
+  #t2 { left: 93vw; bottom: 3.5vh; width: 5.4vh; height: 11vh; -webkit-animation-delay: -0.7s; animation-delay: -0.7s; }
+  #t3 { left: 44.6vw; bottom: 9vh; width: 4.4vh; height: 9vh; -webkit-animation-delay: -1.3s; animation-delay: -1.3s; }
+
+  /* Rim langs kantene når det er skikkelig kaldt. */
+  #frost { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; pointer-events: none;
+    box-shadow: inset 0 0 14vh 2vh rgba(215, 238, 255, 0.55); }
+  #frost svg { position: absolute; width: 26vh; height: 26vh; }
+  #frost .tl { top: 0; left: 0; } #frost .tr { top: 0; right: 0; -webkit-transform: scaleX(-1); transform: scaleX(-1); }
+
   /* ---- Innhold ---- */
   #wrap { position: absolute; top: 5vh; left: 4vw; right: 4vw; bottom: 5vh; }
   #left { position: absolute; top: 0; left: 0; width: 43%; height: 100%; text-shadow: 0 0.3vh 1.2vh rgba(0,0,0,0.35);
@@ -128,6 +145,9 @@
   <path id="hillBack" d="M0 150 Q250 40 520 130 T1050 110 T1600 140 V260 H0 Z"/>
   <path id="hillFront" d="M0 210 Q300 110 640 190 T1250 170 T1600 200 V260 H0 Z"/>
 </svg></div>
+
+<div id="trees"><div class="tree" id="t1"></div><div class="tree" id="t2"></div><div class="tree" id="t3"></div></div>
+<div id="frost"></div>
 
 <div id="wrap">
   <div id="left">
@@ -598,6 +618,30 @@
     el('hillBack').setAttribute('fill', back);
     el('hillFront').setAttribute('fill', front);
 
+    // Trær: farge etter dag og natt, snø på greinene når bakken er hvit, og sving etter vinden.
+    var fir = night ? '#0b2315' : '#2c7a48', trunk = night ? '#241a12' : '#6b4a2f';
+    var caps = white ? '<path fill="' + (night ? '#8ea0c2' : '#ffffff') + '" d="M50 4 L62 26 Q50 20 38 26 Z M50 34 L70 62 Q50 52 30 62 Z M50 70 L80 104 Q50 90 20 104 Z"/>' : '';
+    var treeSvg = '<svg viewBox="0 0 100 200" preserveAspectRatio="none"><rect x="44" y="150" width="12" height="50" fill="' + trunk + '"/>' +
+      '<path fill="' + fir + '" d="M50 0 L74 46 H26 Z M50 30 L84 92 H16 Z M50 66 L94 156 H6 Z"/>' + caps + '</svg>';
+    el('t1').innerHTML = treeSvg; el('t2').innerHTML = treeSvg; el('t3').innerHTML = treeSvg;
+    var wv = state.wind || 0;
+    el('trees').style.setProperty('--a', Math.min(7, 0.4 + wv * 0.5).toFixed(2) + 'deg');
+    el('trees').style.setProperty('--lean', Math.min(9, wv * 0.6).toFixed(2) + 'deg');
+    el('trees').style.setProperty('--dur', Math.max(0.6, 3.2 - wv * 0.22).toFixed(2) + 's');
+
+    // Temperaturtallet: isblått i kulde, hvitt rundt ti grader, varmt oransje om sommeren.
+    var tc = '#ffffff', tv = state.temp;
+    if (typeof tv === 'number') {
+      tc = tv <= 10 ? mix('#86ccff', '#ffffff', Math.max(0, Math.min(1, (tv + 12) / 22)))
+                    : mix('#ffffff', '#ffac6b', Math.max(0, Math.min(1, (tv - 10) / 18)));
+    }
+    el('temp').style.color = tc;
+
+    // Rim under fem kuldegrader, tydeligere jo kaldere det er.
+    var cold = typeof tv === 'number' && tv < -5;
+    show('frost', cold);
+    if (cold) { el('frost').style.opacity = Math.min(1, 0.45 + (-5 - tv) / 18).toFixed(2); }
+
     el('icon').innerHTML = iconSvg(sc, night);
     var tip = tipFor(sc, state.temp);
     el('tip').textContent = tip;
@@ -1006,6 +1050,12 @@
   var rays = '';
   for (var r = 0; r < 12; r++) { rays += '<rect x="-6" y="-104" width="12" height="30" rx="6" transform="rotate(' + (r * 30) + ')"/>'; }
   el('rays').innerHTML = rays;
+
+  (function () {
+    var c = '<g fill="none" stroke="#eaf6ff" stroke-width="3" stroke-linecap="round" opacity="0.85">' +
+      '<path d="M0 0 L120 120 M40 40 L40 78 M40 40 L78 40 M78 78 L78 108 M78 78 L108 78 M0 60 L46 96 M24 79 L24 104 M60 0 L96 46 M79 24 L104 24 M0 120 L30 150 M120 0 L150 30"/></g>';
+    el('frost').innerHTML = '<svg class="tl" viewBox="0 0 200 200">' + c + '</svg><svg class="tr" viewBox="0 0 200 200">' + c + '</svg>';
+  })();
 
   if (!base || !key) {
     el('msg').style.display = 'block';
