@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <title>Spilles nå</title>
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
@@ -19,52 +20,144 @@
     -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
     max-width: 78vh; max-height: 78vh; width: auto; height: auto;
     border-radius: 1.2vh; box-shadow: 0 3vh 9vh rgba(0, 0, 0, 0.6);
-    opacity: 0; -webkit-transition: opacity 0.6s; transition: opacity 0.6s;
+    opacity: 0; -webkit-transition: opacity 0.6s, top 0.6s; transition: opacity 0.6s, top 0.6s;
   }
+  /* Med tekst: mindre bilde, flyttet litt opp, tekst under. */
+  body.text #art { top: 43%; max-width: 66vh; max-height: 66vh; }
+  #text {
+    position: absolute; left: 6%; width: 88%; top: 80%;
+    text-align: center; color: #fff; font-family: sans-serif;
+    text-shadow: 0 0.3vh 1.5vh rgba(0, 0, 0, 0.7);
+    display: none;
+  }
+  body.text #text { display: block; }
+  #title { font-size: 4.6vh; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #artist { font-size: 3.2vh; margin-top: 1vh; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #msg { position: absolute; top: 45%; left: 10%; width: 80%; color: #888; font: 3vh sans-serif; text-align: center; }
 </style>
 </head>
 <body>
 <div id="bg"></div>
-<div id="fg"><img id="art" alt=""><div id="msg"></div></div>
+<div id="fg">
+  <img id="art" alt="">
+  <div id="text"><div id="title"></div><div id="artist"></div></div>
+  <div id="msg"></div>
+</div>
 <script>
 /*
-  Viser ett bilde i fullskjerm og henter det på nytt med jevne mellomrom.
-  Bruk:  index.html?img=<https-adresse til bildet>&s=<sekunder mellom hver henting>
-  Siden inneholder ingen adresser selv. Alt kommer fra lenken den åpnes med.
+  Viser albumbildet fra en høyttaler i Homey i fullskjerm.
+
+  Enkel modus (bare bilde):
+    index.html?img=<https-adresse til bildet>&s=<sekunder mellom hver henting>
+
+  Utvidet modus (bilde + tittel og artist, og bildet beholdes ved pause):
+    legg i tillegg til  #homey=<Homey-ID>&dev=<enhets-ID>&key=<API-nøkkel med kun «Vis enheter»>
+    Alt etter # blir værende i nettleseren og sendes ikke til serveren siden ligger på.
+
+  Siden inneholder ingen adresser eller nøkler selv. Alt kommer fra lenken den åpnes med.
+  Feiler utvidet modus, faller siden tilbake til enkel modus.
 */
 (function () {
-  function param(name) {
-    var m = new RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
-    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  function readParams(str, into) {
+    var parts = str.replace(/^[?#]/, '').split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf('=');
+      if (eq > 0) {
+        try { into[parts[i].substring(0, eq)] = decodeURIComponent(parts[i].substring(eq + 1).replace(/\+/g, ' ')); } catch (e) {}
+      }
+    }
   }
+  var p = {};
+  readParams(window.location.search, p);
+  readParams(window.location.hash, p);
 
-  var src = param('img');
-  var seconds = parseInt(param('s'), 10);
+  var imgParam = p.img || '';
+  var seconds = parseInt(p.s, 10);
   if (!(seconds >= 3 && seconds <= 600)) { seconds = 5; }
+
+  var homeyId = /^[0-9a-f]{24}$/i.test(p.homey || '') ? p.homey : '';
+  var devId = /^[0-9a-f-]{36}$/i.test(p.dev || '') ? p.dev : '';
+  var key = /^[0-9a-zA-Z:_.-]{20,300}$/.test(p.key || '') ? p.key : '';
+  var base = homeyId ? 'https://' + homeyId + '.homey.athom-prod-euwest1-001.homeypro.net' : '';
+  var extended = !!(base && devId && key);
 
   var art = document.getElementById('art');
   var bg = document.getElementById('bg');
   var msg = document.getElementById('msg');
+  var titleEl = document.getElementById('title');
+  var artistEl = document.getElementById('artist');
 
-  if (!/^https:\/\/[^\s"'<>]+$/i.test(src)) {
+  var okImg = /^https:\/\/[^\s"'<>]+$/i;
+  if (!okImg.test(imgParam) && !extended) {
     msg.textContent = 'Mangler bildeadresse. Åpne siden med ?img=https://…';
     return;
   }
 
-  function refresh() {
-    var url = src + (src.indexOf('?') === -1 ? '?' : '&') + '_r=' + new Date().getTime();
+  var imgSrc = okImg.test(imgParam) ? imgParam : '';
+  var hasShown = false;
+
+  function showImage() {
+    if (!imgSrc) { return; }
+    var url = imgSrc + (imgSrc.indexOf('?') === -1 ? '?' : '&') + '_r=' + new Date().getTime();
     var loader = new Image();
     loader.onload = function () {
       art.src = url;
       art.style.opacity = 1;
       bg.style.backgroundImage = 'url("' + url + '")';
+      hasShown = true;
     };
     loader.src = url;
   }
 
-  refresh();
-  setInterval(refresh, seconds * 1000);
+  function val(dev, cap) {
+    var c = dev && dev.capabilitiesObj && dev.capabilitiesObj[cap];
+    return c && c.value !== null && c.value !== undefined ? c.value : '';
+  }
+
+  function setText(title, artist) {
+    titleEl.textContent = title;
+    artistEl.textContent = artist;
+    document.body.className = title ? 'text' : '';
+  }
+
+  function simpleTick() { showImage(); }
+
+  function extendedTick() {
+    var x = new XMLHttpRequest();
+    x.open('GET', base + '/api/manager/devices/device/' + devId, true);
+    x.setRequestHeader('Authorization', 'Bearer ' + key);
+    x.timeout = 4000;
+    x.onload = function () {
+      var dev = null;
+      if (x.status === 200) { try { dev = JSON.parse(x.responseText); } catch (e) {} }
+      if (!dev) { simpleTick(); return; }
+
+      // Bruk bildeadressen enheten selv oppgir, om den finnes. Da tåler siden at ID-en endrer seg.
+      var imgs = dev.images || [];
+      for (var i = 0; i < imgs.length; i++) {
+        var o = imgs[i] && imgs[i].imageObj;
+        if (o && o.id && /^[0-9a-f-]{36}$/i.test(o.id)) { imgSrc = base + '/api/image/' + o.id; break; }
+      }
+
+      var track = String(val(dev, 'speaker_track'));
+      var playing = val(dev, 'speaker_playing') === true;
+      var isTv = track.toUpperCase() === 'HDMI';
+
+      // Pause eller TV-lyd: behold forrige bilde og tekst i stedet for HDMI-symbolet.
+      if ((!playing || isTv || !track) && hasShown) { return; }
+      if (isTv) { return; }
+
+      setText(track, String(val(dev, 'speaker_artist')));
+      showImage();
+    };
+    x.onerror = simpleTick;
+    x.ontimeout = simpleTick;
+    x.send();
+  }
+
+  var tick = extended ? extendedTick : simpleTick;
+  tick();
+  setInterval(tick, seconds * 1000);
 })();
 </script>
 </body>
