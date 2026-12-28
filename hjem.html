@@ -28,6 +28,9 @@
   #c3 { top: 1vh; width: 26vw; height: 13vh; opacity: 0.65; -webkit-animation-duration: 230s; animation-duration: 230s; -webkit-animation-delay: -10s; animation-delay: -10s; }
   #c4 { top: 13vh; width: 36vw; height: 18vh; opacity: 0.85; -webkit-animation-duration: 170s; animation-duration: 170s; -webkit-animation-delay: -95s; animation-delay: -95s; }
 
+  #c5 { top: 27vh; width: 31vw; height: 15vh; opacity: 0.8; }
+  #c6 { top: 8vh; width: 44vw; height: 21vh; opacity: 0.75; }
+  #f4 { top: 10vh; -webkit-animation-duration: 62s; animation-duration: 62s; }
   .fog { position: absolute; left: -20vw; width: 140vw; height: 22vh; border-radius: 50%; background: rgba(255,255,255,0.22);
     -webkit-filter: blur(4vh); filter: blur(4vh); display: none; -webkit-animation: sway 40s ease-in-out infinite alternate; animation: sway 40s ease-in-out infinite alternate; }
   #f1 { top: 28vh; } #f2 { top: 52vh; -webkit-animation-duration: 55s; animation-duration: 55s; } #f3 { top: 74vh; -webkit-animation-duration: 70s; animation-duration: 70s; }
@@ -117,8 +120,8 @@
 </svg></div>
 <div id="moonwrap"></div>
 <canvas id="fx"></canvas>
-<div class="cloud" id="c1"></div><div class="cloud" id="c2"></div><div class="cloud" id="c3"></div><div class="cloud" id="c4"></div>
-<div class="fog" id="f1"></div><div class="fog" id="f2"></div><div class="fog" id="f3"></div>
+<div class="cloud" id="c1"></div><div class="cloud" id="c2"></div><div class="cloud" id="c3"></div><div class="cloud" id="c4"></div><div class="cloud" id="c5"></div><div class="cloud" id="c6"></div>
+<div class="fog" id="f1"></div><div class="fog" id="f2"></div><div class="fog" id="f3"></div><div class="fog" id="f4"></div>
 <div id="hills"><svg viewBox="0 0 1600 260" preserveAspectRatio="none">
   <path id="hillBack" d="M0 150 Q250 40 520 130 T1050 110 T1600 140 V260 H0 Z"/>
   <path id="hillFront" d="M0 210 Q300 110 640 190 T1250 170 T1600 200 V260 H0 Z"/>
@@ -186,7 +189,7 @@
   og hentes fra RSS-strømmene til NRK og Aftenposten av en planlagt jobb.
   Siden inneholder ingen adresser eller nøkler selv.
 
-  For å se et bestemt vær uten Homey: legg til ?skumring=1 og ?scene=snow|rain|sleet|thunder|fog|cloudy|partly|clear, &natt=1 eller 0 og &fase=0 til 0.99 (månefase).
+  For å se et bestemt vær uten Homey: legg til ?sky=0–100 (skydekke), ?mm=0–10 (nedbør per time), ?taake=0–100, ?skumring=1 og ?scene=snow|rain|sleet|thunder|fog|cloudy|partly|clear, &natt=1 eller 0 og &fase=0 til 0.99 (månefase).
 */
 (function () {
   function readParams(str, into) {
@@ -237,7 +240,32 @@
   var MONTHS = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
 
   // ---- Tilstand ----
-  var state = { scene: 'cloudy', night: false, temp: null, sunUp: '', sunDown: '', wind: 0, rain6: null, uv: null, tw: '' };
+  var state = { scene: 'cloudy', night: false, temp: null, sunUp: '', sunDown: '', wind: 0, rain6: null, uv: null, tw: '', cloud: null, mmh: null, fog: null };
+  var forced = { cloud: parseFloat(p.sky), mmh: parseFloat(p.mm), fog: parseFloat(p.taake) };
+  // Skydekke i prosent. Mangler tallet, brukes et anslag ut fra værteksten.
+  function cloudPct() {
+    if (forced.cloud >= 0) { return Math.min(100, forced.cloud); }
+    if (typeof state.cloud === 'number') { return Math.max(0, Math.min(100, state.cloud)); }
+    return { clear: 5, partly: 40, cloudy: 90 }[state.scene] || 95;
+  }
+  // Nedbør i mm per time. 0 = yr, 1 = lett, 2 = middels, 3 = kraftig.
+  function rainLevel() {
+    var mm = forced.mmh >= 0 ? forced.mmh : state.mmh;
+    if (typeof mm !== 'number' || isNaN(mm)) { return 1; }
+    return mm < 0.3 ? 0 : mm < 1.5 ? 1 : mm < 4 ? 2 : 3;
+  }
+  function fogPct() {
+    var f = forced.fog >= 0 ? forced.fog : state.fog;
+    return typeof f === 'number' && !isNaN(f) ? Math.max(0, Math.min(100, f)) : 60;
+  }
+  function mix(a, b, t) {
+    var out = '#';
+    for (var i = 1; i < 7; i += 2) {
+      var v = Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t);
+      out += (v < 16 ? '0' : '') + v.toString(16);
+    }
+    return out;
+  }
   function evening() { return new Date().getHours() >= 18; }
   var forcedScene = /^(snow|rain|sleet|thunder|fog|cloudy|partly|clear)$/.test(p.scene || '') ? p.scene : '';
   var forcedNight = p.natt === '1' ? true : (p.natt === '0' ? false : null);
@@ -396,14 +424,17 @@
   function makeParts() {
     parts = [];
     var sc = state.scene, n = 0, i;
-    if (sc === 'snow') { n = 130; } else if (sc === 'rain' || sc === 'thunder') { n = 150; } else if (sc === 'sleet') { n = 140; }
+    var lvl = rainLevel();
+    if (sc === 'snow') { n = [45, 110, 210, 330][lvl]; }
+    else if (sc === 'rain' || sc === 'thunder') { n = [50, 130, 250, 400][lvl]; }
+    else if (sc === 'sleet') { n = [50, 120, 220, 340][lvl]; }
     for (i = 0; i < n; i++) {
       var snow = sc === 'snow' || (sc === 'sleet' && i % 2 === 0);
       parts.push({
         snow: snow, x: Math.random() * W, y: Math.random() * H,
-        r: snow ? Math.random() * 3.2 + 1.2 : 0,
+        r: snow ? (Math.random() * 3.2 + 1.2) * [0.8, 1, 1.15, 1.3][lvl] : 0,
         v: snow ? Math.random() * 0.9 + 0.5 : Math.random() * 7 + 11,
-        w: Math.random() * 6.28, len: Math.random() * 14 + 12
+        w: Math.random() * 6.28, len: (Math.random() * 14 + 12) * [0.7, 1, 1.25, 1.5][lvl]
       });
     }
   }
@@ -414,10 +445,11 @@
     var i, q, unit = H / 1080;
     var lean = Math.min(2.2, state.wind / 4);          // snø driver med vinden
     var slant = Math.min(0.75, 0.08 + state.wind * 0.05); // regn faller på skrå
-    var clearSky = state.scene === 'clear' || state.scene === 'partly';
-    var someSky = state.scene === 'cloudy' || state.scene === 'fog';
-    if (state.night && (clearSky || someSky)) {
-      for (i = 0; i < (clearSky ? stars.length : 22); i++) {
+    var dry = state.scene === 'clear' || state.scene === 'partly' || state.scene === 'cloudy' || state.scene === 'fog';
+    if (state.night && dry) {
+      var open = 1 - cloudPct() / 100;
+      var nStars = Math.round(stars.length * (0.08 + 0.92 * open * open));
+      for (i = 0; i < nStars; i++) {
         q = stars[i];
         cx.globalAlpha = 0.45 + 0.45 * Math.sin(ts / 900 + q.p);
         cx.fillStyle = '#ffffff';
@@ -504,38 +536,55 @@
   function show(id, on) { el(id).style.display = on ? 'block' : 'none'; }
   function applyScene() {
     var sc = state.scene, night = state.night;
-    var pal = SKY[sc][night ? 'night' : 'day'];
+    var when = night ? 'night' : 'day';
+    var pal = SKY[sc][when];
+    var cover = cloudPct();
+    var dryScene = sc === 'clear' || sc === 'partly' || sc === 'cloudy';
+    if (dryScene) {
+      // Gradvis fra blå til grå himmel etter skydekket.
+      var t = Math.max(0, Math.min(1, (cover - 20) / 70));
+      pal = [mix(SKY.clear[when][0], SKY.cloudy[when][0], t), mix(SKY.clear[when][1], SKY.cloudy[when][1], t)];
+    }
     var glow = state.tw && (sc === 'clear' || sc === 'partly') ? ['#c2648a', '#ffae63']
       : state.tw && (sc === 'cloudy' || sc === 'fog') ? ['#806a7c', '#c4957a'] : null;
     el('sky').style.background = glow
       ? 'linear-gradient(to bottom, ' + pal[0] + ' 0%, ' + glow[0] + ' 62%, ' + glow[1] + ' 100%)'
       : 'linear-gradient(to bottom, ' + pal[0] + ' 0%, ' + pal[1] + ' 100%)';
 
-    var orb = sc === 'clear' || sc === 'partly';
-    show('sunwrap', orb && !night);
-    var veiled = sc === 'cloudy' || sc === 'fog';
+    var orbOn = dryScene || sc === 'fog';
+    var dim = cover <= 60 ? 1 : Math.max(0.3, 1 - (cover - 60) / 55);
+    if (sc === 'fog') { dim = Math.min(dim, 0.5); }
+    show('sunwrap', orbOn && !night);
+    el('sunwrap').style.opacity = dim;
     drawMoon();
-    show('moonwrap', night && (orb || veiled));
-    el('moonwrap').style.opacity = veiled ? 0.55 : 1;
+    show('moonwrap', orbOn && night);
+    el('moonwrap').style.opacity = dim;
 
     var cloudFill = (sc === 'rain' || sc === 'thunder' || sc === 'sleet') ? (night ? '#1c2330' : '#aab6c4')
-      : sc === 'cloudy' || sc === 'fog' ? (night ? '#232b3a' : '#dfe6ec') : (night ? '#2a3355' : '#ffffff');
-    var count = sc === 'clear' ? 0 : sc === 'partly' ? 2 : 4;
-    var ids = ['c1', 'c2', 'c3', 'c4'];
+      : sc === 'cloudy' || sc === 'fog' ? (night ? '#232b3a' : '#dfe6ec') : (night ? mix('#2a3355', '#232b3a', cover / 100) : mix('#ffffff', '#dfe6ec', cover / 100));
+    var count = Math.round(cover / 100 * 6);
+    if (!dryScene && sc !== 'fog') { count = Math.max(4, count); }
+    var ids = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
     for (var i = 0; i < ids.length; i++) {
       el(ids[i]).innerHTML = cloudSvg(cloudFill);
       // Skyene driver fortere når det blåser.
-      var dur = Math.round([140, 190, 230, 170][i] / Math.max(0.6, Math.min(3.5, 0.5 + state.wind / 5)));
+      var dur = Math.round([140, 190, 230, 170, 210, 155][i] / Math.max(0.6, Math.min(3.5, 0.5 + state.wind / 5)));
       if (el(ids[i]).getAttribute('data-dur') !== String(dur)) {
         el(ids[i]).setAttribute('data-dur', String(dur));
         el(ids[i]).style.animationDuration = dur + 's';
         el(ids[i]).style.webkitAnimationDuration = dur + 's';
-        el(ids[i]).style.animationDelay = '-' + Math.round(dur * [0.36, 0.63, 0.04, 0.56][i]) + 's';
+        el(ids[i]).style.animationDelay = '-' + Math.round(dur * [0.36, 0.63, 0.04, 0.56, 0.82, 0.2][i]) + 's';
         el(ids[i]).style.webkitAnimationDelay = el(ids[i]).style.animationDelay;
       }
       show(ids[i], i < count);
     }
-    show('f1', sc === 'fog'); show('f2', sc === 'fog'); show('f3', sc === 'fog');
+    // Tåke: tettere og flere slør jo mer tåke Yr melder.
+    var fogOn = sc === 'fog', fp = fogPct();
+    var bands = ['f1', 'f2', 'f3', 'f4'];
+    for (var b = 0; b < bands.length; b++) {
+      show(bands[b], fogOn && (b < 2 || fp > 40) && (b < 3 || fp > 70));
+      el(bands[b]).style.background = 'rgba(255,255,255,' + (0.12 + 0.3 * fp / 100).toFixed(2) + ')';
+    }
 
     var white = sc === 'snow' || (typeof state.temp === 'number' && state.temp < -1 && sc !== 'rain');
     var back = white ? (night ? '#4b5a78' : '#dfe9f3') : (night ? '#081a10' : '#4f9a56');
@@ -622,8 +671,14 @@
 
       var sc = forcedScene || sceneFrom(desc, val(yr, 'measure_rain.next_1_hour'), val(yr, 'measure_cloud_area_fraction'));
       var n = isNight();
+      var before = Math.round(cloudPct() / 17) + ':' + rainLevel() + ':' + Math.round(fogPct() / 30);
+      state.cloud = val(yr, 'measure_cloud_area_fraction');
+      var soon = val(yr, 'measure_rain.next_30_minutes'), hour = val(yr, 'measure_rain.next_1_hour');
+      state.mmh = typeof hour === 'number' ? (typeof soon === 'number' ? Math.max(hour, soon * 2) : hour) : null;
+      state.fog = val(yr, 'measure_fog_area_fraction');
+      var after = Math.round(cloudPct() / 17) + ':' + rainLevel() + ':' + Math.round(fogPct() / 30);
       var tw = twilight();
-      if (sc !== state.scene || n !== state.night || tw !== state.tw || windChanged) { state.scene = sc; state.night = n; state.tw = tw; applyScene(); }
+      if (sc !== state.scene || n !== state.night || tw !== state.tw || windChanged || before !== after) { state.scene = sc; state.night = n; state.tw = tw; applyScene(); }
       else { applyAlertOnly(); }
     });
   }
