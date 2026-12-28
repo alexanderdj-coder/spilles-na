@@ -272,14 +272,14 @@
   }
 
   var SKY = {
-    clear:   { day: ['#2f8fe6', '#8ccbff'], night: ['#070d2b', '#27346b'] },
-    partly:  { day: ['#3d97e6', '#a9d6fb'], night: ['#0a1233', '#2c3a70'] },
-    cloudy:  { day: ['#6f879e', '#b4c4d1'], night: ['#141b2b', '#39445a'] },
-    rain:    { day: ['#48607a', '#8399ad'], night: ['#0f1724', '#2a384c'] },
-    sleet:   { day: ['#5b7590', '#a3b6c6'], night: ['#121b2c', '#33435b'] },
-    snow:    { day: ['#5f88b3', '#c4d9ec'], night: ['#12224a', '#48608f'] },
-    fog:     { day: ['#7c8d99', '#bcc7ce'], night: ['#1f262f', '#48515b'] },
-    thunder: { day: ['#343a52', '#6a6f88'], night: ['#0c0e1c', '#2d3048'] }
+    clear:   { day: ['#2f8fe6', '#8ccbff'], night: ['#030718', '#141d47'] },
+    partly:  { day: ['#3d97e6', '#a9d6fb'], night: ['#040819', '#162048'] },
+    cloudy:  { day: ['#6f879e', '#b4c4d1'], night: ['#05080f', '#1a2233'] },
+    rain:    { day: ['#48607a', '#8399ad'], night: ['#04070d', '#161f2d'] },
+    sleet:   { day: ['#5b7590', '#a3b6c6'], night: ['#05080f', '#1a2434'] },
+    snow:    { day: ['#5f88b3', '#c4d9ec'], night: ['#060c1f', '#22335a'] },
+    fog:     { day: ['#7c8d99', '#bcc7ce'], night: ['#090c11', '#232a33'] },
+    thunder: { day: ['#343a52', '#6a6f88'], night: ['#04050c', '#171a2b'] }
   };
 
   function cloudSvg(fill) {
@@ -356,8 +356,9 @@
     cx.clearRect(0, 0, W, H);
     var i, q, unit = H / 1080;
     var clearSky = state.scene === 'clear' || state.scene === 'partly';
-    if (state.night && clearSky) {
-      for (i = 0; i < stars.length; i++) {
+    var someSky = state.scene === 'cloudy' || state.scene === 'fog';
+    if (state.night && (clearSky || someSky)) {
+      for (i = 0; i < (clearSky ? stars.length : 22); i++) {
         q = stars[i];
         cx.globalAlpha = 0.45 + 0.45 * Math.sin(ts / 900 + q.p);
         cx.fillStyle = '#ffffff';
@@ -396,10 +397,12 @@
 
     var orb = sc === 'clear' || sc === 'partly';
     show('sunwrap', orb && !night);
-    show('moonwrap', orb && night);
+    var veiled = sc === 'cloudy' || sc === 'fog';
+    show('moonwrap', night && (orb || veiled));
+    el('moonwrap').style.opacity = veiled ? 0.55 : 1;
 
-    var cloudFill = (sc === 'rain' || sc === 'thunder' || sc === 'sleet') ? (night ? '#3c4759' : '#aab6c4')
-      : sc === 'cloudy' || sc === 'fog' ? (night ? '#4a5568' : '#dfe6ec') : (night ? '#55618a' : '#ffffff');
+    var cloudFill = (sc === 'rain' || sc === 'thunder' || sc === 'sleet') ? (night ? '#1c2330' : '#aab6c4')
+      : sc === 'cloudy' || sc === 'fog' ? (night ? '#232b3a' : '#dfe6ec') : (night ? '#2a3355' : '#ffffff');
     var count = sc === 'clear' ? 0 : sc === 'partly' ? 2 : 4;
     var ids = ['c1', 'c2', 'c3', 'c4'];
     for (var i = 0; i < ids.length; i++) {
@@ -409,8 +412,8 @@
     show('f1', sc === 'fog'); show('f2', sc === 'fog'); show('f3', sc === 'fog');
 
     var white = sc === 'snow' || (typeof state.temp === 'number' && state.temp < -1 && sc !== 'rain');
-    var back = white ? (night ? '#7f93b8' : '#dfe9f3') : (night ? '#12301f' : '#4f9a56');
-    var front = white ? (night ? '#a9b9d6' : '#f7fafd') : (night ? '#1a4029' : '#6dbb5f');
+    var back = white ? (night ? '#4b5a78' : '#dfe9f3') : (night ? '#081a10' : '#4f9a56');
+    var front = white ? (night ? '#66779a' : '#f7fafd') : (night ? '#0d2416' : '#6dbb5f');
     el('hillBack').setAttribute('fill', back);
     el('hillFront').setAttribute('fill', front);
 
