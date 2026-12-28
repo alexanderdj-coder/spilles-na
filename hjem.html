@@ -69,8 +69,11 @@
   #sun { font-size: 2.1vh; margin-top: 1.2vh; opacity: 0.95; }
   #inne { margin-top: 1.6vh; display: none; }
   #inne .label { font-size: 1.7vh; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 800; margin-bottom: 0.2vh; }
-  .room { display: inline-block; margin: 0.7vh 0.5vw 0 0; padding: 0.7vh 1.2vh; border-radius: 1.8vh; background: rgba(8,20,45,0.42); font-size: 2vh; }
+  .room { display: inline-block; margin: 0.7vh 0.5vw 0 0; padding: 0.7vh 1.2vh; border-radius: 1.8vh; background: rgba(8,20,45,0.42); font-size: 2.3vh; vertical-align: middle; }
   .room b { font-weight: 800; margin-left: 0.7vh; }
+  .room.house { font-size: 2.5vh; }
+  .room.warm { background: #ffb37a; color: #4a1f00; text-shadow: none; }
+  .room.cold { background: #a9d8ff; color: #06294a; text-shadow: none; }
 
   .panel { background: rgba(8,20,45,0.5); border-radius: 3vh; padding: 2vh 2.6vh 1.4vh 2.6vh; margin-bottom: 2.4vh; }
   .panel h2 { margin: 0 0 0.8vh 0; font-size: 2.2vh; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; }
@@ -157,7 +160,7 @@
   låser dem opp her i nettleseren. Uten passordet vises ikke kalenderen.
 
   Valgfritt: &avfall=<enhets-ID renovasjon> viser hva som hentes i dag, og
-  &rom=Navn:enhets-ID,Navn:enhets-ID viser innetemperaturer.
+  &rom=Navn:enhets-ID,Navn:enhets-ID viser snittet inne, pluss rom som avviker 2 grader eller mer.
 
   Vær leses fra enheter i Homey. Overskriftene ligger i nyheter.json ved siden av denne fila,
   og hentes fra RSS-strømmene til NRK og Aftenposten av en planlagt jobb.
@@ -477,25 +480,38 @@
     for (var i = 0; i < rooms.length; i++) {
       (function (room) {
         getDevice(room.id, function (dev) {
-          var t = num(val(dev, 'measure_temperature'), 1);
-          if (t === null) { return; }
-          if (!room.el) {
-            var box = document.createElement('span');
-            box.className = 'room';
-            box.appendChild(document.createTextNode(room.name));
-            room.el = document.createElement('b');
-            box.appendChild(room.el);
-            room.box = box;
-            // Behold rekkefølgen fra lenken, uansett hvilken enhet som svarer først.
-            var holder = el('rooms');
-            while (holder.firstChild) { holder.removeChild(holder.firstChild); }
-            for (var k = 0; k < rooms.length; k++) { if (rooms[k].box) { holder.appendChild(rooms[k].box); } }
-            el('inne').style.display = 'block';
-          }
-          room.el.textContent = t + '°';
+          var t = val(dev, 'measure_temperature');
+          if (typeof t !== 'number') { return; }
+          room.t = t;
+          renderRooms();
         });
       })(rooms[i]);
     }
+  }
+  // Ett gjennomsnitt for huset, pluss de rommene som avviker 2 grader eller mer.
+  function renderRooms() {
+    var sum = 0, n = 0, i;
+    for (i = 0; i < rooms.length; i++) { if (typeof rooms[i].t === 'number') { sum += rooms[i].t; n++; } }
+    if (!n) { return; }
+    var avg = sum / n;
+    var holder = el('rooms');
+    while (holder.firstChild) { holder.removeChild(holder.firstChild); }
+    function chip(name, t, cls) {
+      var box = document.createElement('span');
+      box.className = 'room' + (cls ? ' ' + cls : '');
+      box.appendChild(document.createTextNode(name));
+      var b = document.createElement('b');
+      b.textContent = num(t, 1) + '°';
+      box.appendChild(b);
+      holder.appendChild(box);
+    }
+    chip('🏠 Huset', avg, 'house');
+    for (i = 0; i < rooms.length; i++) {
+      var d = typeof rooms[i].t === 'number' ? rooms[i].t - avg : 0;
+      if (d >= 2) { chip('🔥 ' + rooms[i].name, rooms[i].t, 'warm'); }
+      else if (d <= -2) { chip('❄️ ' + rooms[i].name, rooms[i].t, 'cold'); }
+    }
+    el('inne').style.display = 'block';
   }
 
   // ---- Nyheter fra nyheter.json ----
