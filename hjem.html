@@ -353,7 +353,8 @@
     if (day === 6 || day === 0) { parts.push('🎉 God helg!'); }
     else if (day === 5) { parts.push('🎉 Helg i morgen!'); }
     else if (day >= 3) { parts.push('🎉 ' + (6 - day) + ' dager til helg'); }   // mandag og tirsdag er det for tidlig
-    if (d.getMonth() === 11 && d.getDate() > 25) {
+    if (d.getMonth() === 11 && d.getDate() >= 24 && d.getDate() <= 26) { parts.push('🎄 God jul!'); }
+    if (d.getMonth() === 11 && d.getDate() > 26) {
       var ny = 31 - d.getDate();
       parts.push('🎆 ' + (ny === 0 ? 'Nyttårsaften!' : ny === 1 ? 'Nyttårsaften i morgen!' : ny + ' dager til nyttårsaften'));
     }
