@@ -1,1 +1,63 @@
-{"sources": [{"name": "NRK", "items": []}, {"name": "Aftenposten", "items": []}], "updated": ""}
+{
+ "sources": [
+  {
+   "name": "NRK",
+   "items": [
+    {
+     "title": "Forsker: Usannsynlig at russisk missil krysset finsk luftrom ved et uhell",
+     "time": "2026-12-28T15:18:53+00:00"
+    },
+    {
+     "title": "Putin seier russisk missil kryssa grensa til Finland ved ein feil",
+     "time": "2026-12-28T15:13:30+00:00"
+    },
+    {
+     "title": "Historisk seier: Kvandal lengst av alle i Oberstdorf",
+     "time": "2026-12-28T14:53:55+00:00"
+    },
+    {
+     "title": "Trump etter angrepet på Cuba: USA er klare til å gå til angrep igjen",
+     "time": "2026-12-28T14:26:21+00:00"
+    },
+    {
+     "title": "Over 1000 var uten strøm i Østerdalen",
+     "time": "2026-12-28T12:59:07+00:00"
+    },
+    {
+     "title": "Dette vet vi om Cubas våpen",
+     "time": "2026-12-28T13:34:22+00:00"
+    }
+   ]
+  },
+  {
+   "name": "Aftenposten",
+   "items": [
+    {
+     "title": "Finlands president: Putin innrømmer teknisk feil ved missil",
+     "time": "2026-12-28T15:11:29+00:00"
+    },
+    {
+     "title": "Trump sier USA er klare for flere angrep mot Cuba: – De skal gjøre som vi sier",
+     "time": "2026-12-28T14:31:09+00:00"
+    },
+    {
+     "title": "15-åring pågrepet og siktet for forsøk på terror: – Kom med bekymringsfulle uttalelser i sosiale medier",
+     "time": "2026-12-28T12:39:12+00:00"
+    },
+    {
+     "title": "Norske organisasjoner bekymret for forverret situasjon på Cuba",
+     "time": "2026-12-28T11:16:20+00:00"
+    },
+    {
+     "title": "Hvorfor angriper USA Cuba nå? Dette sier ekspertene",
+     "time": "2026-12-28T10:49:46+00:00"
+    },
+    {
+     "title": "Norsk-cubaner om USA-angrepet: – Var på tide",
+     "time": "2026-12-28T10:20:46+00:00"
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-28T15:40:23.241407+00:00"
+}
