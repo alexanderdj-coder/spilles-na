@@ -47,9 +47,9 @@
   .tree svg { width: 100%; height: 100%; display: block; overflow: visible; }
   @-webkit-keyframes bend { from { -webkit-transform: rotate(calc(var(--lean) - var(--a))); } to { -webkit-transform: rotate(calc(var(--lean) + var(--a))); } }
   @keyframes bend { from { transform: rotate(calc(var(--lean) - var(--a))); } to { transform: rotate(calc(var(--lean) + var(--a))); } }
-  #t1 { left: 87.5vw; bottom: 5.5vh; width: 7vh; height: 15vh; }
-  #t2 { left: 93vw; bottom: 3.5vh; width: 5.4vh; height: 11vh; -webkit-animation-delay: -0.7s; animation-delay: -0.7s; }
-  #t3 { left: 44.6vw; bottom: 9vh; width: 4.4vh; height: 9vh; -webkit-animation-delay: -1.3s; animation-delay: -1.3s; }
+  #t1 { left: 87.5vw; bottom: 11.4vh; width: 6vh; height: 13vh; }
+  #t2 { left: 93vw; bottom: 10.9vh; width: 4.6vh; height: 9.5vh; -webkit-animation-delay: -0.7s; animation-delay: -0.7s; }
+  #t3 { left: 44.6vw; bottom: 7.4vh; width: 4.4vh; height: 9vh; -webkit-animation-delay: -1.3s; animation-delay: -1.3s; }
 
   /* Rim langs kantene når det er skikkelig kaldt. */
   #frost { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; pointer-events: none;
@@ -619,7 +619,8 @@
     el('hillFront').setAttribute('fill', front);
 
     // Trær: farge etter dag og natt, snø på greinene når bakken er hvit, og sving etter vinden.
-    var fir = night ? '#0b2315' : '#2c7a48', trunk = night ? '#241a12' : '#6b4a2f';
+    // Om natten er bakken nesten svart, så trærne må være lysere enn den for å synes.
+    var fir = night ? (white ? '#16382a' : '#2f7a55') : '#1f6238', trunk = night ? (white ? '#2a1e15' : '#5a4230') : '#6b4a2f';
     var caps = white ? '<path fill="' + (night ? '#8ea0c2' : '#ffffff') + '" d="M50 4 L62 26 Q50 20 38 26 Z M50 34 L70 62 Q50 52 30 62 Z M50 70 L80 104 Q50 90 20 104 Z"/>' : '';
     var treeSvg = '<svg viewBox="0 0 100 200" preserveAspectRatio="none"><rect x="44" y="150" width="12" height="50" fill="' + trunk + '"/>' +
       '<path fill="' + fir + '" d="M50 0 L74 46 H26 Z M50 30 L84 92 H16 Z M50 66 L94 156 H6 Z"/>' + caps + '</svg>';
