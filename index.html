@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spilles nå</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #bg, #fg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  #bg {
+    background-size: cover; background-position: center;
+    -webkit-filter: blur(60px) brightness(0.45); filter: blur(60px) brightness(0.45);
+    -webkit-transform: scale(1.2); transform: scale(1.2);
+  }
+  #fg { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+  #art {
+    max-width: 78vh; max-height: 78vh; width: auto; height: auto;
+    border-radius: 1.2vh; box-shadow: 0 3vh 9vh rgba(0, 0, 0, 0.6);
+    opacity: 0; -webkit-transition: opacity 0.6s; transition: opacity 0.6s;
+  }
+  #msg { color: #888; font: 3vh sans-serif; text-align: center; padding: 0 10vw; }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="fg"><img id="art" alt=""><div id="msg"></div></div>
+<script>
+/*
+  Viser ett bilde i fullskjerm og henter det på nytt med jevne mellomrom.
+  Bruk:  index.html?img=<https-adresse til bildet>&s=<sekunder mellom hver henting>
+  Siden inneholder ingen adresser selv. Alt kommer fra lenken den åpnes med.
+*/
+(function () {
+  function param(name) {
+    var m = new RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  }
+
+  var src = param('img');
+  var seconds = parseInt(param('s'), 10);
+  if (!(seconds >= 3 && seconds <= 600)) { seconds = 5; }
+
+  var art = document.getElementById('art');
+  var bg = document.getElementById('bg');
+  var msg = document.getElementById('msg');
+
+  if (!/^https:\/\/[^\s"'<>]+$/i.test(src)) {
+    msg.textContent = 'Mangler bildeadresse. Åpne siden med ?img=https://…';
+    return;
+  }
+
+  function refresh() {
+    var url = src + (src.indexOf('?') === -1 ? '?' : '&') + '_r=' + new Date().getTime();
+    var loader = new Image();
+    loader.onload = function () {
+      art.src = url;
+      art.style.opacity = 1;
+      bg.style.backgroundImage = 'url("' + url + '")';
+    };
+    loader.src = url;
+  }
+
+  refresh();
+  setInterval(refresh, seconds * 1000);
+})();
+</script>
+</body>
+</html>
