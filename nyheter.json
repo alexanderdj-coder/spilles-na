@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Død hval skylt på land i Øygarden",
+     "time": "2026-12-29T12:47:49+00:00"
+    },
+    {
      "title": "Barnehagestreiken fortset",
      "time": "2026-12-29T11:55:20+00:00"
     },
@@ -30,16 +34,16 @@
     {
      "title": "Oppdaget ugle i pip-a: – Den var helt skremt",
      "time": "2026-12-29T08:53:49+00:00"
-    },
-    {
-     "title": "Tjente penger på Cuba-angrepet",
-     "time": "2026-12-29T08:36:22+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Rosépepper tilbakekalles – kan være giftig",
+     "time": "2026-12-29T13:07:57+00:00"
+    },
     {
      "title": "Mann tok nyttårsfeiringen på forskudd i Oslo",
      "time": "2026-12-29T12:39:03+00:00"
@@ -67,13 +71,9 @@
     {
      "title": "Tre siktet for ran av prostituerte i Kristiansand",
      "time": "2026-12-29T09:42:37+00:00"
-    },
-    {
-     "title": "41 døde og 71 skadet i bilulykke i Nigeria",
-     "time": "2026-12-29T09:31:59+00:00"
     }
    ]
   }
  ],
- "updated": "2026-12-29T12:43:17.797968+00:00"
+ "updated": "2026-12-29T13:19:21.126748+00:00"
 }
