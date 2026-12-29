@@ -4,6 +4,14 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Ettåring døde – en person er siktet",
+     "time": "2026-12-29T09:51:07+00:00"
+    },
+    {
+     "title": "Forventa batterifabrikk – fekk datasenter",
+     "time": "2026-12-29T09:50:10+00:00"
+    },
+    {
      "title": "Oppdaget ugle i pip-a: – Den var helt skremt",
      "time": "2026-12-29T08:53:49+00:00"
     },
@@ -26,20 +34,24 @@
     {
      "title": "Kina kritiserer USAs angrep på Cuba",
      "time": "2026-12-29T03:37:14+00:00"
-    },
-    {
-     "title": "Demonstranter samles over hele verden etter angrepet på Cuba",
-     "time": "2026-12-28T20:23:08+00:00"
-    },
-    {
-     "title": "KI gjør feil i legejournaler: – En god venn med dårlige sider",
-     "time": "2026-12-28T19:44:11+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "NRK: Én siktet etter at ettåring døde i Rogaland",
+     "time": "2026-12-29T09:56:39+00:00"
+    },
+    {
+     "title": "Tre siktet for ran av prostituerte i Kristiansand",
+     "time": "2026-12-29T09:42:37+00:00"
+    },
+    {
+     "title": "41 døde og 71 skadet i bilulykke i Nigeria",
+     "time": "2026-12-29T09:31:59+00:00"
+    },
     {
      "title": "Strømbrudd i ni ukrainske regioner etter nattens russiske angrep",
      "time": "2026-12-29T09:07:38+00:00"
@@ -49,31 +61,19 @@
      "time": "2026-12-29T09:07:31+00:00"
     },
     {
+     "title": "Miliband: – Kan ikke støtte USAs angrep mot Cuba",
+     "time": "2026-12-29T09:07:18+00:00"
+    },
+    {
      "title": "Forsinkelser og innstillinger i togtrafikken",
      "time": "2026-12-29T08:14:07+00:00"
     },
     {
      "title": "Finland kjøper antidroneradar",
      "time": "2026-12-29T07:53:19+00:00"
-    },
-    {
-     "title": "Dro inn hundretusener på Cuba-angrepet",
-     "time": "2026-12-29T07:11:11+00:00"
-    },
-    {
-     "title": "Saxo Bank spår Trump-exit og KI-agenter som presser inflasjonen mot null neste år",
-     "time": "2026-12-29T06:43:56+00:00"
-    },
-    {
-     "title": "Slutt på musegift for landets hus- og hytteeiere",
-     "time": "2026-12-29T06:43:11+00:00"
-    },
-    {
-     "title": "Over ti drept i angrep mot havneby i Jemen",
-     "time": "2026-12-29T06:32:09+00:00"
     }
    ]
   }
  ],
- "updated": "2026-12-29T09:11:01.622123+00:00"
+ "updated": "2026-12-29T10:08:59.899493+00:00"
 }
