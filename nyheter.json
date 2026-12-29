@@ -4,6 +4,14 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Oppdaget ugle i pip-a: – Den var helt skremt",
+     "time": "2026-12-29T08:53:49+00:00"
+    },
+    {
+     "title": "Tjente penger på Cuba-angrepet",
+     "time": "2026-12-29T08:36:22+00:00"
+    },
+    {
      "title": "Milliardæren Michele (67) utfordrer fotballgutta",
      "time": "2026-12-29T05:59:28+00:00"
     },
@@ -26,20 +34,24 @@
     {
      "title": "KI gjør feil i legejournaler: – En god venn med dårlige sider",
      "time": "2026-12-28T19:44:11+00:00"
-    },
-    {
-     "title": "Sola ble norgesmester etter klokketrøbbel",
-     "time": "2026-12-28T18:55:08+00:00"
-    },
-    {
-     "title": "Flere hundre klager mot treningssentrene: – Tyder på at det ikke er helt enkelt for folk",
-     "time": "2026-12-28T18:43:11+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Strømbrudd i ni ukrainske regioner etter nattens russiske angrep",
+     "time": "2026-12-29T09:07:38+00:00"
+    },
+    {
+     "title": "Påtalemyndigheten presiserer: To er mistenkt for dobbeldrapet i Stockholm",
+     "time": "2026-12-29T09:07:31+00:00"
+    },
+    {
+     "title": "Forsinkelser og innstillinger i togtrafikken",
+     "time": "2026-12-29T08:14:07+00:00"
+    },
     {
      "title": "Finland kjøper antidroneradar",
      "time": "2026-12-29T07:53:19+00:00"
@@ -59,21 +71,9 @@
     {
      "title": "Over ti drept i angrep mot havneby i Jemen",
      "time": "2026-12-29T06:32:09+00:00"
-    },
-    {
-     "title": "Kina fordømmer USAs angrep på Cuba",
-     "time": "2026-12-29T06:31:56+00:00"
-    },
-    {
-     "title": "Ukraina: Tre drept i russisk angrep",
-     "time": "2026-12-29T05:53:17+00:00"
-    },
-    {
-     "title": "Bred børsoppgang: – Cuba er ikke Iran",
-     "time": "2026-12-29T05:43:41+00:00"
     }
    ]
   }
  ],
- "updated": "2026-12-29T08:11:34.150228+00:00"
+ "updated": "2026-12-29T09:11:01.622123+00:00"
 }
