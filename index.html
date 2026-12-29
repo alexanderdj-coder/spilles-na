@@ -185,7 +185,8 @@
     x.onload = function () {
       var dev = null;
       if (x.status === 200) { try { dev = JSON.parse(x.responseText); } catch (e) {} }
-      if (!dev) { showPlain(); return; }
+      if (!dev) { if (!imgSrc) { msg.textContent = 'Får ikke lest høyttaleren fra Homey (svar ' + x.status + ').'; } showPlain(); return; }
+      msg.textContent = '';
 
       // Bruk bildeadressen enheten selv oppgir, om den finnes. Da tåler siden at ID-en endrer seg.
       var imgs = dev.images || [];
@@ -212,6 +213,7 @@
       if (!music) { return; } // Pause: behold bilde og tekst.
 
       setText(track, String(val(dev, 'speaker_artist')));
+      if (!imgSrc) { hideArt(); return; }   // Ingen bildeadresse: vis tittel og artist midt på skjermen.
       fetchImage(function (r) {
         if (!r) { showPlain(); return; }       // Kunne ikke sammenligne: vis bildet som det er.
         if (tvSig && r.sig === tvSig) { hideArt(); return; } // Fortsatt bildet for TV-lyd.
@@ -223,8 +225,8 @@
         lastBlobUrl = url;
       });
     };
-    x.onerror = showPlain;
-    x.ontimeout = showPlain;
+    x.onerror = function () { if (!imgSrc) { msg.textContent = 'Får ikke kontakt med Homey.'; } showPlain(); };
+    x.ontimeout = function () { if (!imgSrc) { msg.textContent = 'Homey svarer ikke.'; } showPlain(); };
     x.send();
   }
 
