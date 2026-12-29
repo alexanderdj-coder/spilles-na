@@ -413,7 +413,10 @@
   // Avreiseklokke på hverdager: teller ned de siste 45 minuttene før tidspunktet i adressen (avreise=07:45).
   function showLeave(d) {
     var box = el('leave'), txt = '', soon = false, day = d.getDay();
-    if (leaveAt && day >= 1 && day <= 5) {
+    // Skolefri i dag? Avtaler i kalenderen som heter «… (skolen)» med ferie, eller inneholder «skolefri», slår av nedtellingen.
+    var evs = calData && calData.date === todayIso() ? (calData.events || []) : [], off = false;
+    for (var q = 0; q < evs.length; q++) { if (/ferie \(skolen\)|skolefri/i.test(String(evs[q].title || ''))) { off = true; } }
+    if (leaveAt && day >= 1 && day <= 5 && !off) {
       var left = minutes(leaveAt) - (d.getHours() * 60 + d.getMinutes());
       if (left > 0 && left <= 45) { txt = '🎒 ' + left + (left === 1 ? ' minutt' : ' minutter') + ' til ' + (leaveWho ? leaveWho + ' drar' : 'vi drar'); soon = left <= 5; }
       else if (left <= 0 && left > -5) { txt = '🎒 På tide å dra!'; soon = true; }
