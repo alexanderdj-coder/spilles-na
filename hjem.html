@@ -153,6 +153,7 @@
   #leave.soon { background: #ff6b5e; color: #fff; }
   #air { background: #d9f2ff; color: #0b4a6b; }
   #power { background: #e9e2ff; color: #3b2a7a; }
+  .bubble.car { background: #e3f7e6; color: #14532d; }
   #fact .ft { font-size: 2.6vh; line-height: 3.4vh; }
   body.liten #fact .ft { font-size: 3.3vh; line-height: 4.1vh; }
   #party, #season { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
@@ -213,7 +214,7 @@
       </div>
     </div>
 
-    <div id="bubbles"><span class="bubble" id="tip" style="display:none"></span><span class="bubble" id="alert" style="display:none"></span><span class="bubble" id="post" style="display:none"></span><span class="bubble" id="waste" style="display:none"></span><span class="bubble" id="air" style="display:none"></span><span class="bubble" id="power" style="display:none"></span></div>
+    <div id="bubbles"><span class="bubble" id="tip" style="display:none"></span><span class="bubble" id="alert" style="display:none"></span><span class="bubble" id="post" style="display:none"></span><span class="bubble" id="waste" style="display:none"></span><span class="bubble" id="air" style="display:none"></span><span class="bubble" id="power" style="display:none"></span><span class="bubble car" id="car0" style="display:none"></span><span class="bubble car" id="car1" style="display:none"></span></div>
 
     <div id="gFc">
     <div id="chips">
@@ -249,6 +250,7 @@
   låser dem opp her i nettleseren. Uten passordet vises ikke kalenderen.
 
   Valgfritt: &avfall=<enhets-ID renovasjon> viser hva som hentes i dag, og
+  &bil=Navn:enhets-ID,Navn:enhets-ID viser «Navn er hjemme om N min» når en bil er på vei hjem (ingenting ellers).
   &rom=Navn:enhets-ID,Navn:enhets-ID viser snittet inne, pluss rom som avviker 2 grader eller mer.
 
   Valgfritt: &pos=<breddegrad,lengdegrad> henter værmelding for dagen fra Yr (api.met.no), og
@@ -287,6 +289,14 @@
   var leaveAt = /^([01]?\d|2[0-3])[:.][0-5]\d$/.test(p.avreise || '') ? p.avreise.replace('.', ':') : '';
   var pos = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(p.pos || '');
   var calData = null;
+  var cars = [];
+  (function () {
+    var list = String(p.bil || '').split(',');
+    for (var i = 0; i < list.length && cars.length < 4; i++) {
+      var m = /^([^:]{1,20}):([0-9a-f-]{36})$/i.exec(list[i]);
+      if (m) { cars.push({ name: m[1], id: m[2], prev: null, near: false, txt: '' }); }
+    }
+  })();
   var rooms = [];
   (function () {
     var list = String(p.rom || '').split(',');
@@ -1081,6 +1091,40 @@
     el('air').textContent = txt;
     el('air').style.display = txt ? 'inline-block' : 'none';
   }
+  // Bil på vei hjem: minutter når navigasjonen er satt til hjem, ellers avstand når bilen nærmer seg.
+  // Posisjonen leses aldri; bare gir, avstand til hjemmet, navigasjonsmål og minutter til ankomst.
+  function carText(c, dev) {
+    var gear = String(val(dev, 'gear') || 'P');
+    var dist = val(dev, 'measure_distance.home');
+    var dest = String(val(dev, 'navigation_destination') || '');
+    var mins = val(dev, 'minutes_to_arrival');
+    var prev = c.prev;
+    if (typeof dist === 'number') { c.prev = dist; }
+    if (gear === 'P' || typeof dist !== 'number' || dist <= 0.3) { c.near = false; return ''; }
+    if (/hjem|home/i.test(dest) && typeof mins === 'number' && mins < 180) {
+      return mins < 1.5 ? '🚗 ' + c.name + ' er straks hjemme' : '🚗 ' + c.name + ' er hjemme om ' + Math.round(mins) + ' min';
+    }
+    if (typeof prev === 'number') {
+      if (dist < prev - 0.1) { c.near = true; } else if (dist > prev + 0.1) { c.near = false; }
+    }
+    if (c.near && dist <= 25) { return '🚗 ' + c.name + ' er ' + (dist < 10 ? num(dist, 1) : Math.round(dist)) + ' km unna'; }
+    return '';
+  }
+  function showCars() {
+    var out = [];
+    for (var i = 0; i < cars.length; i++) { if (cars[i].txt) { out.push(cars[i].txt); } }
+    for (var j = 0; j < 2; j++) {
+      el('car' + j).textContent = out[j] || '';
+      el('car' + j).style.display = out[j] ? 'inline-block' : 'none';
+    }
+  }
+  function tickCars() {
+    for (var i = 0; i < cars.length; i++) {
+      (function (c) {
+        getDevice(c.id, function (dev) { if (dev) { c.txt = carText(c, dev); showCars(); } });
+      })(cars[i]);
+    }
+  }
   // Strøm fra Sparegris: bare når prisen er uvanlig eller forbruket denne timen er høyt.
   function tickPower() {
     if (!stromId) { return; }
@@ -1344,6 +1388,7 @@
   setInterval(tickClock, 5000);
   setInterval(tickWeather, 60000);
   setInterval(tickHome, 120000);
+  if (cars.length) { tickCars(); setInterval(tickCars, 60000); }
   // Homey ber om ferske nyheter og avtaler idet siden startes. De kommer etter et minutt eller to,
   // så de første ti minuttene sjekkes det hvert minutt, deretter hvert femte.
   var fresh = 0;
