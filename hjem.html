@@ -214,7 +214,7 @@
       </div>
     </div>
 
-    <div id="bubbles"><span class="bubble" id="tip" style="display:none"></span><span class="bubble" id="alert" style="display:none"></span><span class="bubble" id="post" style="display:none"></span><span class="bubble" id="waste" style="display:none"></span><span class="bubble" id="air" style="display:none"></span><span class="bubble" id="power" style="display:none"></span><span class="bubble car" id="car0" style="display:none"></span><span class="bubble car" id="car1" style="display:none"></span></div>
+    <div id="bubbles"><span class="bubble" id="tip" style="display:none"></span><span class="bubble" id="alert" style="display:none"></span><span class="bubble" id="post" style="display:none"></span><span class="bubble" id="waste" style="display:none"></span><span class="bubble" id="air" style="display:none"></span><span class="bubble" id="power" style="display:none"></span><span class="bubble car" id="car0" style="display:none"></span><span class="bubble car" id="car1" style="display:none"></span><span class="bubble car" id="batt" style="display:none"></span></div>
 
     <div id="gFc">
     <div id="chips">
@@ -294,7 +294,7 @@
     var list = String(p.bil || '').split(',');
     for (var i = 0; i < list.length && cars.length < 4; i++) {
       var m = /^([^:]{1,20}):([0-9a-f-]{36})$/i.exec(list[i]);
-      if (m) { cars.push({ name: m[1], id: m[2], prev: null, near: false, txt: '' }); }
+      if (m) { cars.push({ name: m[1], id: m[2], prev: null, near: false, txt: '', batt: '' }); }
     }
   })();
   var rooms = [];
@@ -1117,11 +1117,23 @@
       el('car' + j).textContent = out[j] || '';
       el('car' + j).style.display = out[j] ? 'inline-block' : 'none';
     }
+    // Om morgenen (kl. 5–10): batteriet på bilene som står hjemme.
+    var b = [], h = new Date().getHours();
+    if (h >= 5 && h < 10) { for (var k = 0; k < cars.length; k++) { if (cars[k].batt) { b.push(cars[k].batt); } } }
+    el('batt').textContent = b.length ? '🔋 ' + b.join(' · ') : '';
+    el('batt').style.display = b.length ? 'inline-block' : 'none';
   }
   function tickCars() {
     for (var i = 0; i < cars.length; i++) {
       (function (c) {
-        getDevice(c.id, function (dev) { if (dev) { c.txt = carText(c, dev); showCars(); } });
+        getDevice(c.id, function (dev) {
+          if (!dev) { return; }
+          c.txt = carText(c, dev);
+          var pct = val(dev, 'measure_battery'), d = val(dev, 'measure_distance.home');
+          var lader = val(dev, 'evcharger_charging') === true;
+          c.batt = (typeof pct === 'number' && typeof d === 'number' && d <= 0.3) ? c.name + ' ' + Math.round(pct) + ' %' + (lader ? ' (lader)' : '') : '';
+          showCars();
+        });
       })(cars[i]);
     }
   }
