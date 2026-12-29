@@ -144,6 +144,29 @@
   body.liten .ev { min-height: 4.6vh; padding-left: 12.5vw; }
   body.liten .ev .n { font-size: 3.8vh; line-height: 4.6vh; }
   body.liten .ev .w { font-size: 2.7vh; width: 11.6vw; }
+
+  /* Avreiseklokke, bursdag, høytider og dagens lille ting */
+  #leave { display: none; margin-top: 1.2vh; padding: 1vh 2vh; border-radius: 3vh; font-size: 3.2vh; font-weight: 800;
+    background: #ffffff; color: #1b2a4a; box-shadow: 0 0.6vh 1.6vh rgba(0,0,0,0.25); }
+  #leave.soon { background: #ff6b5e; color: #fff; }
+  #air { background: #d9f2ff; color: #0b4a6b; }
+  #power { background: #e9e2ff; color: #3b2a7a; }
+  #fact .ft { font-size: 2.6vh; line-height: 3.4vh; }
+  body.liten #fact .ft { font-size: 3.3vh; line-height: 4.1vh; }
+  #party, #season { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+  .fly { position: absolute; bottom: -12vh; font-size: 7vh; -webkit-animation: flyup 14s linear infinite; animation: flyup 14s linear infinite; }
+  @-webkit-keyframes flyup { from { -webkit-transform: translateY(0) rotate(-6deg); } to { -webkit-transform: translateY(-125vh) rotate(6deg); } }
+  @keyframes flyup { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-125vh) rotate(6deg); } }
+  .fall { position: absolute; top: -8vh; font-size: 3.4vh; -webkit-animation: falldown 16s linear infinite; animation: falldown 16s linear infinite; }
+  @-webkit-keyframes falldown { from { -webkit-transform: translate(0,0) rotate(0deg); } to { -webkit-transform: translate(8vw,115vh) rotate(340deg); } }
+  @keyframes falldown { from { transform: translate(0,0) rotate(0deg); } to { transform: translate(8vw,115vh) rotate(340deg); } }
+  .pop { position: absolute; font-size: 11vh; opacity: 0; -webkit-animation: popfw 5s ease-out infinite; animation: popfw 5s ease-out infinite; }
+  @-webkit-keyframes popfw { 0% { opacity: 0; -webkit-transform: scale(0.2); } 12% { opacity: 1; } 45% { opacity: 0.9; -webkit-transform: scale(1.5); } 70%, 100% { opacity: 0; -webkit-transform: scale(1.8); } }
+  @keyframes popfw { 0% { opacity: 0; transform: scale(0.2); } 12% { opacity: 1; } 45% { opacity: 0.9; transform: scale(1.5); } 70%, 100% { opacity: 0; transform: scale(1.8); } }
+  .stand { position: absolute; font-size: 5vh; }
+  .xlight { -webkit-animation: blinkl 2.4s ease-in-out infinite; animation: blinkl 2.4s ease-in-out infinite; }
+  @-webkit-keyframes blinkl { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  @keyframes blinkl { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 </style>
 </head>
 <body>
@@ -166,6 +189,8 @@
 
 <div id="trees"><div class="tree" id="t1"></div><div class="tree" id="t2"></div><div class="tree" id="t3"></div></div>
 <div id="frost"></div>
+<div id="season"></div>
+<div id="party" style="display:none"></div>
 
 <div id="wrap">
   <div id="left">
@@ -174,6 +199,7 @@
     <div id="clock">--:--</div>
     <div id="date"></div>
     <div id="count"></div>
+    <span id="leave"></span>
     </div>
 
     <div id="now">
@@ -185,7 +211,7 @@
       </div>
     </div>
 
-    <div id="bubbles"><span class="bubble" id="tip" style="display:none"></span><span class="bubble" id="alert" style="display:none"></span><span class="bubble" id="post" style="display:none"></span><span class="bubble" id="waste" style="display:none"></span></div>
+    <div id="bubbles"><span class="bubble" id="tip" style="display:none"></span><span class="bubble" id="alert" style="display:none"></span><span class="bubble" id="post" style="display:none"></span><span class="bubble" id="waste" style="display:none"></span><span class="bubble" id="air" style="display:none"></span><span class="bubble" id="power" style="display:none"></span></div>
 
     <div id="gFc">
     <div id="chips">
@@ -204,6 +230,7 @@
   <div id="right">
     <div id="cal"></div>
     <div id="news"></div>
+    <div id="fact"></div>
     <div id="stamp"></div>
   </div>
 </div>
@@ -253,6 +280,8 @@
   var yrId = idRe.test(p.yr || '') ? p.yr : '';
   var avfallId = idRe.test(p.avfall || '') ? p.avfall : '';
   var postId = idRe.test(p.post || '') ? p.post : '';
+  var stromId = idRe.test(p.strom || '') ? p.strom : '';
+  var leaveAt = /^([01]?\d|2[0-3])[:.][0-5]\d$/.test(p.avreise || '') ? p.avreise.replace('.', ':') : '';
   var pos = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(p.pos || '');
   var calData = null;
   var rooms = [];
@@ -339,6 +368,7 @@
     }
     if (!txt && (up === null || down === null || now >= down || now < up)) { txt = '🌙 ' + moonName(moonPhase(d)); }
     if (/\bliten\b/.test(document.body.className)) { txt = ''; }   // små skjermer viser ikke sollinjen
+    if (el('leave').textContent) { txt = ''; }   // gi plass til avreiseklokken
     el('sun').textContent = txt;
     el('sun').style.display = txt ? 'block' : 'none';
   }
@@ -349,6 +379,8 @@
     el('clock').textContent = two(h) + ':' + two(d.getMinutes());
     el('date').textContent = DAYS[d.getDay()] + ' ' + d.getDate() + '. ' + MONTHS[d.getMonth()];
     el('hello').textContent = h < 5 ? 'God natt!' : h < 10 ? 'God morgen!' : h < 12 ? 'God formiddag!' : h < 18 ? 'God ettermiddag!' : 'God kveld!';
+    if (birthday()) { el('hello').textContent = '🎉 Gratulerer med dagen!'; }
+    showLeave(d);
     var n = isNight();
     var tw = twilight();
     if (n !== state.night || tw !== state.tw) { state.night = n; state.tw = tw; applyScene(); }
@@ -368,12 +400,167 @@
   }
 
   // Nedtelling under datoen: helg, jul og bursdager fra kalenderen.
+  // Bursdag i dag? Kalenderfilen har nedtellinger, og 0 dager betyr i dag.
+  function birthday() {
+    var cd = calData && calData.date === todayIso() ? (calData.countdowns || []) : [];
+    for (var i = 0; i < cd.length; i++) { if (cd[i].days === 0) { return true; } }
+    return false;
+  }
+
+  // Avreiseklokke på hverdager: teller ned de siste 45 minuttene før tidspunktet i adressen (avreise=07:45).
+  function showLeave(d) {
+    var box = el('leave'), txt = '', soon = false, day = d.getDay();
+    if (leaveAt && day >= 1 && day <= 5) {
+      var left = minutes(leaveAt) - (d.getHours() * 60 + d.getMinutes());
+      if (left > 0 && left <= 45) { txt = '🎒 ' + left + (left === 1 ? ' minutt' : ' minutter') + ' til vi drar'; soon = left <= 5; }
+      else if (left <= 0 && left > -5) { txt = '🎒 På tide å dra!'; soon = true; }
+    }
+    box.textContent = txt;
+    box.className = soon ? 'soon' : '';
+    box.style.display = txt ? 'inline-block' : 'none';
+  }
+
+  // Første påskedag (gregoriansk kalender).
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, dd = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+      g = Math.floor((b - f + 1) / 3), h = (19 * a + b - dd - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+      l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(y, month - 1, day);
+  }
+
+  // Hvilken høytid eller årstid som skal pynte skjermen akkurat nå.
+  function seasonNow(d) {
+    var m = d.getMonth() + 1, day = d.getDate(), h = d.getHours();
+    if ((m === 12 && day === 31 && h >= 18) || (m === 1 && day === 1 && h < 2)) { return 'nyttar'; }
+    if (m === 5 && day === 17) { return 'mai17'; }
+    var e = easter(d.getFullYear()), diff = Math.round((new Date(d.getFullYear(), d.getMonth(), day) - e) / 86400000);
+    if (diff >= -7 && diff <= 1) { return 'paske'; }
+    if ((m === 9 && day >= 15) || m === 10 || (m === 11 && day <= 15)) { return 'host'; }
+    return '';
+  }
+  function xmasLights(d) { var m = d.getMonth() + 1; return m === 12 || (m === 1 && d.getDate() <= 6); }
+
+  var seasonShown = null, partyShown = null;
+  function spans(holder, cls, chars, count, place) {
+    for (var i = 0; i < count; i++) {
+      var sp = document.createElement('span');
+      sp.className = cls;
+      sp.textContent = chars[i % chars.length];
+      place(sp, i);
+      holder.appendChild(sp);
+    }
+  }
+  function showSeason() {
+    var d = new Date(), sn = seasonNow(d);
+    if (sn !== seasonShown) {
+      seasonShown = sn;
+      var holder = el('season');
+      while (holder.firstChild) { holder.removeChild(holder.firstChild); }
+      if (sn === 'nyttar') {
+        spans(holder, 'pop', ['🎆', '✨', '🎇'], 7, function (sp, i) {
+          sp.style.left = (6 + i * 13) + 'vw'; sp.style.top = (6 + (i * 37) % 34) + 'vh';
+          sp.style.webkitAnimationDelay = sp.style.animationDelay = (-i * 0.7) + 's';
+        });
+      } else if (sn === 'mai17') {
+        spans(holder, 'stand', ['🇳🇴'], 6, function (sp, i) { sp.style.left = (8 + i * 16) + 'vw'; sp.style.bottom = (9 + (i % 2) * 4) + 'vh'; });
+      } else if (sn === 'paske') {
+        spans(holder, 'stand', ['🐥', '🥚', '🐣', '🌷'], 6, function (sp, i) { sp.style.left = (10 + i * 15) + 'vw'; sp.style.bottom = (8 + (i % 3) * 3) + 'vh'; });
+      } else if (sn === 'host') {
+        spans(holder, 'fall', ['🍂', '🍁'], 7, function (sp, i) {
+          sp.style.left = (4 + i * 14) + 'vw';
+          sp.style.webkitAnimationDelay = sp.style.animationDelay = (-i * 2.3) + 's';
+        });
+      }
+    }
+    var bd = birthday();
+    if (bd !== partyShown) {
+      partyShown = bd;
+      var party = el('party');
+      while (party.firstChild) { party.removeChild(party.firstChild); }
+      if (bd) {
+        spans(party, 'fly', ['🎈', '🎉', '🎈', '🎊'], 9, function (sp, i) {
+          sp.style.left = (3 + i * 11) + 'vw';
+          sp.style.webkitAnimationDelay = sp.style.animationDelay = (-i * 1.6) + 's';
+        });
+      }
+      party.style.display = bd ? 'block' : 'none';
+    }
+  }
+
+  // ---- Dagens lille ting: ett faktum per dag, likt hele dagen ----
+  var FACTS = [
+    'En blekksprut har tre hjerter og blått blod.',
+    'Honning blir aldri dårlig. Den kan holde seg i tusenvis av år.',
+    'En snegl kan sove i tre år.',
+    'Sommerfugler smaker med føttene.',
+    'En giraff har like mange nakkevirvler som et menneske: sju.',
+    'Isbjørner har svart hud under den hvite pelsen.',
+    'Et lyn er fem ganger varmere enn overflaten på sola.',
+    'Sjøstjerner har ikke hjerne.',
+    'Hvert snøfnugg har seks armer.',
+    'En ku har bestevenner og blir lei seg når de skilles.',
+    'Bananer er litt radioaktive, men helt ufarlige.',
+    'Delfiner gir hverandre navn og roper på hverandre.',
+    'En flodhest kan løpe fortere enn et menneske.',
+    'Månen flytter seg nesten fire centimeter lenger bort fra jorda hvert år.',
+    'Pingviner frir med en fin stein.',
+    'Hjertet til en blåhval er omtrent så stort som en liten bil.',
+    'Edderkopper har åtte øyne, men mange av dem ser dårlig.',
+    'På Venus er en dag lengre enn et år.',
+    'En maur kan løfte mange ganger sin egen vekt.',
+    'Oter holder hverandre i hendene når de sover, så de ikke driver fra hverandre.',
+    'Tunga til en kameleon kan være lengre enn kroppen.',
+    'Det regner diamanter på Neptun, tror forskerne.',
+    'En elg kan svømme flere kilometer og dykke etter vannplanter.',
+    'Sjøhester er de eneste dyrene der pappaen bærer ungene i magen.',
+    'Lyset fra sola bruker omtrent åtte minutter på å komme hit.',
+    'En ugle kan vri hodet nesten helt rundt.',
+    'Vann kan koke og fryse samtidig, hvis trykket er helt riktig.',
+    'Rein har øyne som skifter farge fra gull om sommeren til blå om vinteren.',
+    'Jordbær er ikke egentlig bær, men det er bananer.',
+    'En kolibri kan fly baklengs.',
+    'Nordlys kommer av små partikler fra sola som treffer lufta over oss.',
+    'Tennene til en bever slutter aldri å vokse.',
+    'Det finnes flere stjerner i verdensrommet enn sandkorn på alle strender på jorda.',
+    'En katt bruker omtrent to tredeler av livet på å sove.',
+    'Krokodiller kan ikke strekke ut tunga.',
+    'Skyer veier mye. En liten godværssky kan veie like mye som hundre elefanter.',
+    'Humler kan lære å trille en liten ball for å få belønning.',
+    'Norge har over tusen fjorder.',
+    'Hjernen din bruker like mye strøm som en liten lyspære.',
+    'Elefanter er de eneste dyrene som ikke kan hoppe.',
+    'En regnbue er egentlig en hel sirkel. Vi ser bare halve fra bakken.',
+    'Torsk kan lage brummelyder for å snakke med hverandre.',
+    'Skjelettet ditt har over to hundre bein.',
+    'En snøugle kan høre en mus under en halv meter snø.'
+  ];
+  function showFact() {
+    var d = new Date(), start = new Date(d.getFullYear(), 0, 0);
+    var n = Math.floor((d - start) / 86400000);
+    var box = el('fact');
+    box.className = 'panel';
+    box.style.display = 'block';
+    box.innerHTML = '';
+    var h2 = document.createElement('h2');
+    h2.innerHTML = '<span class="dot" style="background:#ffd84d"></span>Visste du at …';
+    var tx = document.createElement('div');
+    tx.className = 'ft';
+    tx.textContent = FACTS[n % FACTS.length];
+    box.appendChild(h2); box.appendChild(tx);
+    // Vises bare når det er plass over bakken og stempelet nederst.
+    var limit = (window.innerHeight || 600) * 0.86;
+    if (box.getBoundingClientRect().bottom > limit) { box.style.display = 'none'; }
+  }
+
   function showCount() {
     var d = new Date(), parts = [], day = d.getDay();
     if (day === 6 || day === 0) { parts.push('🎉 God helg!'); }
     else if (day === 5) { parts.push('🎉 Helg i morgen!'); }
     else if (day >= 3) { parts.push('🎉 ' + (6 - day) + ' dager til helg'); }   // mandag og tirsdag er det for tidlig
     if (d.getMonth() === 11 && d.getDate() >= 24 && d.getDate() <= 26) { parts.push('🎄 God jul!'); }
+    if (d.getMonth() === 4 && d.getDate() === 17) { parts.push('🇳🇴 Gratulerer med dagen!'); }
+    if (d.getMonth() === 0 && d.getDate() === 1) { parts.push('🎆 Godt nytt år!'); }
     if (d.getMonth() === 11 && d.getDate() > 26) {
       var ny = 31 - d.getDate();
       parts.push('🎆 ' + (ny === 0 ? 'Nyttårsaften!' : ny === 1 ? 'Nyttårsaften i morgen!' : ny + ' dager til nyttårsaften'));
@@ -389,6 +576,7 @@
     }
     var txt = parts.join('   ');
     if (el('count').textContent !== txt) { el('count').textContent = txt; }
+    showSeason();
   }
 
   // ---- Fra værtekst til scene ----
@@ -647,8 +835,16 @@
     // Om natten er bakken nesten svart, så trærne må være lysere enn den for å synes.
     var fir = night ? (white ? '#16382a' : '#2f7a55') : '#1f6238', trunk = night ? (white ? '#2a1e15' : '#5a4230') : '#6b4a2f';
     var caps = white ? '<path fill="' + (night ? '#8ea0c2' : '#ffffff') + '" d="M50 4 L62 26 Q50 20 38 26 Z M50 34 L70 62 Q50 52 30 62 Z M50 70 L80 104 Q50 90 20 104 Z"/>' : '';
+    // Julelys på trærne fra 1. desember til 6. januar.
+    var lights = '';
+    if (xmasLights(new Date())) {
+      var LP = [[44, 34, '#ff5b5b'], [60, 60, '#ffd84d'], [36, 76, '#5bd1ff'], [66, 104, '#ff5b5b'], [30, 118, '#7dff8a'], [52, 134, '#ffd84d'], [76, 142, '#5bd1ff'], [20, 146, '#ff9ad5']];
+      for (var li = 0; li < LP.length; li++) {
+        lights += '<ellipse class="xlight" cx="' + LP[li][0] + '" cy="' + LP[li][1] + '" rx="4.4" ry="3.4" fill="' + LP[li][2] + '" style="animation-delay:' + (-li * 0.3) + 's;-webkit-animation-delay:' + (-li * 0.3) + 's"/>';
+      }
+    }
     var treeSvg = '<svg viewBox="0 0 100 200" preserveAspectRatio="none"><rect x="44" y="150" width="12" height="50" fill="' + trunk + '"/>' +
-      '<path fill="' + fir + '" d="M50 0 L74 46 H26 Z M50 30 L84 92 H16 Z M50 66 L94 156 H6 Z"/>' + caps + '</svg>';
+      '<path fill="' + fir + '" d="M50 0 L74 46 H26 Z M50 30 L84 92 H16 Z M50 66 L94 156 H6 Z"/>' + caps + lights + '</svg>';
     el('t1').innerHTML = treeSvg; el('t2').innerHTML = treeSvg; el('t3').innerHTML = treeSvg;
     var wv = state.wind || 0;
     el('trees').style.setProperty('--a', Math.min(7, 0.4 + wv * 0.5).toFixed(2) + 'deg');
@@ -857,9 +1053,12 @@
       el('post').textContent = txt;
       el('post').style.display = txt ? 'inline-block' : 'none';
     });
+    tickPower();
     for (var i = 0; i < rooms.length; i++) {
       (function (room) {
         getDevice(room.id, function (dev) {
+          var co2 = val(dev, 'measure_co2');
+          if (typeof co2 === 'number') { room.co2 = co2; showAir(); }
           var t = val(dev, 'measure_temperature');
           if (typeof t !== 'number') { return; }
           room.t = t;
@@ -867,6 +1066,28 @@
         });
       })(rooms[i]);
     }
+  }
+  // Luftkvalitet: si fra når CO₂ er over 1000 ppm i et rom som måler det.
+  function showAir() {
+    var worst = null;
+    for (var i = 0; i < rooms.length; i++) { if (typeof rooms[i].co2 === 'number' && (!worst || rooms[i].co2 > worst.co2)) { worst = rooms[i]; } }
+    var txt = worst && worst.co2 >= 1000 ? '🪟 Luft litt i ' + worst.name : '';
+    el('air').textContent = txt;
+    el('air').style.display = txt ? 'inline-block' : 'none';
+  }
+  // Strøm fra Sparegris: bare når prisen er uvanlig eller forbruket denne timen er høyt.
+  function tickPower() {
+    if (!stromId) { return; }
+    getDevice(stromId, function (dev) {
+      if (!dev) { return; }
+      var txt = '';
+      if (val(dev, 'piggy_price_extreme') === true || val(dev, 'piggy_price_expensive') === true) { txt = '⚡ Dyr strøm nå'; }
+      else if (val(dev, 'piggy_price_dirt_cheap') === true || val(dev, 'piggy_price_low') === true) { txt = '💡 Billig strøm nå'; }
+      var free = val(dev, 'measure_power.free_capacity');
+      if (!txt && typeof free === 'number' && free < 500) { txt = '⚡ Høyt strømforbruk denne timen'; }
+      el('power').textContent = txt;
+      el('power').style.display = txt ? 'inline-block' : 'none';
+    });
   }
   // Ett gjennomsnitt for huset, pluss de rommene som avviker 2 grader eller mer.
   function renderRooms() {
@@ -981,6 +1202,7 @@
     }
     box.appendChild(s);
     el('stamp').textContent = data && data.updated ? 'Overskrifter sist endret ' + hhmm(data.updated) : '';
+    showFact();
   }
   function tickNews() {
     var x = new XMLHttpRequest();
@@ -1071,7 +1293,7 @@
         return subtle.decrypt({ name: 'AES-GCM', iv: unb64(f.iv) }, aes, unb64(f.ct));
       }).then(function (buf) {
         calData = JSON.parse(new TextDecoder().decode(buf));
-        renderCal(calData);
+        renderCal(calData); if (el("fact").firstChild) { showFact(); }
         showCount();
       })['catch'](function () { /* feil passord eller ødelagt fil: vis ingenting */ });
     };
