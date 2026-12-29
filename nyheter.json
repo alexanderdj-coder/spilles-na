@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Ingen einigheit i barnehagestreiken",
+     "time": "2026-12-29T11:55:20+00:00"
+    },
+    {
      "title": "Slik blir vêret nyttårsaftan",
      "time": "2026-12-29T11:21:55+00:00"
     },
@@ -30,16 +34,16 @@
     {
      "title": "Tjente penger på Cuba-angrepet",
      "time": "2026-12-29T08:36:22+00:00"
-    },
-    {
-     "title": "Milliardæren Michele (67) utfordrer fotballgutta",
-     "time": "2026-12-29T05:59:28+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Barnehagestreiken fortsetter på nyåret",
+     "time": "2026-12-29T11:56:41+00:00"
+    },
     {
      "title": "Bokbussens svanesang: – Det er veldig trist",
      "time": "2026-12-29T11:11:03+00:00"
@@ -53,7 +57,7 @@
      "time": "2026-12-29T10:16:37+00:00"
     },
     {
-     "title": "NRK: Én siktet etter at ettåring døde i Rogaland",
+     "title": "Én siktet etter at ettåring døde i Rogaland",
      "time": "2026-12-29T09:56:39+00:00"
     },
     {
@@ -67,13 +71,9 @@
     {
      "title": "Strømbrudd i ni ukrainske regioner etter nattens russiske angrep",
      "time": "2026-12-29T09:07:38+00:00"
-    },
-    {
-     "title": "Påtalemyndigheten presiserer: To er mistenkt for dobbeldrapet i Stockholm",
-     "time": "2026-12-29T09:07:31+00:00"
     }
    ]
   }
  ],
- "updated": "2026-12-29T11:31:35.557297+00:00"
+ "updated": "2026-12-29T11:57:32.637798+00:00"
 }
