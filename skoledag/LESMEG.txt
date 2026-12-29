@@ -1,0 +1,2 @@
+Her legger GitHub-jobben ut en fil per skoledag (i dag og i morgen), slik at Homey kan vite om det er skoledag.
+Filene inneholder ingenting fra kalenderen.
