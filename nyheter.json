@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Norske Elham (21) rystet Carlsen: – Glad for at jeg overlevde",
+     "time": "2026-12-29T14:40:59+00:00"
+    },
+    {
      "title": "Stadig fleire vil ha forbod mot fyrverkeri – men sist natt starta dei første å skyte opp",
      "time": "2026-12-29T13:46:08+00:00"
     },
@@ -30,16 +34,16 @@
     {
      "title": "Ettåring døde – en person er siktet",
      "time": "2026-12-29T09:51:07+00:00"
-    },
-    {
-     "title": "Forventa batterifabrikk – fekk datasenter",
-     "time": "2026-12-29T09:50:10+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Himmelkunsten",
+     "time": "2026-12-29T14:52:25+00:00"
+    },
     {
      "title": "Fant død hval i vannkanten: – Både gøy og kjedelig",
      "time": "2026-12-29T13:47:09+00:00"
@@ -67,13 +71,9 @@
     {
      "title": "Elbilene alene slo fjorårets nybilrekord",
      "time": "2026-12-29T10:16:37+00:00"
-    },
-    {
-     "title": "Én siktet etter at ettåring døde i Rogaland",
-     "time": "2026-12-29T09:56:39+00:00"
     }
    ]
   }
  ],
- "updated": "2026-12-29T14:14:14.456240+00:00"
+ "updated": "2026-12-29T15:08:59.268394+00:00"
 }
