@@ -145,6 +145,8 @@
   body.liten .ev .n { font-size: 3.8vh; line-height: 4.6vh; }
   body.liten .ev .w { font-size: 2.7vh; width: 11.6vw; }
 
+  .ev.done { opacity: 0.5; }
+  .ev.done .n { text-decoration: line-through; }
   /* Avreiseklokke, bursdag, høytider og dagens lille ting */
   #leave { display: none; margin-top: 1.2vh; padding: 1vh 2vh; border-radius: 3vh; font-size: 3.2vh; font-weight: 800;
     background: #ffffff; color: #1b2a4a; box-shadow: 0 0.6vh 1.6vh rgba(0,0,0,0.25); }
@@ -1251,11 +1253,16 @@
       none.textContent = !fresh ? 'Avtalene er ikke hentet ennå.' : eve ? '🎉 Ingen avtaler i morgen' : '🎉 Ingen avtaler i dag';
       s.appendChild(none);
     }
-    var max = 6;
+    var max = /\bliten\b/.test(document.body.className) ? 4 : 6;
+    // Avtaler som er ferdige i dag, strykes over. Er det flere avtaler enn det er plass til, tas de ferdige bort først.
+    var nowD = new Date(), nowMin = nowD.getHours() * 60 + nowD.getMinutes();
+    function isDone(ev) { var m = ev && !ev.allDay && ev.end ? minutes(ev.end) : null; return !eve && m !== null && m <= nowMin; }
+    events = events.slice();
+    for (var k = 0; events.length > max && k < events.length; ) { if (isDone(events[k])) { events.splice(k, 1); } else { k++; } }
     for (var i = 0; i < events.length && i < max; i++) {
       var e = events[i];
       var row = document.createElement('div');
-      row.className = 'ev';
+      row.className = 'ev' + (isDone(e) ? ' done' : '');
       var w = document.createElement('span');
       w.className = 'w' + (e.allDay ? ' all' : '');
       w.textContent = e.allDay ? 'Hele dagen' : (e.start || 'Pågår') + (e.end ? '–' + e.end : '');
@@ -1326,7 +1333,8 @@
   tickHome();
   tickMet();
   setInterval(tickMet, 1800000);
-  setInterval(function () { renderMet(); if (calData) { renderCal(calData); } }, 600000);
+  setInterval(function () { renderMet(); }, 600000);
+  setInterval(function () { if (calData) { renderCal(calData); } }, 60000);
   tickNews();
   tickCal();
   setInterval(tickClock, 5000);
