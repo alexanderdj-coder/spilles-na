@@ -167,6 +167,17 @@
   @-webkit-keyframes popfw { 0% { opacity: 0; -webkit-transform: scale(0.2); } 12% { opacity: 1; } 45% { opacity: 0.9; -webkit-transform: scale(1.5); } 70%, 100% { opacity: 0; -webkit-transform: scale(1.8); } }
   @keyframes popfw { 0% { opacity: 0; transform: scale(0.2); } 12% { opacity: 1; } 45% { opacity: 0.9; transform: scale(1.5); } 70%, 100% { opacity: 0; transform: scale(1.8); } }
   .stand { position: absolute; font-size: 5vh; }
+  /* Nyttårsaften: nedtelling siste time, stor nedtelling siste minutt og hilsen etter midnatt. */
+  #nyttar { position: fixed; left: 0; right: 0; top: 0; bottom: 0; display: none; z-index: 60; text-align: center; pointer-events: none; color: #fff; }
+  #nyttar.pille { top: auto; bottom: 3vh; }
+  #nyttar.pille .boks { display: inline-block; background: rgba(10,14,40,0.78); border-radius: 5vh; padding: 1.4vh 4vh; font-size: 5vh; font-weight: 700; }
+  #nyttar.pille .stor, #nyttar.pille .under { display: none; }
+  #nyttar.full { background: rgba(6,8,30,0.72); }
+  #nyttar.full .boks { display: none; }
+  #nyttar .stor { position: absolute; left: 0; right: 0; top: 24vh; font-size: 30vh; line-height: 32vh; font-weight: 800; text-shadow: 0 0.8vh 4vh rgba(0,0,0,0.7); }
+  #nyttar .under { position: absolute; left: 0; right: 0; top: 60vh; font-size: 7vh; font-weight: 700; text-shadow: 0 0.5vh 2vh rgba(0,0,0,0.7); }
+  #nyttar.hilsen .stor { font-size: 15vh; line-height: 18vh; top: 22vh; }
+  #nyttar.hilsen .under { font-size: 24vh; line-height: 26vh; top: 44vh; color: #ffe27a; }
   .xlight { -webkit-animation: blinkl 2.4s ease-in-out infinite; animation: blinkl 2.4s ease-in-out infinite; }
   @-webkit-keyframes blinkl { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
   @keyframes blinkl { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -194,6 +205,7 @@
 <div id="frost"></div>
 <div id="season"></div>
 <div id="party" style="display:none"></div>
+<div id="nyttar"><span class="boks" id="nyttarBoks"></span><div class="stor" id="nyttarStor"></div><div class="under" id="nyttarUnder"></div></div>
 
 <div id="wrap">
   <div id="left">
@@ -384,6 +396,30 @@
     if (el('leave').textContent) { txt = ''; }   // gi plass til avreiseklokken
     el('sun').textContent = txt;
     el('sun').style.display = txt ? 'block' : 'none';
+  }
+
+  // Nyttårsaften: liten nedtelling fra kl. 23, stor nedtelling siste minutt, hilsen de første 15 minuttene av året.
+  function tickNewYear() {
+    var d = new Date(), m = d.getMonth(), day = d.getDate(), h = d.getHours(), box = el('nyttar');
+    var cls = '', boks = '', stor = '', under = '';
+    if (m === 11 && day === 31 && h === 23) {
+      var left = 3600 - (d.getMinutes() * 60 + d.getSeconds());
+      if (left > 60) {
+        cls = 'pille';
+        boks = '🎆 ' + (d.getFullYear() + 1) + ' om ' + Math.floor(left / 60) + ':' + two(left % 60);
+      } else {
+        cls = 'full'; stor = String(left); under = left === 1 ? 'sekund igjen av ' + d.getFullYear() : 'sekunder igjen av ' + d.getFullYear();
+      }
+    } else if (m === 0 && day === 1 && h === 0 && d.getMinutes() < 15) {
+      cls = 'full hilsen'; stor = '🎆 Godt nytt år! 🎆'; under = String(d.getFullYear());
+    }
+    if (box.className !== cls) { box.className = cls; }
+    box.style.display = cls ? 'block' : 'none';
+    if (cls) {
+      if (el('nyttarBoks').textContent !== boks) { el('nyttarBoks').textContent = boks; }
+      if (el('nyttarStor').textContent !== stor) { el('nyttarStor').textContent = stor; }
+      if (el('nyttarUnder').textContent !== under) { el('nyttarUnder').textContent = under; }
+    }
   }
 
   function tickClock() {
@@ -1398,6 +1434,8 @@
   tickNews();
   tickCal();
   setInterval(tickClock, 5000);
+  tickNewYear();
+  setInterval(tickNewYear, 1000);
   setInterval(tickWeather, 60000);
   setInterval(tickHome, 120000);
   if (cars.length) { tickCars(); setInterval(tickCars, 60000); }
