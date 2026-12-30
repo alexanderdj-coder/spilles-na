@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Kronikk: Cubakrisen",
+     "time": "2026-12-30T16:51:14+00:00"
+    },
+    {
      "title": "TV 2: Én pågrepet for Hermès-tyveri",
      "time": "2026-12-30T13:58:08+00:00"
     },
@@ -30,10 +34,6 @@
     {
      "title": "Kom med tirade mot dommerne: – Dere driter dere ut hver gang",
      "time": "2026-12-30T10:33:40+00:00"
-    },
-    {
-     "title": "Steinar Wangen dømt for oppfordring til selvmord i Sverige",
-     "time": "2026-12-30T10:20:34+00:00"
     }
    ]
   },
@@ -75,5 +75,5 @@
    ]
   }
  ],
- "updated": "2026-12-30T16:53:32.925508+00:00"
+ "updated": "2026-12-30T17:02:16.553543+00:00"
 }
