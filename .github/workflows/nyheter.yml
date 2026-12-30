@@ -17,6 +17,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # To kjøringer som bestilles samtidig står i kø, men den andre sjekker ut versjonen fra da den ble bestilt.
+      # Hent derfor siste versjon før noe skrives, ellers avvises lagringen.
+      - name: Bruk siste versjon
+        run: |
+          git fetch -q origin main
+          git reset -q --hard origin/main
       - name: Hent overskrifter
         run: python3 nyheter/hent.py
       - name: Hent dagens avtaler (kryptert)
@@ -37,5 +43,5 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -q -m "Oppdater nyheter og kalender"
-            git push
+            git push || { git pull -q --rebase -X theirs origin main && git push; }
           fi
