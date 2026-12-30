@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Dovrebana stengt mellom Lillehammer og Moelv",
+     "time": "2026-12-30T21:18:33+00:00"
+    },
+    {
      "title": "Fikk oppdrettsanlegg til jul: – En stor sorg",
      "time": "2026-12-30T21:20:58+00:00"
     },
@@ -30,10 +34,6 @@
     {
      "title": "TV 2: Én pågrepet for Hermès-tyveri",
      "time": "2026-12-30T13:58:08+00:00"
-    },
-    {
-     "title": "Slik var kong Haralds siste år",
-     "time": "2026-12-30T13:56:11+00:00"
     }
    ]
   },
@@ -65,7 +65,7 @@
      "time": "2026-12-30T18:20:23+00:00"
     },
     {
-     "title": "Siste: Hvalen har slitt seg",
+     "title": "Hvalen har slitt seg",
      "time": "2026-12-30T17:33:39+00:00"
     },
     {
@@ -75,5 +75,5 @@
    ]
   }
  ],
- "updated": "2026-12-30T21:25:39.510002+00:00"
+ "updated": "2026-12-30T21:36:39.958173+00:00"
 }
