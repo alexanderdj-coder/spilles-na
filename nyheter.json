@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Fikk oppdrettsanlegg til jul: – En stor sorg",
+     "time": "2026-12-30T21:20:58+00:00"
+    },
+    {
      "title": "Dovrebanen stengt ved Mjøsa – 800 passasjerer rammet",
      "time": "2026-12-30T21:15:33+00:00"
     },
@@ -30,10 +34,6 @@
     {
      "title": "Slik var kong Haralds siste år",
      "time": "2026-12-30T13:56:11+00:00"
-    },
-    {
-     "title": "Dødsulykke på Strandafjellet",
-     "time": "2026-12-30T13:36:03+00:00"
     }
    ]
   },
@@ -75,5 +75,5 @@
    ]
   }
  ],
- "updated": "2026-12-30T21:18:43.412306+00:00"
+ "updated": "2026-12-30T21:25:39.510002+00:00"
 }
