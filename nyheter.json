@@ -4,7 +4,11 @@
    "name": "NRK",
    "items": [
     {
-     "title": "Kraftig bilbrann i Drammen slukket",
+     "title": "Her «regner» fellesfyrverkeriet i Bodø over publikum",
+     "time": "2026-12-31T19:37:07+00:00"
+    },
+    {
+     "title": "Kontroll på kraftig bilbrann i Drammen",
      "time": "2026-12-31T18:55:48+00:00"
     },
     {
@@ -30,16 +34,16 @@
     {
      "title": "Årets idrettsøyeblikk – hva husker du best?",
      "time": "2026-12-31T16:08:07+00:00"
-    },
-    {
-     "title": "Norge overtar lederskapet i OSSE",
-     "time": "2026-12-31T16:07:10+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Cuba tar til orde for dialog med USA",
+     "time": "2026-12-31T19:28:32+00:00"
+    },
     {
      "title": "Kong Haakon holdt sin første nyttårstale som monark",
      "time": "2026-12-31T18:19:17+00:00"
@@ -67,13 +71,9 @@
     {
      "title": "Tror død spermhval har drevet til havs",
      "time": "2026-12-31T12:05:18+00:00"
-    },
-    {
-     "title": "Dødstallet etter snøskredet i Kashmir har steget til 65",
-     "time": "2026-12-31T10:31:41+00:00"
     }
    ]
   }
  ],
- "updated": "2026-12-31T19:24:20.900143+00:00"
+ "updated": "2026-12-31T20:18:49.510686+00:00"
 }
