@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Nyttårstale om takksemd",
+     "time": "2026-12-31T18:31:52+00:00"
+    },
+    {
      "title": "Alt for kongen",
      "time": "2026-12-31T17:36:23+00:00"
     },
@@ -30,16 +34,16 @@
     {
      "title": "Bryter USA folkeretten? Dette sier ekspertene",
      "time": "2026-12-31T15:14:06+00:00"
-    },
-    {
-     "title": "Vil ha regimeskifte: – Jeg tror det er i hans DNA",
-     "time": "2026-12-31T15:13:45+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Nå holder kong Haakon sin første nyttårstale som monark",
+     "time": "2026-12-31T18:19:17+00:00"
+    },
     {
      "title": "Verden feirer nyttår – største fyrverkeri noensinne i Sydney",
      "time": "2026-12-31T17:08:53+00:00"
@@ -67,13 +71,9 @@
     {
      "title": "Dødstallet etter snøskredet i Kashmir har steget til 65",
      "time": "2026-12-31T10:31:41+00:00"
-    },
-    {
-     "title": "Kvinne kritisk skadet etter voldshendelse på sykehjem i Bergen",
-     "time": "2026-12-31T10:28:39+00:00"
     }
    ]
   }
  ],
- "updated": "2026-12-31T18:07:28.361052+00:00"
+ "updated": "2026-12-31T18:39:18.622078+00:00"
 }
