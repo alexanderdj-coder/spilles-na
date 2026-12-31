@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Snøtrøbbel: Flere busser står i Oslo",
+     "time": "2026-12-31T12:23:03+00:00"
+    },
+    {
      "title": "Kvalen som stranda i Øygarden: Framleis ikkje funnen",
      "time": "2026-12-31T12:05:27+00:00"
     },
@@ -30,10 +34,6 @@
     {
      "title": "Alvorleg valdshending på sjukeheim i Bergen – person sikta for drapsforsøk",
      "time": "2026-12-31T08:41:49+00:00"
-    },
-    {
-     "title": "Er det slutt på «svenske tilstander»?",
-     "time": "2026-12-31T08:35:52+00:00"
     }
    ]
   },
@@ -75,5 +75,5 @@
    ]
   }
  ],
- "updated": "2026-12-31T12:14:02.699984+00:00"
+ "updated": "2026-12-31T12:31:22.871323+00:00"
 }
