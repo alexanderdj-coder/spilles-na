@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Iran advarer USA: Mer klar for krig enn noensinne",
+     "time": "2026-12-31T09:11:45+00:00"
+    },
+    {
      "title": "Alvorleg valdshending på sjukeheim i Bergen – kvinne kritisk skadd",
      "time": "2026-12-31T08:41:49+00:00"
     },
@@ -30,10 +34,6 @@
     {
      "title": "Al Jazeera: TV-fotograf drept i Sudan",
      "time": "2026-12-31T01:45:15+00:00"
-    },
-    {
-     "title": "Flere biler i brann ved bilbutikk",
-     "time": "2026-12-31T00:16:30+00:00"
     }
    ]
   },
@@ -75,5 +75,5 @@
    ]
   }
  ],
- "updated": "2026-12-31T09:23:50.344057+00:00"
+ "updated": "2026-12-31T09:44:21.826442+00:00"
 }
