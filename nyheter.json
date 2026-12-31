@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Jenny evakuerer hestane før rakettane smell",
+     "time": "2026-12-31T10:24:46+00:00"
+    },
+    {
      "title": "Iran advarer USA: Mer klar for krig enn noensinne",
      "time": "2026-12-31T09:11:45+00:00"
     },
@@ -24,16 +28,12 @@
      "time": "2026-12-31T07:18:49+00:00"
     },
     {
-     "title": "Såpeglatte vegar i Vestland - her strør gjengen på fotballtur E39",
+     "title": "Såpeglatte vegar i Vestland – her strør gjengen på fotballtur E39",
      "time": "2026-12-31T07:07:05+00:00"
     },
     {
      "title": "Kronikk: Kjære landsmenn!",
      "time": "2026-12-31T06:48:55+00:00"
-    },
-    {
-     "title": "Al Jazeera: TV-fotograf drept i Sudan",
-     "time": "2026-12-31T01:45:15+00:00"
     }
    ]
   },
@@ -41,12 +41,16 @@
    "name": "Aftenposten",
    "items": [
     {
-     "title": "Sandra (80) ville ikkje vente. – Eg har inga tid å miste.",
-     "time": "2026-12-31T09:16:40+00:00"
+     "title": "Minst 28 mennesker har mistet livet i et snøskred i Kashmir",
+     "time": "2026-12-31T10:31:41+00:00"
     },
     {
-     "title": "Kvinne i 90-årene kritisk skadet etter vold på sykehjem i Bergen",
-     "time": "2026-12-31T08:44:08+00:00"
+     "title": "Kvinne kritisk skadet etter voldshendelse på sykehjem i Bergen",
+     "time": "2026-12-31T10:28:39+00:00"
+    },
+    {
+     "title": "Sandra (80) ville ikkje vente. – Eg har inga tid å miste.",
+     "time": "2026-12-31T09:16:40+00:00"
     },
     {
      "title": "Vinmonopolet har solgt 3 millioner liter mindre i år – høsten overrasket",
@@ -67,13 +71,9 @@
     {
      "title": "Over 20 døde i bussulykke i Tyrkia",
      "time": "2026-12-31T06:20:49+00:00"
-    },
-    {
-     "title": "USA ber amerikanere vurdere å forlate Cuba",
-     "time": "2026-12-31T06:19:57+00:00"
     }
    ]
   }
  ],
- "updated": "2026-12-31T09:44:21.826442+00:00"
+ "updated": "2026-12-31T10:51:29.076452+00:00"
 }
