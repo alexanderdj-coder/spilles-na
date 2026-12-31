@@ -4,42 +4,58 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Alt for kongen",
+     "time": "2026-12-31T17:36:23+00:00"
+    },
+    {
+     "title": "– Det pregar et heilt lokalsamfunn",
+     "time": "2026-12-31T10:24:01+00:00"
+    },
+    {
+     "title": "Hurra for 2026. Ja, faktisk",
+     "time": "2026-12-31T16:08:41+00:00"
+    },
+    {
+     "title": "Hjerneforskar avlivar myte om dårleg hukommelse",
+     "time": "2026-12-31T16:06:41+00:00"
+    },
+    {
+     "title": "Årets idrettsøyeblikk – hva husker du best?",
+     "time": "2026-12-31T16:08:07+00:00"
+    },
+    {
+     "title": "Norge overtar lederskapet i OSSE",
+     "time": "2026-12-31T16:07:10+00:00"
+    },
+    {
      "title": "Bryter USA folkeretten? Dette sier ekspertene",
      "time": "2026-12-31T15:14:06+00:00"
     },
     {
      "title": "Vil ha regimeskifte: – Jeg tror det er i hans DNA",
      "time": "2026-12-31T15:13:45+00:00"
-    },
-    {
-     "title": "Varsler taxirush: – Kommer til å bli vanvittig trykk",
-     "time": "2026-12-31T14:23:20+00:00"
-    },
-    {
-     "title": "Mann flys til sykehus etter snøscooterulykke på Røros",
-     "time": "2026-12-31T14:14:24+00:00"
-    },
-    {
-     "title": "Anna Odine Strøm med hoppuke-seier: – Hun er utrolig sterk",
-     "time": "2026-12-31T14:11:01+00:00"
-    },
-    {
-     "title": "Slik feires nyttårsaften bare ett sted i hele Norge",
-     "time": "2026-12-31T13:33:36+00:00"
-    },
-    {
-     "title": "Slik feirer verden nyttår",
-     "time": "2026-12-31T13:23:40+00:00"
-    },
-    {
-     "title": "Snøtrøbbel på Østlandet",
-     "time": "2026-12-31T12:23:03+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Verden feirer nyttår – største fyrverkeri noensinne i Sydney",
+     "time": "2026-12-31T17:08:53+00:00"
+    },
+    {
+     "title": "Norge får formannskapet i OSSE",
+     "time": "2026-12-31T16:09:29+00:00"
+    },
+    {
+     "title": "Skrev på Facebook at romfolk skulle utryddes. Dagen etter skjøt han og drepte Barbara (9) i ungarsk landsby.",
+     "time": "2026-12-31T16:01:23+00:00"
+    },
+    {
+     "title": "Hva vil kong Haakon si i talen? Nordmannen har gjort det til et spill.",
+     "time": "2026-12-31T15:30:38+00:00"
+    },
     {
      "title": "Snøtrøbbel i hovedstaden: Flere busser sliter",
      "time": "2026-12-31T12:57:13+00:00"
@@ -55,25 +71,9 @@
     {
      "title": "Kvinne kritisk skadet etter voldshendelse på sykehjem i Bergen",
      "time": "2026-12-31T10:28:39+00:00"
-    },
-    {
-     "title": "Sandra (80) ville ikkje vente. – Eg har inga tid å miste.",
-     "time": "2026-12-31T09:16:40+00:00"
-    },
-    {
-     "title": "Vinmonopolet har solgt 3 millioner liter mindre i år – høsten overrasket",
-     "time": "2026-12-31T08:06:49+00:00"
-    },
-    {
-     "title": "I Norge blir de stadig vanligere. Nå blir Kina-biler utestengt fra USA.",
-     "time": "2026-12-31T07:39:01+00:00"
-    },
-    {
-     "title": "Disse store byene arrangerer offentlig fyrverkeri",
-     "time": "2026-12-31T07:32:05+00:00"
     }
    ]
   }
  ],
- "updated": "2026-12-31T15:16:56.176115+00:00"
+ "updated": "2026-12-31T18:07:28.361052+00:00"
 }
