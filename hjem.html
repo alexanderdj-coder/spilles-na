@@ -163,6 +163,7 @@
   .fall { position: absolute; top: -8vh; font-size: 3.4vh; -webkit-animation: falldown 16s linear infinite; animation: falldown 16s linear infinite; }
   @-webkit-keyframes falldown { from { -webkit-transform: translate(0,0) rotate(0deg); } to { -webkit-transform: translate(8vw,115vh) rotate(340deg); } }
   @keyframes falldown { from { transform: translate(0,0) rotate(0deg); } to { transform: translate(8vw,115vh) rotate(340deg); } }
+  .fw { width: 17vh; height: 17vh; overflow: visible; }
   .pop { position: absolute; font-size: 11vh; opacity: 0; -webkit-animation: popfw 5s ease-out infinite; animation: popfw 5s ease-out infinite; }
   @-webkit-keyframes popfw { 0% { opacity: 0; -webkit-transform: scale(0.2); } 12% { opacity: 1; } 45% { opacity: 0.9; -webkit-transform: scale(1.5); } 70%, 100% { opacity: 0; -webkit-transform: scale(1.8); } }
   @keyframes popfw { 0% { opacity: 0; transform: scale(0.2); } 12% { opacity: 1; } 45% { opacity: 0.9; transform: scale(1.5); } 70%, 100% { opacity: 0; transform: scale(1.8); } }
@@ -406,12 +407,12 @@
       var left = 3600 - (d.getMinutes() * 60 + d.getSeconds());
       if (left > 60) {
         cls = 'pille';
-        boks = '🎆 ' + (d.getFullYear() + 1) + ' om ' + Math.floor(left / 60) + ':' + two(left % 60);
+        boks = '🎉 ' + (d.getFullYear() + 1) + ' om ' + Math.floor(left / 60) + ':' + two(left % 60);
       } else {
         cls = 'full'; stor = String(left); under = left === 1 ? 'sekund igjen av ' + d.getFullYear() : 'sekunder igjen av ' + d.getFullYear();
       }
     } else if (m === 0 && day === 1 && h === 0 && d.getMinutes() < 15) {
-      cls = 'full hilsen'; stor = '🎆 Godt nytt år! 🎆'; under = String(d.getFullYear());
+      cls = 'full hilsen'; stor = '🎉 Godt nytt år! 🎉'; under = String(d.getFullYear());
     }
     if (box.className !== cls) { box.className = cls; }
     box.style.display = cls ? 'block' : 'none';
@@ -510,10 +511,28 @@
       var holder = el('season');
       while (holder.firstChild) { holder.removeChild(holder.firstChild); }
       if (sn === 'nyttar') {
-        spans(holder, 'pop', ['🎆', '✨', '🎇'], 7, function (sp, i) {
-          sp.style.left = (6 + i * 13) + 'vw'; sp.style.top = (6 + (i * 37) % 34) + 'vh';
-          sp.style.webkitAnimationDelay = sp.style.animationDelay = (-i * 0.7) + 's';
-        });
+        // Tegnet fyrverkeri. Emojiene for fyrverkeri har en firkantet bakgrunn på Chromecast.
+        var fwFarger = [['#ffd84d', '#ff7a59'], ['#7be0ff', '#ffffff'], ['#ff8ad1', '#ffd84d'], ['#9dff9a', '#ffffff']];
+        for (var fi = 0; fi < 7; fi++) {
+          var ns = 'http://www.w3.org/2000/svg', sv = document.createElementNS(ns, 'svg'), fc = fwFarger[fi % fwFarger.length];
+          sv.setAttribute('viewBox', '-50 -50 100 100'); sv.setAttribute('class', 'pop fw');
+          for (var r = 0; r < 14; r++) {
+            var a = r * Math.PI / 7, lang = r % 2 === 0, r1 = lang ? 14 : 10, r2 = lang ? 44 : 30;
+            var ln = document.createElementNS(ns, 'line');
+            ln.setAttribute('x1', (Math.cos(a) * r1).toFixed(1)); ln.setAttribute('y1', (Math.sin(a) * r1).toFixed(1));
+            ln.setAttribute('x2', (Math.cos(a) * r2).toFixed(1)); ln.setAttribute('y2', (Math.sin(a) * r2).toFixed(1));
+            ln.setAttribute('stroke', lang ? fc[0] : fc[1]); ln.setAttribute('stroke-width', lang ? '2.6' : '2'); ln.setAttribute('stroke-linecap', 'round');
+            sv.appendChild(ln);
+            var pr = document.createElementNS(ns, 'circle');
+            pr.setAttribute('cx', (Math.cos(a) * (r2 + 4)).toFixed(1)); pr.setAttribute('cy', (Math.sin(a) * (r2 + 4)).toFixed(1));
+            pr.setAttribute('r', lang ? '2.2' : '1.5'); pr.setAttribute('fill', lang ? fc[1] : fc[0]);
+            sv.appendChild(pr);
+          }
+          var kj = document.createElementNS(ns, 'circle'); kj.setAttribute('r', '5'); kj.setAttribute('fill', '#ffffff'); sv.appendChild(kj);
+          sv.style.left = (6 + fi * 13) + 'vw'; sv.style.top = (6 + (fi * 37) % 34) + 'vh';
+          sv.style.webkitAnimationDelay = sv.style.animationDelay = (-fi * 0.7) + 's';
+          holder.appendChild(sv);
+        }
       } else if (sn === 'mai17') {
         spans(holder, 'stand', ['🇳🇴'], 6, function (sp, i) { sp.style.left = (8 + i * 16) + 'vw'; sp.style.bottom = (9 + (i % 2) * 4) + 'vh'; });
       } else if (sn === 'paske') {
@@ -612,10 +631,10 @@
     else if (day >= 3) { parts.push('🎉 ' + (6 - day) + ' dager til helg'); }   // mandag og tirsdag er det for tidlig
     if (d.getMonth() === 11 && d.getDate() >= 24 && d.getDate() <= 26) { parts.push('🎄 God jul!'); }
     if (d.getMonth() === 4 && d.getDate() === 17) { parts.push('🇳🇴 Gratulerer med dagen!'); }
-    if (d.getMonth() === 0 && d.getDate() === 1) { parts.push('🎆 Godt nytt år!'); }
+    if (d.getMonth() === 0 && d.getDate() === 1) { parts.push('🎉 Godt nytt år!'); }
     if (d.getMonth() === 11 && d.getDate() > 26) {
       var ny = 31 - d.getDate();
-      parts.push('🎆 ' + (ny === 0 ? 'Nyttårsaften!' : ny === 1 ? 'Nyttårsaften i morgen!' : ny + ' dager til nyttårsaften'));
+      parts.push('🎉 ' + (ny === 0 ? 'Nyttårsaften!' : ny === 1 ? 'Nyttårsaften i morgen!' : ny + ' dager til nyttårsaften'));
     }
     if (d.getMonth() === 11 && d.getDate() < 24) {
       var left = 24 - d.getDate();
