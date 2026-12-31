@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Kvalen som stranda i Øygarden: Framleis ikkje funnen",
+     "time": "2026-12-31T12:05:27+00:00"
+    },
+    {
      "title": "Warholm «tvingast» til å gjere endringar: – Leif har masa på meg i mange år",
      "time": "2026-12-31T11:02:39+00:00"
     },
@@ -30,16 +34,16 @@
     {
      "title": "Er det slutt på «svenske tilstander»?",
      "time": "2026-12-31T08:35:52+00:00"
-    },
-    {
-     "title": "Storbylegevaktene blir nedringt – KI får skylda",
-     "time": "2026-12-31T07:19:05+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Tror død spermhval har drevet til havs",
+     "time": "2026-12-31T12:05:18+00:00"
+    },
     {
      "title": "Dødstallet etter snøskredet i Kashmir har steget til 65",
      "time": "2026-12-31T10:31:41+00:00"
@@ -67,13 +71,9 @@
     {
      "title": "Klart for kong Haakon første nyttårstale",
      "time": "2026-12-31T06:57:04+00:00"
-    },
-    {
-     "title": "Over 20 døde i bussulykke i Tyrkia",
-     "time": "2026-12-31T06:20:49+00:00"
     }
    ]
   }
  ],
- "updated": "2026-12-31T11:23:03.217959+00:00"
+ "updated": "2026-12-31T12:14:02.699984+00:00"
 }
