@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Ole (16) omkom på Strandafjellet",
+     "time": "2027-01-01T09:45:13+00:00"
+    },
+    {
      "title": "Hektisk nyttårsnatt for politiet: – Ein del har nok ikkje hatt den beste starten på 2027",
      "time": "2027-01-01T09:28:22+00:00"
     },
@@ -30,16 +34,16 @@
     {
      "title": "Trump: Fikk opplysninger om at Mar-a-Lago kunne være mål for droner",
      "time": "2027-01-01T04:36:25+00:00"
-    },
-    {
-     "title": "Politiet: Person skal ha blitt knivstukket i Vadsø",
-     "time": "2027-01-01T01:44:36+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Nå kan kommuner kreve turistskatt",
+     "time": "2027-01-01T09:40:17+00:00"
+    },
     {
      "title": "Houthi-TV: Flere drept i angrep mot boliger i Jemen",
      "time": "2027-01-01T09:12:50+00:00"
@@ -67,13 +71,9 @@
     {
      "title": "Nyttårsbarn født i Trøndelag – ett minutt inn i det nye året",
      "time": "2027-01-01T06:07:06+00:00"
-    },
-    {
-     "title": "Trump ble fortalt at cubanske droner kunne sendes mot Mar-a-Lago",
-     "time": "2027-01-01T06:06:21+00:00"
     }
    ]
   }
  ],
- "updated": "2027-01-01T09:39:21.098586+00:00"
+ "updated": "2027-01-01T09:56:51.964657+00:00"
 }
