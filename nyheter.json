@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Så mye romsøppel svevet over Norge på nyttårsaften",
+     "time": "2027-01-01T12:17:50+00:00"
+    },
+    {
      "title": "To drept av fyrverkeri i Tyskland",
      "time": "2027-01-01T11:41:56+00:00"
     },
@@ -30,16 +34,16 @@
     {
      "title": "Ole (16) omkom på Strandafjellet",
      "time": "2027-01-01T09:45:13+00:00"
-    },
-    {
-     "title": "Hektisk nyttårsnatt for politiet: – Ein del har nok ikkje hatt den beste starten på 2027",
-     "time": "2027-01-01T09:28:22+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Dette var vi takknemlige for i 2026",
+     "time": "2027-01-01T12:27:46+00:00"
+    },
     {
      "title": "To drept av fyrverkeri i Tyskland",
      "time": "2027-01-01T11:35:51+00:00"
@@ -67,13 +71,9 @@
     {
      "title": "13 drept i Gaza – blant dem en familie på sju",
      "time": "2027-01-01T08:33:18+00:00"
-    },
-    {
-     "title": "Ukraina: Seks drept under nyttårsvåpenhvilen",
-     "time": "2027-01-01T08:31:43+00:00"
     }
    ]
   }
  ],
- "updated": "2027-01-01T12:20:12.211663+00:00"
+ "updated": "2027-01-01T12:50:31.066148+00:00"
 }
