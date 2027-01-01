@@ -4,11 +4,23 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Hektisk nyttårsnatt for politiet: – Ein del har nok ikkje hatt den beste starten på 2027",
+     "time": "2027-01-01T09:28:22+00:00"
+    },
+    {
+     "title": "Ukraina: Seks sivile drept under nyttårsvåpenhvilen",
+     "time": "2027-01-01T08:39:05+00:00"
+    },
+    {
+     "title": "Ukrainske myndigheter: Seks drept under nyttårsvåpenhvilen",
+     "time": "2027-01-01T07:55:44+00:00"
+    },
+    {
      "title": "Johaug møtte på løpetur i bakrus: «Farsken, det lukter fyll her»",
      "time": "2027-01-01T07:56:26+00:00"
     },
     {
-     "title": "Syk forhåndsfavoritt reiser hjem fra Tour de Ski: – Dramatisk",
+     "title": "Sykdomssmell for norsk favoritt – Klæbo startet året med et brak",
      "time": "2027-01-01T07:21:05+00:00"
     },
     {
@@ -22,24 +34,24 @@
     {
      "title": "Politiet: Person skal ha blitt knivstukket i Vadsø",
      "time": "2027-01-01T01:44:36+00:00"
-    },
-    {
-     "title": "Politiet: Tenåring påkjørt av beltevogn i Flesberg",
-     "time": "2026-12-31T22:27:33+00:00"
-    },
-    {
-     "title": "Her «regner» fellesfyrverkeriet i Bodø over publikum: – Kom i sinnssyk fart",
-     "time": "2026-12-31T19:37:07+00:00"
-    },
-    {
-     "title": "Kontroll på kraftig bilbrann i Drammen",
-     "time": "2026-12-31T18:55:48+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Houthi-TV: Flere drept i angrep mot boliger i Jemen",
+     "time": "2027-01-01T09:12:50+00:00"
+    },
+    {
+     "title": "Tretten drept i Gaza",
+     "time": "2027-01-01T08:33:18+00:00"
+    },
+    {
+     "title": "Ukraina: Seks drept under nyttårsvåpenhvilen",
+     "time": "2027-01-01T08:31:43+00:00"
+    },
     {
      "title": "Nyttårsbål eksploderte i Frankrike – mange skadet",
      "time": "2027-01-01T06:53:46+00:00"
@@ -53,27 +65,15 @@
      "time": "2027-01-01T06:07:30+00:00"
     },
     {
+     "title": "Nyttårsbarn født i Trøndelag – ett minutt inn i det nye året",
+     "time": "2027-01-01T06:07:06+00:00"
+    },
+    {
      "title": "Trump ble fortalt at cubanske droner kunne sendes mot Mar-a-Lago",
      "time": "2027-01-01T06:06:21+00:00"
-    },
-    {
-     "title": "Ny britisk lov skal skape røykfri generasjon",
-     "time": "2026-12-31T23:41:48+00:00"
-    },
-    {
-     "title": "USAs miljøminister blir fungerende FN-ambassadør",
-     "time": "2026-12-31T23:25:41+00:00"
-    },
-    {
-     "title": "Wall Street falt markant på årets siste handelsdag",
-     "time": "2026-12-31T21:32:16+00:00"
-    },
-    {
-     "title": "Fyrverkeritrøbbel flere steder i landet",
-     "time": "2026-12-31T20:33:19+00:00"
     }
    ]
   }
  ],
- "updated": "2027-01-01T08:07:09.696639+00:00"
+ "updated": "2027-01-01T09:39:21.098586+00:00"
 }
