@@ -4,7 +4,7 @@
    "name": "NRK",
    "items": [
     {
-     "title": "10 personar fekk augeskader på nyttårsaftan",
+     "title": "10 personar fekk augeskadar på nyttårsaftan",
      "time": "2027-01-01T10:51:04+00:00"
     },
     {
@@ -41,6 +41,10 @@
    "name": "Aftenposten",
    "items": [
     {
+     "title": "BT: Ti personer fikk øyeskader av fyrverkeri i år – fire med alvorlige skader.",
+     "time": "2027-01-01T11:18:25+00:00"
+    },
+    {
      "title": "De gransket Zelenskyjs nærmeste. Så dukket det opp mistenkelige biler utenfor hjemmene deres.",
      "time": "2027-01-01T10:02:40+00:00"
     },
@@ -67,13 +71,9 @@
     {
      "title": "Fyrverkeri, fyll og slagsmål preget nyttårsnatten",
      "time": "2027-01-01T06:12:19+00:00"
-    },
-    {
-     "title": "Flest omkomne fotgjengere siden 2016",
-     "time": "2027-01-01T06:07:30+00:00"
     }
    ]
   }
  ],
- "updated": "2027-01-01T11:13:28.806464+00:00"
+ "updated": "2027-01-01T11:28:55.960046+00:00"
 }
