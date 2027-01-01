@@ -4,7 +4,11 @@
    "name": "NRK",
    "items": [
     {
-     "title": "Norsk stjerneskudd disket: – En marerittstart",
+     "title": "Nyttårsbarnet født klokken 00.01",
+     "time": "2027-01-01T10:22:10+00:00"
+    },
+    {
+     "title": "Norsk stjerneskudd disket: – Jeg er lei meg",
      "time": "2027-01-01T10:13:35+00:00"
     },
     {
@@ -30,10 +34,6 @@
     {
      "title": "Sykdomssmell for norsk favoritt – Klæbo startet året med et brak",
      "time": "2027-01-01T07:21:05+00:00"
-    },
-    {
-     "title": "No kan du stemme på årets idrettsnamn i Noreg",
-     "time": "2027-01-01T05:00:00+00:00"
     }
    ]
   },
@@ -53,7 +53,7 @@
      "time": "2027-01-01T09:12:50+00:00"
     },
     {
-     "title": "Tretten drept i Gaza",
+     "title": "13 drept i Gaza – blant dem en familie på sju",
      "time": "2027-01-01T08:33:18+00:00"
     },
     {
@@ -75,5 +75,5 @@
    ]
   }
  ],
- "updated": "2027-01-01T10:22:30.132201+00:00"
+ "updated": "2027-01-01T10:36:08.384830+00:00"
 }
