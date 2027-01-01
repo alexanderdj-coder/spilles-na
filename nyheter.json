@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Støre taler til folket",
+     "time": "2027-01-01T18:21:18+00:00"
+    },
+    {
      "title": "Redningsaksjon på Voss: To personer fast i fjellet",
      "time": "2027-01-01T18:04:25+00:00"
     },
@@ -30,10 +34,6 @@
     {
      "title": "Ti år gamle Farez rydder opp etter nyttårsaften",
      "time": "2027-01-01T12:43:25+00:00"
-    },
-    {
-     "title": "Så mye romsøppel svevet over Norge på nyttårsaften",
-     "time": "2027-01-01T12:17:50+00:00"
     }
    ]
   },
@@ -75,5 +75,5 @@
    ]
   }
  ],
- "updated": "2027-01-01T18:16:37.577766+00:00"
+ "updated": "2027-01-01T18:26:30.841810+00:00"
 }
