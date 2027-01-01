@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "No kan du stemme på årets idrettsnamn i Noreg",
+     "time": "2027-01-01T05:00:00+00:00"
+    },
+    {
      "title": "Trump: Fikk opplysninger om at Mar-a-Lago kunne være mål for droner",
      "time": "2027-01-01T04:36:25+00:00"
     },
@@ -30,16 +34,16 @@
     {
      "title": "Alt for kongen",
      "time": "2026-12-31T17:36:23+00:00"
-    },
-    {
-     "title": "– Det pregar et heilt lokalsamfunn",
-     "time": "2026-12-31T10:24:01+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Nyttårsbål eksploderte i Frankrike – mange skadet",
+     "time": "2027-01-01T06:53:46+00:00"
+    },
     {
      "title": "Fyrverkeri, fyll og slagsmål preget nyttårsnatten",
      "time": "2027-01-01T06:12:19+00:00"
@@ -67,13 +71,9 @@
     {
      "title": "Fyrverkeritrøbbel flere steder i landet",
      "time": "2026-12-31T20:33:19+00:00"
-    },
-    {
-     "title": "Cuba tar til orde for dialog med USA",
-     "time": "2026-12-31T19:28:32+00:00"
     }
    ]
   }
  ],
- "updated": "2027-01-01T06:40:07.218043+00:00"
+ "updated": "2027-01-01T07:25:58.975168+00:00"
 }
