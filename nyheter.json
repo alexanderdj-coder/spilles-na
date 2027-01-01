@@ -4,6 +4,14 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Trump: Fikk opplysninger om at Mar-a-Lago kunne være mål for droner",
+     "time": "2027-01-01T04:36:25+00:00"
+    },
+    {
+     "title": "Politiet: Person skal ha blitt knivstukket i Vadsø",
+     "time": "2027-01-01T01:44:36+00:00"
+    },
+    {
      "title": "Politiet: Tenåring påkjørt av beltevogn i Flesberg",
      "time": "2026-12-31T22:27:33+00:00"
     },
@@ -26,20 +34,24 @@
     {
      "title": "– Det pregar et heilt lokalsamfunn",
      "time": "2026-12-31T10:24:01+00:00"
-    },
-    {
-     "title": "Hurra for 2026. Ja, faktisk",
-     "time": "2026-12-31T16:08:41+00:00"
-    },
-    {
-     "title": "Hjerneforskar avlivar myte om dårleg hukommelse",
-     "time": "2026-12-31T16:06:41+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Fyrverkeri, fyll og slagsmål preget nyttårsnatten",
+     "time": "2027-01-01T06:12:19+00:00"
+    },
+    {
+     "title": "Flest omkomne fotgjengere siden 2016",
+     "time": "2027-01-01T06:07:30+00:00"
+    },
+    {
+     "title": "Trump ble fortalt at cubanske droner kunne sendes mot Mar-a-Lago",
+     "time": "2027-01-01T06:06:21+00:00"
+    },
     {
      "title": "Ny britisk lov skal skape røykfri generasjon",
      "time": "2026-12-31T23:41:48+00:00"
@@ -59,21 +71,9 @@
     {
      "title": "Cuba tar til orde for dialog med USA",
      "time": "2026-12-31T19:28:32+00:00"
-    },
-    {
-     "title": "Kong Haakon holdt sin første nyttårstale som monark",
-     "time": "2026-12-31T18:19:17+00:00"
-    },
-    {
-     "title": "Verden feirer nyttår – største fyrverkeri noensinne i Sydney",
-     "time": "2026-12-31T17:08:53+00:00"
-    },
-    {
-     "title": "Norge får formannskapet i OSSE",
-     "time": "2026-12-31T16:09:29+00:00"
     }
    ]
   }
  ],
- "updated": "2027-01-01T00:04:44.375561+00:00"
+ "updated": "2027-01-01T06:40:07.218043+00:00"
 }
