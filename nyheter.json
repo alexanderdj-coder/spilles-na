@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "10 personar fekk augeskader på nyttårsaftan",
+     "time": "2027-01-01T10:51:04+00:00"
+    },
+    {
      "title": "Nyttårsbarnet født klokken 00.01",
      "time": "2027-01-01T10:22:10+00:00"
     },
@@ -30,10 +34,6 @@
     {
      "title": "Johaug møtte på løpetur i bakrus: «Farsken, det lukter fyll her»",
      "time": "2027-01-01T07:56:26+00:00"
-    },
-    {
-     "title": "Klæbo slo tilbake etter nederlagene: – En maktdemonstrasjon",
-     "time": "2027-01-01T07:21:05+00:00"
     }
    ]
   },
@@ -75,5 +75,5 @@
    ]
   }
  ],
- "updated": "2027-01-01T10:53:05.315358+00:00"
+ "updated": "2027-01-01T11:03:48.785747+00:00"
 }
