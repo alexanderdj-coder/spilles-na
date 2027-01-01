@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Syk forhåndsfavoritt reiser hjem fra Tour de Ski: – Dramatisk",
+     "time": "2027-01-01T07:21:05+00:00"
+    },
+    {
      "title": "No kan du stemme på årets idrettsnamn i Noreg",
      "time": "2027-01-01T05:00:00+00:00"
     },
@@ -30,10 +34,6 @@
     {
      "title": "Nyttårstale om takksemd",
      "time": "2026-12-31T18:31:52+00:00"
-    },
-    {
-     "title": "Alt for kongen",
-     "time": "2026-12-31T17:36:23+00:00"
     }
    ]
   },
@@ -75,5 +75,5 @@
    ]
   }
  ],
- "updated": "2027-01-01T07:25:58.975168+00:00"
+ "updated": "2027-01-01T07:36:14.443179+00:00"
 }
