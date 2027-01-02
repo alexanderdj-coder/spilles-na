@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Israel sier de gjennomfører nye angrep",
+     "time": "2027-01-02T18:34:28+00:00"
+    },
+    {
      "title": "Trump hevder at Ayatolla Mojtaba Khamenei er død",
      "time": "2027-01-02T17:33:38+00:00"
     },
@@ -30,16 +34,24 @@
     {
      "title": "Svensk sensasjon jubla vilt: No åtvarar han Noreg",
      "time": "2027-01-02T13:42:48+00:00"
-    },
-    {
-     "title": "Angrepet mot Iran: Nordmenn strandet på flyplasser etter stengte luftrom",
-     "time": "2027-01-02T13:34:24+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Trusselnivået for skipstrafikken i Persiabukta heves: – Svært alvorlig",
+     "time": "2027-01-02T18:47:26+00:00"
+    },
+    {
+     "title": "Erdogan: Vil foreta alle mulige diplomatiske initativer",
+     "time": "2027-01-02T18:47:15+00:00"
+    },
+    {
+     "title": "FNs sikkerhetsråd varsler møte mandag morgen",
+     "time": "2027-01-02T18:40:55+00:00"
+    },
     {
      "title": "Støre til NRK: – Ikke grunn til å tro at krigen kommer til å løse Trumps mål",
      "time": "2027-01-02T18:36:54+00:00"
@@ -59,21 +71,9 @@
     {
      "title": "Israels utenriksminister: Vi vil samarbeide med demokratene",
      "time": "2027-01-02T17:30:53+00:00"
-    },
-    {
-     "title": "Iran utelukker våpenhvile",
-     "time": "2027-01-02T17:24:46+00:00"
-    },
-    {
-     "title": "EU-presidenten avviser Italias ønske om europeisk Iran-toppmøte",
-     "time": "2027-01-02T17:11:11+00:00"
-    },
-    {
-     "title": "Irak stanser all lasting og lossing ved alle sørlige havner",
-     "time": "2027-01-02T17:00:32+00:00"
     }
    ]
   }
  ],
- "updated": "2027-01-02T18:38:35.423966+00:00"
+ "updated": "2027-01-02T18:56:36.615582+00:00"
 }
