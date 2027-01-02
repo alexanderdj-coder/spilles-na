@@ -4,6 +4,14 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Amerikansk ambassade i Saudi-Arabia skal være truffet",
+     "time": "2027-01-02T07:58:44+00:00"
+    },
+    {
+     "title": "Kvinne angripen med kniv på Jessheim",
+     "time": "2027-01-02T08:03:49+00:00"
+    },
+    {
      "title": "Trump sier Irans øverste leder var mål for angrepet natt til lørdag",
      "time": "2027-01-02T03:48:00+00:00"
     },
@@ -26,20 +34,20 @@
     {
      "title": "AFP: Eksplosjoner i Teheran",
      "time": "2027-01-01T22:45:51+00:00"
-    },
-    {
-     "title": "Frankrike: Kopiar av 70.000 ID-kort kan vera på avvegar",
-     "time": "2027-01-01T21:36:03+00:00"
-    },
-    {
-     "title": "Gucci-eier kasserte 157.000 vesker og andre lærprodukter i 2025",
-     "time": "2027-01-01T21:37:16+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Angrep mot USAs ambassader i Riyadh og Bagdad",
+     "time": "2027-01-02T08:07:24+00:00"
+    },
+    {
+     "title": "Kvinne forsøkt knivstukket på Jessheim – gjerningsperson pågrepet",
+     "time": "2027-01-02T07:56:11+00:00"
+    },
     {
      "title": "Brann i tankskip utenfor Hirtshals",
      "time": "2027-01-02T06:50:22+00:00"
@@ -63,17 +71,9 @@
     {
      "title": "Våpenhvilen i Ukraina over – alarmen gikk i Kyiv",
      "time": "2027-01-01T21:37:01+00:00"
-    },
-    {
-     "title": "Hackere stjal krypto for 100 milliarder",
-     "time": "2027-01-01T21:28:51+00:00"
-    },
-    {
-     "title": "Listhaug om nyttårstalen: – Ikke et ord om innvandring og integrering",
-     "time": "2027-01-01T20:36:38+00:00"
     }
    ]
   }
  ],
- "updated": "2027-01-02T07:50:18.938793+00:00"
+ "updated": "2027-01-02T08:24:15.107750+00:00"
 }
