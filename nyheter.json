@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Svingande straumprisar bremsar el-lastebilane: – Kan skilje ein halv million i året",
+     "time": "2027-01-02T21:11:16+00:00"
+    },
+    {
      "title": "Hardt ut mot «brutalt» program: – Kan ikke holde på sånn",
      "time": "2027-01-02T20:38:29+00:00"
     },
@@ -30,16 +34,16 @@
     {
      "title": "Ødegaard forklarer spesiell målfeiring: – Ja, det kommer en ny baby",
      "time": "2027-01-02T14:24:05+00:00"
-    },
-    {
-     "title": "USA hevder Iran planla angrep med narkotisk stoff",
-     "time": "2027-01-02T14:40:57+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Iran sier de angriper Tel Aviv",
+     "time": "2027-01-02T21:11:00+00:00"
+    },
     {
      "title": "Iranske medier: Nye eksplosjoner i Teheran",
      "time": "2027-01-02T19:54:21+00:00"
@@ -67,13 +71,9 @@
     {
      "title": "Israels militære sier de gjennomfører nye luftangrep mot Iran",
      "time": "2027-01-02T18:36:31+00:00"
-    },
-    {
-     "title": "Iran: 216 drept i nattens angrep",
-     "time": "2027-01-02T18:33:49+00:00"
     }
    ]
   }
  ],
- "updated": "2027-01-02T20:55:31.364362+00:00"
+ "updated": "2027-01-02T21:16:20.297736+00:00"
 }
