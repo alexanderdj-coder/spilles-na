@@ -4,6 +4,14 @@
    "name": "NRK",
    "items": [
     {
+     "title": "2027 blir et spektakulært astronomi-år",
+     "time": "2027-01-02T20:01:09+00:00"
+    },
+    {
+     "title": "Eksperter tror Iran-krigen vil merkes på lommeboken",
+     "time": "2027-01-02T19:58:23+00:00"
+    },
+    {
      "title": "Israel sier de gjennomfører nye angrep",
      "time": "2027-01-02T18:34:28+00:00"
     },
@@ -26,20 +34,16 @@
     {
      "title": "Full kollaps med snø i våpenet: – Visste ikke hva jeg skulle gjøre",
      "time": "2027-01-02T14:22:17+00:00"
-    },
-    {
-     "title": "Trump hevder at Irans leder er død",
-     "time": "2027-01-02T14:22:20+00:00"
-    },
-    {
-     "title": "Svensk sensasjon jubla vilt: No åtvarar han Noreg",
-     "time": "2027-01-02T13:42:48+00:00"
     }
    ]
   },
   {
    "name": "Aftenposten",
    "items": [
+    {
+     "title": "Iranske medier: Nye eksplosjoner i Teheran",
+     "time": "2027-01-02T19:54:21+00:00"
+    },
     {
      "title": "Irans utenriksminister sier USAs påstander om kjemiske våpen er falske",
      "time": "2027-01-02T19:03:21+00:00"
@@ -67,13 +71,9 @@
     {
      "title": "Iran: 216 drept i nattens angrep",
      "time": "2027-01-02T18:33:49+00:00"
-    },
-    {
-     "title": "Trump og Eisenkot: – Ayatolla Mojtaba Khamenei er død",
-     "time": "2027-01-02T17:34:53+00:00"
     }
    ]
   }
  ],
- "updated": "2027-01-02T19:37:02.577570+00:00"
+ "updated": "2027-01-02T20:09:27.487107+00:00"
 }
