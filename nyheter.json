@@ -4,6 +4,14 @@
    "name": "NRK",
    "items": [
     {
+     "title": "Barth Eide: Svært bekymret for utviklingen",
+     "time": "2027-01-02T10:07:25+00:00"
+    },
+    {
+     "title": "Norsk løpar i tårer etter fiasko: Sverige knuste alle igjen",
+     "time": "2027-01-02T10:02:10+00:00"
+    },
+    {
      "title": "USAs ambassade i Saudi-Arabia i brann etter angrep",
      "time": "2027-01-02T07:58:44+00:00"
     },
@@ -26,14 +34,6 @@
     {
      "title": "Israel: Iran har skutt missiler mot Israel",
      "time": "2027-01-01T23:57:03+00:00"
-    },
-    {
-     "title": "Trump: Har angrepet 159 mål i Iran",
-     "time": "2027-01-01T22:51:36+00:00"
-    },
-    {
-     "title": "AFP: Eksplosjoner i Teheran",
-     "time": "2027-01-01T22:45:51+00:00"
     }
    ]
   },
@@ -41,11 +41,23 @@
    "name": "Aftenposten",
    "items": [
     {
-     "title": "Sju av ti er bekymret for året – privatøkonomi bekymrer flest",
+     "title": "Utenriksminister Espen Barth Eide: – Jeg er svært bekymret",
+     "time": "2027-01-02T10:10:36+00:00"
+    },
+    {
+     "title": "Libanons president: Vi må ikke dras inn i ny konfrontasjon",
+     "time": "2027-01-02T10:04:41+00:00"
+    },
+    {
+     "title": "Israel hevder at Iran har forsøkt å utvikle kjemiske våpen",
+     "time": "2027-01-02T09:53:39+00:00"
+    },
+    {
+     "title": "Syv av ti er bekymret for året – privatøkonomien bekymrer flest",
      "time": "2027-01-02T09:30:20+00:00"
     },
     {
-     "title": "Angrep mot USAs ambassader i Riyadh og Bagdad",
+     "title": "Iran svarer med angrep mot USA-allierte i Midtøsten",
      "time": "2027-01-02T08:07:24+00:00"
     },
     {
@@ -59,21 +71,9 @@
     {
      "title": "Trump etter angrepet på Iran: – Jeg er ikke ute etter forhandlinger",
      "time": "2027-01-02T06:46:40+00:00"
-    },
-    {
-     "title": "Fly skled av rullebanen i Florida – Fem til sykehus",
-     "time": "2027-01-02T06:16:57+00:00"
-    },
-    {
-     "title": "Forsker om 2027: – Noen sier at 2026 var det siste vanlige året vi hadde",
-     "time": "2027-01-02T06:15:37+00:00"
-    },
-    {
-     "title": "Analytiker: Nye Iran-angrep kan løfte oljeprisen kraftig",
-     "time": "2027-01-02T06:06:25+00:00"
     }
    ]
   }
  ],
- "updated": "2027-01-02T09:40:28.266564+00:00"
+ "updated": "2027-01-02T10:37:35.276556+00:00"
 }
