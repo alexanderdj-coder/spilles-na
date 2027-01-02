@@ -4,6 +4,10 @@
    "name": "NRK",
    "items": [
     {
+     "title": "USA og Israel angriper Iran: Dette har skjedd",
+     "time": "2027-01-02T10:41:30+00:00"
+    },
+    {
      "title": "Minst 850 nordmenn oppholder seg i Midtøsten – UD advarer om at situasjonen kan endre seg",
      "time": "2027-01-02T10:32:39+00:00"
     },
@@ -30,10 +34,6 @@
     {
      "title": "Iranske medier: Iransk sjefforhandler er drept",
      "time": "2027-01-02T04:15:03+00:00"
-    },
-    {
-     "title": "USA brukte «alle bombers mor» i angrep på Iran",
-     "time": "2027-01-02T02:35:53+00:00"
     }
    ]
   },
@@ -75,5 +75,5 @@
    ]
   }
  ],
- "updated": "2027-01-02T10:53:36.123355+00:00"
+ "updated": "2027-01-02T11:02:33.254636+00:00"
 }
