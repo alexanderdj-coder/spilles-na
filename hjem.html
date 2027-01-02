@@ -842,6 +842,24 @@
       face + '</g></svg>';
   }
 
+  // ---- Snødekke ----
+  // Været nå sier ikke om det ligger snø fra tidligere. Siden husker derfor siste snøvær
+  // (i nettleserens lager) og holder bakken hvit til det blir mildvær.
+  function snowCover(sc, temp) {
+    var now = Date.now(), last = 0, known = false, t = typeof temp === 'number' ? temp : null;
+    try { var raw = localStorage.getItem('snoSist'); if (raw !== null) { known = true; last = parseInt(raw, 10) || 0; } } catch (e) {}
+    function save(v) { try { localStorage.setItem('snoSist', String(v)); } catch (e) {} }
+    if (sc === 'snow') { save(now); return true; }
+    if (t === null) { return last > 0 && now - last < 10 * 86400000; }
+    // Mildvær tar snøen: fem grader, eller regn i plussgrader.
+    if (t >= 5 || (sc === 'rain' && t >= 2)) { if (last > 0 || !known) { save(0); } return false; }
+    if (last > 0 && now - last < 10 * 86400000) { return t < 3; }
+    // Ingen kunnskap ennå (første gang på denne skjermen): anta snø midt på vinteren når det er kaldt.
+    var m = new Date().getMonth();
+    if (!known && (m === 11 || m === 0 || m === 1)) { return t < 1.5 && sc !== 'rain'; }
+    return false;
+  }
+
   // ---- Sett scenen ----
   function show(id, on) { el(id).style.display = on ? 'block' : 'none'; }
   function applyScene() {
@@ -896,7 +914,7 @@
       el(bands[b]).style.background = 'rgba(255,255,255,' + (0.12 + 0.3 * fp / 100).toFixed(2) + ')';
     }
 
-    var white = sc === 'snow' || (typeof state.temp === 'number' && state.temp < -1 && sc !== 'rain');
+    var white = sc === 'snow' || snowCover(sc, state.temp) || (typeof state.temp === 'number' && state.temp < -1 && sc !== 'rain');
     var back = white ? (night ? '#4b5a78' : '#dfe9f3') : (night ? '#081a10' : '#4f9a56');
     var front = white ? (night ? '#66779a' : '#f7fafd') : (night ? '#0d2416' : '#6dbb5f');
     el('hillBack').setAttribute('fill', back);
